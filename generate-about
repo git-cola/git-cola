@@ -44,13 +44,17 @@ def main():
             'Louis Rousseau': 'French translation',
             'Łukasz Wojniłowicz': 'Polish translation',
             'Kai Krakow': 'German translation',
+            'Kisaragi Hiu': 'Japanese translation',
+            'K.T.': 'Japanese translation',
             'p-bo': 'Czech translation',
             'Pavel Rehak': 'Czech translation',
             'Peter Dave Hello': 'Traditional Chinese (Taiwan) translation',
             'Pilar Molina Lopez': 'Spanish translation',
+            'PushKK': 'Russian translation',
             'Rafael Nascimento': 'Brazilian translation',
             'Rafael Reuber': 'Brazilian translation',
             'Sabri Ünal': 'Turkish translation',
+            'Samuel Amen Ague': 'French translation',
             "Samsul Ma'arif": 'Indonesian translation',
             'Shun Sakai': 'Japanese translation',
             'Sven Claussner': 'German translation',
@@ -63,6 +67,7 @@ def main():
         }
         pathspecs = (
             'po/*.po',
+            'cola/i18n/*.po',
             'share/doc/git-cola/hotkeys_*.html',
         )
         skip.add('Ville Skyttä')
