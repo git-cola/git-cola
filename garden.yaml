@@ -191,6 +191,7 @@ trees:
       guoyunhe: "${gh-https}/guoyunhe/git-cola.git"
       gyuris: "${gh-https}/gyuris/git-cola.git"
       haffmans: "${gh-https}/haffmans/git-cola.git"
+      harkirat-data: "${gh-https}/harkirat-data/git-cola.git"
       harmathy: "${gh-https}/harmathy/git-cola.git"
       hsoft: "${gh-https}/hsoft/git-cola.git"
       jamie-pate: "${gh-https}/jamie-pate/git-cola.git"
