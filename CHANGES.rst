@@ -1,3 +1,14 @@
+v4.20.2
+=======
+
+Fixes
+-----
+* The check that prevents entering amend mode now correctly guards against an
+  in-progress rebase. The window title now correctly displays when a cherry-pick
+  is in progress.
+  (`#1660 <https://github.com/git-cola/git-cola/pull/1660>`_)
+
+
 v4.20.1
 =======
 
