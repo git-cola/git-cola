@@ -136,6 +136,7 @@ class MainModel(QtCore.QObject):
         self.local_branches = []
         self.remote_branches = []
         self.tags = []
+        self.last_stash_name = ''
         if cwd:
             self.set_worktree(cwd)
 

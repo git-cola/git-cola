@@ -8,6 +8,18 @@ from ..i18n import N_
 from ..interaction import Interaction
 from ..operations import CmdOutputToFile
 
+STASH_PREFIX_RE = re.compile(r'^(?:WIP on|On) [^:]+: (.*)$')
+
+
+def strip_stash_prefix(name: str) -> str:
+    """Strip the 'On <branch>: ' or 'WIP on <branch>: ' prefix from a stash name."""
+    if not name:
+        return ''
+    match = STASH_PREFIX_RE.match(name)
+    if match:
+        return match.group(1)
+    return name
+
 
 class StashModel:
     def __init__(self, context) -> None:
@@ -46,6 +58,15 @@ class StashModel:
         diff = git.stash('show', '-p', '--no-ext-diff', rev)[STDOUT]
         return diffstat + '\n\n' + diff
 
+    def last_stash_name(self) -> str:
+        """Return the last applied stash name for prefilling the Save dialog."""
+        name = getattr(self.model, 'last_stash_name', '')
+        return name if isinstance(name, str) else ''
+
+    def set_last_stash_name(self, name: str) -> None:
+        """Record the last applied stash name with any branch prefix stripped."""
+        self.model.last_stash_name = strip_stash_prefix(name)
+
 
 class ApplyStash(cmd.Command):
     UNDOABLE = False
@@ -55,6 +76,7 @@ class ApplyStash(cmd.Command):
         self.stash_ref = 'refs/' + stash_index
         self.index = index
         self.pop = pop
+        self.result = False
 
     def do(self) -> bool:
         ref = self.stash_ref
@@ -69,6 +91,7 @@ class ApplyStash(cmd.Command):
             args = [action, ref]
         status, out, err = self.git.stash(*args)
         ok = status == 0
+        self.result = ok
         if ok:
             Interaction.log_status(status, out, err)
         else:
