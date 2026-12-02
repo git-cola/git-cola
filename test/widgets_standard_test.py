@@ -1,4 +1,9 @@
 """Tests for cola.widgets.standard helpers."""
+from unittest.mock import MagicMock
+
+from cola import qtutils
+from cola.widgets.standard import MessageBox
+from cola.widgets.standard import _clamp_geometry
 from cola.widgets.standard import _strip_maximized_geometry_flag
 from qtpy import QtCore
 
@@ -83,3 +88,66 @@ def test_strip_treats_any_non_zero_byte_as_maximized():
 
     assert was_maximized is True
     assert _maximized_byte(blob_out) == 0
+
+
+def test_clamp_geometry_in_bounds():
+    """In-bounds geometry is returned unchanged."""
+    assert _clamp_geometry(300, 400, 500, 200, 1920, 1080) == (300, 400, 500, 200)
+
+
+def test_clamp_geometry_off_right_and_bottom():
+    """Coordinates beyond desktop_width - width or desktop_height - height clamp."""
+    assert _clamp_geometry(1920, 1080, 500, 200, 1920, 1080) == (1420, 880, 500, 200)
+    assert _clamp_geometry(2500, 1500, 500, 200, 1920, 1080) == (1420, 880, 500, 200)
+
+
+def test_clamp_geometry_negative_coordinates():
+    """Negative coordinates (e.g. from a disconnected left/top monitor) clamp to 0."""
+    assert _clamp_geometry(-1200, -400, 500, 200, 1920, 1080) == (0, 0, 500, 200)
+
+
+def test_clamp_geometry_oversized_window():
+    """Windows larger than the desktop clamp to desktop dimensions at (0, 0)."""
+    assert _clamp_geometry(100, 100, 3000, 2000, 1920, 1080) == (0, 0, 1920, 1080)
+
+
+def test_messagebox_apply_state_clamps_offscreen_position(monkeypatch):
+    """MessageBox.apply_state clamps coordinates to keep the dialog on-screen."""
+    monkeypatch.setattr(qtutils, 'desktop_size', lambda: (1920, 1080))
+    fake_mbox = MagicMock()
+
+    result = MessageBox.apply_state(
+        fake_mbox, {'width': 500, 'height': 200, 'x': 1920, 'y': 1080}
+    )
+
+    assert result is True
+    fake_mbox.resize.assert_called_once_with(500, 200)
+    fake_mbox.move.assert_called_once_with(1420, 880)
+
+
+def test_messagebox_apply_state_clamps_negative_position(monkeypatch):
+    """MessageBox.apply_state clamps negative coordinates to (0, 0)."""
+    monkeypatch.setattr(qtutils, 'desktop_size', lambda: (1920, 1080))
+    fake_mbox = MagicMock()
+
+    result = MessageBox.apply_state(
+        fake_mbox, {'width': 500, 'height': 200, 'x': -1000, 'y': -500}
+    )
+
+    assert result is True
+    fake_mbox.resize.assert_called_once_with(500, 200)
+    fake_mbox.move.assert_called_once_with(0, 0)
+
+
+def test_messagebox_export_state_clamps_position(monkeypatch):
+    """MessageBox.export_state clamps exported coordinates within desktop bounds."""
+    monkeypatch.setattr(qtutils, 'desktop_size', lambda: (1920, 1080))
+    fake_mbox = MagicMock()
+    fake_mbox.width.return_value = 500
+    fake_mbox.height.return_value = 200
+    fake_mbox.x.return_value = 2200
+    fake_mbox.y.return_value = -50
+
+    state = MessageBox.export_state(fake_mbox)
+
+    assert state == {'width': 500, 'height': 200, 'x': 1420, 'y': 0}
