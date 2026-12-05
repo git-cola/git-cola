@@ -2869,7 +2869,7 @@ msgstr "最新の子を選択"
 
 #: cola/widgets/diff_intraline.py:220
 msgid "Off (Line-level only)"
-msgstr ""
+msgstr "オフ (行レベルのみ)"
 
 #: cola/widgets/diff_intraline.py:223
 msgid ""
@@ -2877,10 +2877,13 @@ msgid ""
 "\n"
 "Disable intra-line highlighting and show line-level diff coloring only."
 msgstr ""
+"行レベルのみ\n"
+"\n"
+"行内ハイライトを無効にし、行レベルの差分配色のみを表示します。"
 
 #: cola/widgets/diff_intraline.py:232
 msgid "Char (Same index)"
-msgstr ""
+msgstr "文字 (同一インデックス)"
 
 #: cola/widgets/diff_intraline.py:235
 msgid ""
@@ -2888,10 +2891,13 @@ msgid ""
 "\n"
 "Same-index pairing strategy with character-level highlighting."
 msgstr ""
+"文字 (同一インデックス)\n"
+"\n"
+"同一インデックスで対応付ける方式で、文字レベルでハイライトします。"
 
 #: cola/widgets/diff_intraline.py:244
 msgid "Word (Same index)"
-msgstr ""
+msgstr "単語 (同一インデックス)"
 
 #: cola/widgets/diff_intraline.py:247
 msgid ""
@@ -2899,10 +2905,13 @@ msgid ""
 "\n"
 "Same-index pairing strategy with word-level highlighting."
 msgstr ""
+"単語 (同一インデックス)\n"
+"\n"
+"同一インデックスで対応付ける方式で、単語レベルでハイライトします。"
 
 #: cola/widgets/diff_intraline.py:256
 msgid "Char (Nearby greedy)"
-msgstr ""
+msgstr "文字 (近傍貪欲)"
 
 #: cola/widgets/diff_intraline.py:259
 msgid ""
@@ -2910,10 +2919,13 @@ msgid ""
 "\n"
 "Nearby greedy pairing strategy with character-level highlighting."
 msgstr ""
+"文字 (近傍貪欲)\n"
+"\n"
+"近傍を貪欲に対応付ける方式で、文字レベルでハイライトします。"
 
 #: cola/widgets/diff_intraline.py:268
 msgid "Word (Nearby greedy)"
-msgstr ""
+msgstr "単語 (近傍貪欲)"
 
 #: cola/widgets/diff_intraline.py:271
 msgid ""
@@ -2921,6 +2933,9 @@ msgid ""
 "\n"
 "Nearby greedy pairing strategy with word-level highlighting."
 msgstr ""
+"単語 (近傍貪欲)\n"
+"\n"
+"近傍を貪欲に対応付ける方式で、単語レベルでハイライトします。"
 
 #: cola/widgets/diff.py:287
 msgid "Copy Diff"
@@ -3020,11 +3035,11 @@ msgstr "800%"
 
 #: cola/widgets/diff.py:1329
 msgid "Intra-line diff mode"
-msgstr ""
+msgstr "行内差分モード"
 
 #: cola/widgets/diff.py:1375
 msgid "Enable intra-line diff timing log"
-msgstr ""
+msgstr "行内差分のタイミングログを有効にする"
 
 #: cola/widgets/diff.py:1517
 msgid "Select a file to view its diff"
@@ -3858,12 +3873,16 @@ msgid ""
 "Milliseconds to wait between filesystem change events.\n"
 "Hint: 5000 ms is 5 seconds. 60000 ms is one minute. 360000 ms is 1 hour."
 msgstr ""
+"ファイルシステムの変更イベントの間隔として待機するミリ秒数。\n"
+"ヒント: 5000 ms は5秒、60000 ms は1分、360000 ms は1時間です。"
 
 #: cola/widgets/prefs.py:197
 msgid ""
 "The date-time format used when displaying dates in Git DAG.\n"
 "This value is passed to git log --date=<format>"
 msgstr ""
+"Git DAG で日付を表示する際に使用する日時形式。\n"
+"この値は git log --date=<format> に渡されます"
 
 #: cola/widgets/prefs.py:202
 msgid "Use gravatar.com to lookup icons for author emails"
@@ -3959,27 +3978,27 @@ msgstr "HTTPプロキシURL"
 
 #: cola/widgets/prefs.py:307
 msgid "Override the GUI editor setting when configured"
-msgstr ""
+msgstr "設定されている場合は GUI エディタ設定を上書きします"
 
 #: cola/widgets/prefs.py:311
 msgid "The main GUI editor that must block until it exits"
-msgstr ""
+msgstr "終了するまでブロックしなければならないメインの GUI エディタ"
 
 #: cola/widgets/prefs.py:315
 msgid "A non-blocking GUI editor that is launched in the background"
-msgstr ""
+msgstr "バックグラウンドで起動される、ブロックしない GUI エディタ"
 
 #: cola/widgets/prefs.py:321
 msgid "Override the history browser setting when configured"
-msgstr ""
+msgstr "設定されている場合は履歴ブラウザ設定を上書きします"
 
 #: cola/widgets/prefs.py:327
 msgid "Override the diff tool setting when configured"
-msgstr ""
+msgstr "設定されている場合は差分ツール設定を上書きします"
 
 #: cola/widgets/prefs.py:332
 msgid "Override the merge tool setting when configured"
-msgstr ""
+msgstr "設定されている場合はマージツール設定を上書きします"
 
 #: cola/widgets/prefs.py:340
 msgid "Detect conflict markers in unmerged files"
@@ -4015,7 +4034,7 @@ msgstr "追加のスペルチェック辞書ファイル(再起動が必要)"
 
 #: cola/widgets/prefs.py:362
 msgid "Set the verbosity level to 1 or higher to log Git commands"
-msgstr ""
+msgstr "Git コマンドをログに記録するには、冗長度を1以上に設定します"
 
 #: cola/widgets/prefs.py:365
 msgid "Text Width"
@@ -4039,7 +4058,7 @@ msgstr "バックグラウンドエディタ"
 
 #: cola/widgets/prefs.py:373
 msgid "Editor Override"
-msgstr ""
+msgstr "エディタの上書き"
 
 #: cola/widgets/prefs.py:375
 msgid "History Browser"
@@ -4047,7 +4066,7 @@ msgstr "履歴ブラウザ"
 
 #: cola/widgets/prefs.py:376
 msgid "History Browser Override"
-msgstr ""
+msgstr "履歴ブラウザの上書き"
 
 #: cola/widgets/prefs.py:378
 msgid "Diff Tool"
@@ -4055,7 +4074,7 @@ msgstr "差分ツール"
 
 #: cola/widgets/prefs.py:379
 msgid "Diff Tool Override"
-msgstr ""
+msgstr "差分ツールの上書き"
 
 #: cola/widgets/prefs.py:381
 msgid "Merge Tool"
@@ -4063,7 +4082,7 @@ msgstr "マージツール"
 
 #: cola/widgets/prefs.py:382
 msgid "Merge Tool Override"
-msgstr ""
+msgstr "マージツールの上書き"
 
 #: cola/widgets/prefs.py:384
 msgid "Blame Viewer"
@@ -4075,11 +4094,11 @@ msgstr "最近のリポジトリ数"
 
 #: cola/widgets/prefs.py:387
 msgid "Load Previous Commit Message Count"
-msgstr ""
+msgstr "ロードする以前のコミットメッセージの数"
 
 #: cola/widgets/prefs.py:389
 msgid "Fixup Previous Commit Count"
-msgstr ""
+msgstr "修正する以前のコミットの数"
 
 #: cola/widgets/prefs.py:392
 msgid "Detect Conflict Markers"
@@ -4123,7 +4142,7 @@ msgstr "プッシュ時に通知"
 
 #: cola/widgets/prefs.py:408
 msgid "Verbosity Level"
-msgstr ""
+msgstr "冗長度"
 
 #: cola/widgets/prefs.py:412
 msgid "Enable \"aspell\" Spelling Dictionaries"
@@ -4143,29 +4162,31 @@ msgstr "メインUI要素のフォントサイズ"
 
 #: cola/widgets/prefs.py:506
 msgid "Left"
-msgstr ""
+msgstr "左"
 
 #: cola/widgets/prefs.py:507
 msgid "Middle"
-msgstr ""
+msgstr "中央"
 
 #: cola/widgets/prefs.py:508
 msgid "Right"
-msgstr ""
+msgstr "右"
 
 #: cola/widgets/prefs.py:509
 msgid "None"
-msgstr ""
+msgstr "なし"
 
 #: cola/widgets/prefs.py:512
 msgid "Choose how overly long text is truncated in the UI."
-msgstr ""
+msgstr "UI で長すぎるテキストをどのように省略するかを選択します。"
 
 #: cola/widgets/prefs.py:516
 msgid ""
 "Choose whether appearance settings apply to all repositories\n"
 "or only to the current repository"
 msgstr ""
+"外観設定をすべてのリポジトリに適用するか、\n"
+"現在のリポジトリのみに適用するかを選択します"
 
 #: cola/widgets/prefs.py:520 cola/widgets/prefs.py:753
 msgid "All Repositories"
@@ -4177,7 +4198,7 @@ msgstr "現在のリポジトリ"
 
 #: cola/widgets/prefs.py:523
 msgid "Apply Settings To"
-msgstr ""
+msgstr "設定の適用先"
 
 #: cola/widgets/prefs.py:524
 msgid "Fixed-Width Font"
@@ -4193,7 +4214,7 @@ msgstr "フォントサイズ (UI)"
 
 #: cola/widgets/prefs.py:527
 msgid "Text Elide Mode"
-msgstr ""
+msgstr "テキスト省略モード"
 
 #: cola/widgets/prefs.py:528
 msgid "GUI theme"
