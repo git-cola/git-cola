@@ -248,6 +248,7 @@ trees:
       wojnilowicz: "${gh-https}/wojnilowicz/git-cola.git"
       yaellevy: "${gh-https}/yaellevy/git-cola.git"
       yakushabb: "${gh-https}/yakushabb/git-cola.git"
+      yuk1-kondo: "${gh-https}/yuk1-kondo/git-cola.git"
     gitconfig:
       remote.origin.pushurl:
         - "${gl-ssh}:git-cola/git-cola.git"
