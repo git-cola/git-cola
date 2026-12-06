@@ -3,6 +3,12 @@ v4.20.2
 
 Fixes
 -----
+* Git Cola now prevents windows from opening off-screen. Message boxes could sometimes
+  appear off-screen when launching Git Cola from a multi-display setup and then restarting
+  the app after switching back to a single display.
+  (`#1653 <https://github.com/git-cola/git-cola/issues/1653>`_)
+  (`#1664 <https://github.com/git-cola/git-cola/pull/1664>`_)
+
 * The check that prevents entering amend mode now correctly guards against an
   in-progress rebase. The window title now correctly displays when a cherry-pick
   is in progress.
