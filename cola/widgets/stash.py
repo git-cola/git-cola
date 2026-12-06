@@ -142,6 +142,10 @@ class StashView(standard.Dialog):
         self.drop_action = qtutils.add_action(
             self, N_('Delete'), self.stash_drop, hotkeys.DELETE_FILE
         )
+        # Copy the selected stash name with Ctrl+C
+        self.copy_action = qtutils.add_action(
+            self.stash_list, N_('Copy Name'), self.stash_copy, hotkeys.COPY
+        )
 
         self.choose_all_changes_action = qtutils.add_action(
             self,
@@ -176,6 +180,9 @@ class StashView(standard.Dialog):
         qtutils.connect_button(self.drop_button, self.stash_drop)
         qtutils.connect_button(self.close_button, self.close_and_rescan)
         qtutils.connect_button(self.help_button, lambda: show_help(context))
+
+        self.stash_list.setContextMenuPolicy(Qt.CustomContextMenu)
+        self.stash_list.customContextMenuRequested.connect(self._stash_context_menu)
 
         self.init_size(parent=parent)
         self.update_from_model()
@@ -214,6 +221,7 @@ class StashView(standard.Dialog):
         self.save_button.setEnabled(is_changed)
 
         is_selected = bool(self.selected_stash())
+        self.copy_action.setEnabled(is_selected)
         self.apply_action.setEnabled(is_selected)
         self.drop_action.setEnabled(is_selected)
         self.pop_action.setEnabled(is_selected)
@@ -248,6 +256,25 @@ class StashView(standard.Dialog):
 
         return displayed
 
+    def _stash_context_menu(self, pos):
+        """Show a context menu for the selected stash"""
+        if self.stash_list.itemAt(pos) is None:
+            return
+        menu = qtutils.create_menu(N_('Actions'), self.stash_list)
+        menu.addAction(self.copy_action)
+        menu.addSeparator()
+        menu.addAction(self.apply_action)
+        menu.addAction(self.pop_action)
+        menu.addAction(self.drop_action)
+        menu.exec_(self.stash_list.mapToGlobal(pos))
+
+    def stash_copy(self):
+        """Copy the selected stash name without its branch prefix to the clipboard"""
+        name = self.selected_name()
+        if not name:
+            return
+        qtutils.set_clipboard(stash.strip_stash_prefix(name))
+
     def stash_rename(self):
         """Renames the currently selected stash"""
         selection = self.selected_stash()
@@ -277,8 +304,10 @@ class StashView(standard.Dialog):
         selection = self.selected_stash()
         if not selection:
             return
+        name = stash.strip_stash_prefix(self.selected_name() or '')
         context = self.context
         index = get(self.recreate_index)
+        self.context.model.last_stash_name = name
         cmds.do(stash.ApplyStash, context, selection, index, pop)
         self.update_from_model()
 
@@ -290,7 +319,10 @@ class StashView(standard.Dialog):
 
         """
         stash_name, ok = qtutils.prompt(
-            N_('Enter a name for the stash'), title=N_('Save Stash'), parent=self
+            N_('Enter a name for the stash'),
+            title=N_('Save Stash'),
+            text=self.context.model.last_stash_name,
+            parent=self,
         )
         if not ok or not stash_name:
             return

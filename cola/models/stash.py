@@ -8,6 +8,18 @@ from ..i18n import N_
 from ..interaction import Interaction
 from ..operations import CmdOutputToFile
 
+STASH_PREFIX_RE = re.compile(r'^(?:WIP on|On) [^:]+: (.*)$')
+
+
+def strip_stash_prefix(name: str) -> str:
+    """Strip the 'On <branch>: ' or 'WIP on <branch>: ' prefix from a stash name."""
+    if not name:
+        return ''
+    match = STASH_PREFIX_RE.match(name)
+    if match:
+        return match.group(1)
+    return name
+
 
 class StashModel:
     def __init__(self, context) -> None:
@@ -55,6 +67,7 @@ class ApplyStash(cmd.Command):
         self.stash_ref = 'refs/' + stash_index
         self.index = index
         self.pop = pop
+        self.result = (-1, '', '')
 
     def do(self) -> bool:
         ref = self.stash_ref
@@ -69,6 +82,7 @@ class ApplyStash(cmd.Command):
             args = [action, ref]
         status, out, err = self.git.stash(*args)
         ok = status == 0
+        self.result = (status, out, err)
         if ok:
             Interaction.log_status(status, out, err)
         else:
