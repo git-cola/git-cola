@@ -62,6 +62,24 @@ def _strip_maximized_geometry_flag(blob):
     return QtCore.QByteArray(patched), True
 
 
+def _clamp_geometry(
+    x: int,
+    y: int,
+    width: int,
+    height: int,
+    desktop_width: int,
+    desktop_height: int,
+) -> tuple[int, int, int, int]:
+    """Clamp window dimensions and position within the desktop bounds."""
+    width = max(0, min(desktop_width, width))
+    height = max(0, min(desktop_height, height))
+    # Keep the entire widget on-screen even if saved coordinates came from a
+    # disconnected monitor (negative or beyond desktop_width - width).
+    x = max(0, min(desktop_width - width, x))
+    y = max(0, min(desktop_height - height, y))
+    return (x, y, width, height)
+
+
 class WidgetMixin:
     """Mix-in for common utilities and serialization of widget state"""
 
@@ -164,9 +182,16 @@ class WidgetMixin:
         elif width and height:
             # Users migrating from older versions won't have 'geometry'.
             # They'll be upgraded to the new format on shutdown.
-            self.resize(width, height)
-            self.move(x, y)
-            result = True
+            desktop_width, desktop_height = qtutils.desktop_size()
+            x, y, width, height = _clamp_geometry(
+                x, y, width, height, desktop_width, desktop_height
+            )
+            if width and height:
+                self.resize(width, height)
+                self.move(x, y)
+                result = True
+            else:
+                result = False
         else:
             result = False
         return result
@@ -1145,10 +1170,14 @@ class MessageBox(Dialog):
     def apply_state(self, state):
         """Imports data for view save/restore"""
         desktop_width, desktop_height = qtutils.desktop_size()
-        width = min(desktop_width, utils.asint(state.get('width')))
-        height = min(desktop_height, utils.asint(state.get('height')))
-        x = min(desktop_width, utils.asint(state.get('x')))
-        y = min(desktop_height, utils.asint(state.get('y')))
+        x, y, width, height = _clamp_geometry(
+            utils.asint(state.get('x')),
+            utils.asint(state.get('y')),
+            utils.asint(state.get('width')),
+            utils.asint(state.get('height')),
+            desktop_width,
+            desktop_height,
+        )
         result = False
 
         if width and height:
@@ -1161,11 +1190,19 @@ class MessageBox(Dialog):
     def export_state(self):
         """Exports data for view save/restore"""
         desktop_width, desktop_height = qtutils.desktop_size()
+        x, y, width, height = _clamp_geometry(
+            self.x(),
+            self.y(),
+            self.width(),
+            self.height(),
+            desktop_width,
+            desktop_height,
+        )
         state = {}
-        state['width'] = min(desktop_width, self.width())
-        state['height'] = min(desktop_height, self.height())
-        state['x'] = min(desktop_width, self.x())
-        state['y'] = min(desktop_height, self.y())
+        state['width'] = width
+        state['height'] = height
+        state['x'] = x
+        state['y'] = y
         return state
 
 
