@@ -14,6 +14,11 @@ Fixes
   is in progress.
   (`#1660 <https://github.com/git-cola/git-cola/pull/1660>`_)
 
+Translations
+------------
+* Updated Japanese translation for Preferences and intra-line diff strings.
+  (`#1665 <https://github.com/git-cola/git-cola/pull/1665>`_)
+
 
 v4.20.1
 =======
