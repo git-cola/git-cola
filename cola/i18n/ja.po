@@ -37,12 +37,12 @@ msgstr "致命的: \"%s\" はディレクトリではありません。正しい
 #: cola/app.py:563
 #, python-format
 msgid "%(app_name)s is already running"
-msgstr ""
+msgstr "%(app_name)s は既に実行中です"
 
 #: cola/app.py:564
 #, python-format
 msgid "%(app_name)s is already running in %(dirname)s (--single-instance)."
-msgstr ""
+msgstr "%(app_name)s は既に %(dirname)s で実行中です (--single-instance)。"
 
 #: cola/app.py:714
 msgid "Error Opening Repository"
@@ -241,7 +241,7 @@ msgstr "リバートに失敗"
 
 #: cola/cmds.py:710
 msgid "Mode Reset"
-msgstr ""
+msgstr "モードをリセット"
 
 #: cola/cmds.py:761
 #, python-format
@@ -425,7 +425,7 @@ msgstr "同期を完了しました"
 
 #: cola/cmds.py:1248 cola/cmds.py:1255 cola/cmds.py:1262 cola/cmds.py:1275
 msgid "Sync out failed"
-msgstr ""
+msgstr "Sync out に失敗しました"
 
 #: cola/cmds.py:1249
 msgid "No current branch"
@@ -443,7 +443,7 @@ msgstr "不正なトラッキングブランチ: %s"
 
 #: cola/cmds.py:1278
 msgid "Sync out complete"
-msgstr ""
+msgstr "Sync out が完了しました"
 
 #: cola/cmds.py:1328
 msgid "Delete Bookmark?"
@@ -602,7 +602,7 @@ msgstr "マージ失敗衝突の解明が必要です。"
 
 #: cola/cmds.py:2316
 msgid "Merge Branch"
-msgstr ""
+msgstr "ブランチをマージ"
 
 #: cola/cmds.py:2334
 msgid "Open Using Default Application"
@@ -903,7 +903,7 @@ msgstr "このサブモジュールを追加しますか？"
 
 #: cola/cmds.py:3820
 msgid "The submodule will be added using\n"
-msgstr ""
+msgstr "サブモジュールは以下を使用して追加されます\n"
 
 #: cola/cmds.py:3821 cola/widgets/submodules.py:39
 #: cola/widgets/submodules.py:115
@@ -920,7 +920,7 @@ msgstr "このサブモジュールを更新しますか?"
 
 #: cola/cmds.py:3869
 msgid "The submodule will be updated using\n"
-msgstr ""
+msgstr "サブモジュールは以下を使用して更新されます\n"
 
 #: cola/cmds.py:3870
 msgid "Update Submodule"
@@ -936,7 +936,7 @@ msgstr "サブモジュールを更新しますか?"
 
 #: cola/cmds.py:3909
 msgid "All submodules will be updated using\n"
-msgstr ""
+msgstr "すべてのサブモジュールは以下を使用して更新されます\n"
 
 #: cola/cmds.py:3910
 msgid "Update Submodules"
@@ -978,15 +978,15 @@ msgstr "差分ツール"
 
 #: cola/editpatch.py:40
 msgid "Edit the following patch, which will then be applied to the worktree to revert the changes:"
-msgstr ""
+msgstr "以下のパッチを編集してください。編集後のパッチは、変更を取り消すためにワークツリーへ適用されます:"
 
 #: cola/editpatch.py:46
 msgid "Edit the following patch, which will then be applied to the staging area to unstage the changes:"
-msgstr ""
+msgstr "以下のパッチを編集してください。編集後のパッチは、変更のステージングを取り消すためにステージングエリアへ適用されます:"
 
 #: cola/editpatch.py:51
 msgid "Edit the following patch, which will then be applied to the staging area to stage the changes:"
-msgstr ""
+msgstr "以下のパッチを編集してください。編集後のパッチは、変更をステージするためにステージングエリアへ適用されます:"
 
 #: cola/editpatch.py:61
 msgid "To avoid applying removal lines ('-'), change them to context lines (' ')."
@@ -1944,7 +1944,7 @@ msgstr "\"git pull\"を使って追跡しているプランチから変更を統
 
 #: cola/widgets/action.py:81
 msgid "Sync out"
-msgstr ""
+msgstr "Sync out"
 
 #: cola/widgets/action.py:83
 msgid "Push changes to tracking branch using \"git push\""
@@ -2056,7 +2056,7 @@ msgstr "コピー"
 
 #: cola/widgets/bookmarks.py:249 cola/widgets/startup.py:386
 msgid "Prune Missing Entries"
-msgstr ""
+msgstr "存在しないエントリを除去"
 
 #: cola/widgets/bookmarks.py:252 cola/widgets/startup.py:389
 msgid "Remove stale entries for repositories that no longer exist"
@@ -2366,7 +2366,7 @@ msgstr "クリア..."
 #: cola/widgets/commitmsg.py:122
 #, python-format
 msgid "Shortcut: %s"
-msgstr ""
+msgstr "ショートカット: %s"
 
 #: cola/widgets/commitmsg.py:145
 msgid "Actions..."
@@ -2755,7 +2755,7 @@ msgstr "現在のコミットからファイルをGrab..."
 
 #: cola/widgets/dag.py:605 cola/widgets/filelist.py:45
 msgid "Trace Evolution of Line Range..."
-msgstr ""
+msgstr "行範囲の履歴を追跡..."
 
 #: cola/widgets/dag.py:622 cola/widgets/diff.py:2064
 msgid "Copy Commit (Short)"
@@ -2767,7 +2767,7 @@ msgstr "自分の変更をコミット"
 
 #: cola/widgets/dag.py:639
 msgid "Pickaxe search for changes containing text"
-msgstr ""
+msgstr "テキストを含む変更を Pickaxe 検索"
 
 #: cola/widgets/dag.py:643
 msgid "Search commit messages"
@@ -2820,7 +2820,7 @@ msgstr "グラフ"
 
 #: cola/widgets/dag.py:1543
 msgid "Display Inline Graph"
-msgstr ""
+msgstr "インライングラフを表示"
 
 #: cola/widgets/dag.py:1548
 msgid "Display Worktree Status"
@@ -2845,7 +2845,7 @@ msgstr " - DAG"
 
 #: cola/widgets/dag.py:1882
 msgid "Trace Evolution of Line Range"
-msgstr ""
+msgstr "行範囲の履歴を追跡"
 
 #: cola/widgets/dag.py:1883
 msgid "Select Line Range"
@@ -3028,7 +3028,7 @@ msgstr ""
 
 #: cola/widgets/diff.py:1517
 msgid "Select a file to view its diff"
-msgstr ""
+msgstr "差分を表示するファイルを選択"
 
 #: cola/widgets/diff.py:1527 cola/widgets/diff.py:2502 cola/widgets/stash.py:51
 #: cola/widgets/stash.py:135 cola/widgets/toolbar.py:327
@@ -3142,7 +3142,7 @@ msgstr "パッチの追加..."
 
 #: cola/widgets/diff.py:2046
 msgid "Error writing patch"
-msgstr ""
+msgstr "パッチの書き込みエラー"
 
 #: cola/widgets/diff.py:2060
 msgid "Click to Copy"
@@ -3262,7 +3262,7 @@ msgstr "履歴の表示"
 
 #: cola/widgets/filelist.py:172
 msgid "Toggle remark of touching commits"
-msgstr ""
+msgstr "関係するコミットの remark 表示を切り替え"
 
 #: cola/widgets/finder.py:63
 msgid ""
@@ -3538,7 +3538,7 @@ msgstr "コミットメッセージのテンプレートを取得"
 
 #: cola/widgets/main.py:552
 msgid "Against Commit... (Diff Mode)"
-msgstr ""
+msgstr "コミットと比較... (差分モード)"
 
 #: cola/widgets/main.py:559
 msgid "Exit Diff Mode"
@@ -3638,11 +3638,11 @@ msgstr "やり直し"
 
 #: cola/widgets/main.py:811
 msgid "Undo Message"
-msgstr ""
+msgstr "メッセージを元に戻す"
 
 #: cola/widgets/main.py:820
 msgid "Redo Message"
-msgstr ""
+msgstr "メッセージをやり直し"
 
 #: cola/widgets/main.py:830
 msgid "Cut"
@@ -3680,12 +3680,12 @@ msgstr "レイアウト"
 #: cola/widgets/main.py:1301
 #, python-brace-format
 msgid "Undo \"{}\""
-msgstr ""
+msgstr "元に戻す \\"
 
 #: cola/widgets/main.py:1309
 #, python-brace-format
 msgid "Redo \"{}\""
-msgstr ""
+msgstr "やり直し \\"
 
 #: cola/widgets/main.py:1562
 msgid ""
@@ -4270,12 +4270,12 @@ msgstr "全てCollapse"
 #: cola/widgets/remote.py:123
 #, python-format
 msgid "Pushed %(count)s / %(total)s remotes"
-msgstr ""
+msgstr "%(count)s / %(total)s 件のリモートへプッシュしました"
 
 #: cola/widgets/remote.py:125
 #, python-format
 msgid "Pushed: %s"
-msgstr ""
+msgstr "プッシュしました: %s"
 
 #: cola/widgets/remote.py:126
 #, python-format
@@ -4430,19 +4430,19 @@ msgstr "取得(fetch)"
 msgid ""
 "The upstream branch will be configured when branches are pushed.\n"
 "This can affect all subsequent pushes."
-msgstr ""
+msgstr "アップストリームブランチは、ブランチのプッシュ時に設定されます。\nこれは後続のすべてのプッシュに影響する可能性があります。"
 
 #: cola/widgets/remote.py:1002
 msgid "Do you want this setting to be remembered and apply to future pushes?"
-msgstr ""
+msgstr "この設定を記憶して、今後のプッシュにも適用しますか？"
 
 #: cola/widgets/remote.py:1004
 msgid "Yes, remember this setting for future pushes"
-msgstr ""
+msgstr "はい、この設定を記憶して今後のプッシュに適用する"
 
 #: cola/widgets/remote.py:1005
 msgid "No, enable this setting just once for the next push"
-msgstr ""
+msgstr "いいえ、次のプッシュのときだけこの設定を有効にする"
 
 #: cola/widgets/search.py:52 cola/widgets/search.py:57
 msgid "yyyy-MM-dd"
@@ -4820,15 +4820,15 @@ msgstr "差分で検索"
 
 #: cola/widgets/text.py:401
 msgid "Find the previous occurrence of the phrase"
-msgstr ""
+msgstr "前の出現箇所を検索"
 
 #: cola/widgets/text.py:405
 msgid "Find the next occurrence of the phrase"
-msgstr ""
+msgstr "次の出現箇所を検索"
 
 #: cola/widgets/text.py:408
 msgid "Match Case"
-msgstr ""
+msgstr "大文字と小文字を区別"
 
 #: cola/widgets/text.py:409
 msgid "Whole Words"
@@ -4852,7 +4852,7 @@ msgstr "すべてをコピー"
 
 #: cola/widgets/text.py:1177
 msgid "Copy Selection"
-msgstr ""
+msgstr "選択範囲をコピー"
 
 #: cola/widgets/toolbar.py:180
 msgid "Follow System Style"
