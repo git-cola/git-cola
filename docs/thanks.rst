@@ -336,6 +336,7 @@ Thanks
 * yael levi
 * YAMAMOTO Kenyu
 * Yi EungJun
+* Yuki @yuk1-kondo
 * Zauber Paracelsus
 * Zeioth
 * Zhang Han
