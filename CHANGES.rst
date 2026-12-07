@@ -16,8 +16,9 @@ Fixes
 
 Translations
 ------------
-* Updated Japanese translation for Preferences and intra-line diff strings.
+* Updated Japanese translation now covers all translations.
   (`#1665 <https://github.com/git-cola/git-cola/pull/1665>`_)
+  (`#1666 <https://github.com/git-cola/git-cola/pull/1666>`_)
 
 
 v4.20.1
