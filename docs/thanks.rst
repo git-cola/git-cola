@@ -95,6 +95,7 @@ Thanks
 * Erop @EgZvor
 * Erwan Bousse
 * Fabio Coatti
+* Farhan Mallik
 * Fang Pengfei
 * feinstaub
 * Felipe Morales
