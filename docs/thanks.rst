@@ -118,6 +118,7 @@ Thanks
 * Gyuris Gellért
 * Harro Verton
 * Hannes @kannes
+* Harkirat Singh
 * Hendrix4858
 * Hoernchen
 * hydrargyrum
