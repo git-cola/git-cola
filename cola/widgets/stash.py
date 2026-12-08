@@ -307,7 +307,7 @@ class StashView(standard.Dialog):
         name = stash.strip_stash_prefix(self.selected_name() or '')
         context = self.context
         index = get(self.recreate_index)
-        self.context.model.last_stash_name = name
+        self.model.prev_stash_name = name
         cmds.do(stash.ApplyStash, context, selection, index, pop)
         self.update_from_model()
 
@@ -321,7 +321,7 @@ class StashView(standard.Dialog):
         stash_name, ok = qtutils.prompt(
             N_('Enter a name for the stash'),
             title=N_('Save Stash'),
-            text=self.context.model.last_stash_name,
+            text=self.model.prev_stash_name,
             parent=self,
         )
         if not ok or not stash_name:
@@ -359,6 +359,7 @@ class StashView(standard.Dialog):
         state = super().export_state()
         current_index = self.save_modes.current_index()
         state['keep_index'] = stash.should_keep_index(current_index)
+        state['prev_stash_name'] = self.model.prev_stash_name
         state['stash_index'] = stash.should_stash_staged(current_index)
         state['recreate_index'] = get(self.recreate_index)
         state['sizes'] = get(self.splitter)
@@ -370,6 +371,7 @@ class StashView(standard.Dialog):
         keep_index = bool(state.get('keep_index', True))
         recreate_index = bool(state.get('recreate_index', True))
         stash_index = bool(state.get('stash_index', False))
+        self.model.prev_stash_name = state.get('prev_stash_name', '')
 
         # It would be simpler to have a "save_mode" instead of individual booleans.
         # This is done for compatibility with older versions.

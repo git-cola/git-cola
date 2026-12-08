@@ -57,7 +57,7 @@ def test_stash_copy_no_selection_is_noop(app_context, qapp):
     set_clipboard.assert_not_called()
 
 
-def test_stash_save_prefills_last_applied_name_across_views(app_context, qapp):
+def test_stash_save_prefills_previously_applied_name_across_views(app_context, qapp):
     helper.commit_files()
     helper.write_file('A', 'change')
     helper.run_git('stash', 'push', '-m', 'Add x feature about y')
@@ -70,10 +70,13 @@ def test_stash_save_prefills_last_applied_name_across_views(app_context, qapp):
     assert prompt.call_args.kwargs['text'] == ''
 
     view.stash_pop()
-    assert app_context.model.last_stash_name == 'Add x feature about y'
+    assert view.model.prev_stash_name == 'Add x feature about y'
 
     helper.write_file('A', 'change 2')
     reopened_view = _make_stash_view(app_context, qapp)
+    # Emulate the effect of export_state() + apply_state().
+    reopened_view.model.prev_stash_name = view.model.prev_stash_name
+
     with patch.object(
         stash_widget.qtutils,
         'prompt',
@@ -86,7 +89,7 @@ def test_stash_save_prefills_last_applied_name_across_views(app_context, qapp):
     assert names == ['On main: Add x feature about y - 2']
 
 
-def test_failed_apply_updates_last_stash_name(app_context, qapp):
+def test_failed_apply_updates_prev_stash_name(app_context, qapp):
     helper.commit_files()
     helper.write_file('A', 'change 1')
     helper.run_git('stash', 'push', '-m', 'First stash')
@@ -95,9 +98,9 @@ def test_failed_apply_updates_last_stash_name(app_context, qapp):
 
     view = _make_stash_view(app_context, qapp)
     view.stash_apply()
-    assert app_context.model.last_stash_name == 'Second stash'
+    assert view.model.prev_stash_name == 'Second stash'
 
     # Apply the other stash when worktree already has conflicting local edits.
     view.stash_list.setCurrentRow(1)
     view.stash_apply()
-    assert app_context.model.last_stash_name == 'First stash'
+    assert view.model.prev_stash_name == 'First stash'

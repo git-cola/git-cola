@@ -26,6 +26,7 @@ class StashModel:
         self.context = context
         self.git = context.git
         self.model = model = context.model
+        self.prev_stash_name = ''  # Managed by StashView.{export,apply}_state().
         if not model.initialized:
             model.update_status()
 
