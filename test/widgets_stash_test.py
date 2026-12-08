@@ -104,3 +104,144 @@ def test_failed_apply_updates_prev_stash_name(app_context, qapp):
     view.stash_list.setCurrentRow(1)
     view.stash_apply()
     assert view.model.prev_stash_name == 'First stash'
+
+
+def _visible_rows(view):
+    return [
+        i
+        for i in range(view.stash_list.count())
+        if not view.stash_list.item(i).isHidden()
+    ]
+
+
+def test_filter_by_title_updates_visibility_and_selection(app_context, qapp):
+    helper.commit_files()
+    helper.write_file('A', 'first change\n')
+    helper.run_git('stash', 'push', '-m', 'Auth bugfix')
+    helper.write_file('A', 'second change\n')
+    helper.run_git('stash', 'push', '-m', 'UI polish')
+
+    view = _make_stash_view(app_context, qapp)
+    assert _visible_rows(view) == [0, 1]
+    assert view.selected_stash() == 'stash@{0}'
+
+    # Case-insensitive title match moves selection to the matching stash.
+    view.filter_text.setText('auth')
+    assert _visible_rows(view) == [1]
+    assert view.selected_stash() == 'stash@{1}'
+    assert 'first change' in view.stash_text.toPlainText()
+    assert view.apply_button.isEnabled()
+    assert view.drop_button.isEnabled()
+
+    # Non-matching filter clears selection, diff text, and item actions.
+    view.filter_text.setText('does-not-exist')
+    assert _visible_rows(view) == []
+    assert view.selected_stash() is None
+    assert view.stash_text.toPlainText() == ''
+    assert not view.apply_button.isEnabled()
+    assert not view.pop_button.isEnabled()
+    assert not view.drop_button.isEnabled()
+    assert not view.rename_button.isEnabled()
+    assert not view.recreate_index.isEnabled()
+
+    # Clearing filter restores visibility and selects the first stash again.
+    view.filter_text.setText('')
+    assert _visible_rows(view) == [0, 1]
+    assert view.selected_stash() == 'stash@{0}'
+    assert 'second change' in view.stash_text.toPlainText()
+    assert view.apply_button.isEnabled()
+
+
+def test_filter_preserves_visible_current_selection(app_context, qapp):
+    helper.commit_files()
+    helper.write_file('A', 'alpha\n')
+    helper.run_git('stash', 'push', '-m', 'Feature alpha')
+    helper.write_file('A', 'beta\n')
+    helper.run_git('stash', 'push', '-m', 'Feature beta')
+
+    view = _make_stash_view(app_context, qapp)
+    view.stash_list.setCurrentRow(1)
+    assert view.selected_stash() == 'stash@{1}'
+
+    # Filtering to "feature" matches both items; current selection must remain row 1.
+    view.filter_text.setText('feature')
+    assert _visible_rows(view) == [0, 1]
+    assert view.selected_stash() == 'stash@{1}'
+
+
+def test_filter_content_searches_diffs_lazily_and_caches(app_context, qapp):
+    helper.commit_files()
+    helper.write_file('A', 'unique_token_inside_diff\n')
+    helper.run_git('stash', 'push', '-m', 'First item')
+    helper.write_file('A', 'ordinary_change\n')
+    helper.run_git('stash', 'push', '-m', 'Second item')
+
+    view = _make_stash_view(app_context, qapp)
+
+    # Without content search enabled, diff-only tokens do not match.
+    view.filter_text.setText('unique_token_inside_diff')
+    assert _visible_rows(view) == []
+
+    # Enabling content search reveals the stash whose diff contains the token.
+    with patch.object(
+        view.model, 'stash_diff', wraps=view.model.stash_diff
+    ) as stash_diff:
+        view.filter_content_checkbox.setChecked(True)
+        assert _visible_rows(view) == [1]
+        assert view.selected_stash() == 'stash@{1}'
+        first_call_count = stash_diff.call_count
+        assert first_call_count >= 1
+
+        # Narrowing the query further reuses the cached diffs without extra git calls
+        # for already-cached stashes.
+        view._diff_cache[view.oids[0]] = 'cached_zero'
+        view._diff_cache[view.oids[1]] = 'unique_token_inside_diff'
+        before = stash_diff.call_count
+        view.filter_text.setText('unique_token')
+        assert _visible_rows(view) == [1]
+        assert stash_diff.call_count == before
+
+
+def test_update_from_model_preserves_filter_and_retains_diff_cache(app_context, qapp):
+    helper.commit_files()
+    helper.write_file('A', 'alpha_diff_token\n')
+    helper.run_git('stash', 'push', '-m', 'Alpha fix')
+    helper.write_file('A', 'beta_diff_token\n')
+    helper.run_git('stash', 'push', '-m', 'Beta fix')
+
+    view = _make_stash_view(app_context, qapp)
+    alpha_oid = view.oids[1]
+    view.filter_content_checkbox.setChecked(True)
+    view.filter_text.setText('alpha_diff_token')
+    assert _visible_rows(view) == [1]
+    assert alpha_oid in view._diff_cache
+
+    helper.write_file('A', 'followup_token\n')
+    helper.run_git('stash', 'push', '-m', 'Alpha follow-up')
+    with patch.object(
+        view.model, 'stash_diff', wraps=view.model.stash_diff
+    ) as stash_diff:
+        view.update_from_model()
+
+    # The OID-keyed cache entry for "Alpha fix" is retained after shifting from
+    # stash@{1} to stash@{2}, so refreshing only fetches the new stash diff.
+    assert alpha_oid in view._diff_cache
+    called_refs = [call.args[0] for call in stash_diff.call_args_list]
+    assert alpha_oid not in called_refs
+    assert view.oids[0] in called_refs
+
+    assert _visible_rows(view) == [2]
+    assert view.selected_stash() == 'stash@{2}'
+
+    view.filter_content_checkbox.setChecked(False)
+    view.filter_text.setText('alpha')
+    assert _visible_rows(view) == [0, 2]
+    assert view.selected_stash() == 'stash@{0}'
+
+
+def test_focus_filter_focuses_and_selects_text(app_context, qapp):
+    helper.commit_files()
+    view = _make_stash_view(app_context, qapp)
+    view.filter_text.setText('bugfix')
+    view.focus_filter()
+    assert view.filter_text.selectedText() == 'bugfix'

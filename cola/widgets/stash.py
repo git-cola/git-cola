@@ -1,4 +1,5 @@
 """Widgets for manipulating git stashes"""
+from qtpy import QtWidgets
 from qtpy.QtCore import Qt
 
 from .. import cmds
@@ -32,11 +33,21 @@ class StashView(standard.Dialog):
         self.model = model
         self.stashes = []
         self.revids = []
+        self.oids = []
         self.names = []
+        self._diff_cache = {}
 
         self.setWindowTitle(N_('Stash'))
         if parent is not None:
             self.setWindowModality(Qt.WindowModal)
+
+        self.filter_text = text.LineEdit(parent=self, clear_button=True)
+        self.filter_text.setPlaceholderText(N_('Filter stashes...'))
+        self.filter_text.setToolTip(N_('Filter stashes by title\nShortcut: Ctrl+L'))
+        self.filter_content_checkbox = qtutils.checkbox(
+            text=N_('Content'),
+            tooltip=N_('Also search within stash diff content'),
+        )
 
         self.stash_list = standard.ListWidget(parent=self)
         self.stash_text = diff.DiffTextEdit(context, self)
@@ -90,8 +101,23 @@ class StashView(standard.Dialog):
         )
 
         # Arrange layouts
+        self.filter_layout = qtutils.hbox(
+            defs.no_margin,
+            defs.spacing,
+            self.filter_text,
+            self.filter_content_checkbox,
+        )
+        self.list_layout = qtutils.vbox(
+            defs.no_margin,
+            defs.spacing,
+            self.filter_layout,
+            self.stash_list,
+        )
+        self.list_widget = QtWidgets.QWidget(self)
+        self.list_widget.setLayout(self.list_layout)
+
         self.splitter = qtutils.splitter(
-            Qt.Horizontal, self.stash_list, self.stash_text
+            Qt.Horizontal, self.list_widget, self.stash_text
         )
         self.splitter.setChildrenCollapsible(False)
 
@@ -171,7 +197,18 @@ class StashView(standard.Dialog):
         self.show_help_action = qtutils.add_action(
             self, N_('Show Help'), lambda: show_help(context), hotkeys.QUESTION
         )
+        self.focus_filter_action = qtutils.add_action(
+            self,
+            N_('Focus Filter'),
+            self.focus_filter,
+            hotkeys.FOCUS,
+            hotkeys.FILTER,
+        )
 
+        self.filter_text.textChanged.connect(lambda _text: self.apply_filter())
+        self.filter_content_checkbox.toggled.connect(
+            lambda _checked: self.apply_filter()
+        )
         self.stash_list.itemSelectionChanged.connect(self.item_selected)
         qtutils.connect_button(self.save_button, self.stash_save)
         qtutils.connect_button(self.rename_button, self.stash_rename)
@@ -203,11 +240,61 @@ class StashView(standard.Dialog):
         stash_list = self.names
         return qtutils.selected_item(list_widget, stash_list)
 
+    def focus_filter(self):
+        """Focus and select the stash filter input"""
+        self.filter_text.setFocus()
+        self.filter_text.selectAll()
+
+    def _matches_filter(self, row, needle, include_content):
+        if not needle:
+            return True
+        if needle in self.stashes[row].lower():
+            return True
+        if not include_content:
+            return False
+        oid = self.oids[row]
+        try:
+            diff_content = self._diff_cache[oid]
+        except KeyError:
+            diff_content = self._diff_cache[oid] = self.model.stash_diff(oid).lower()
+        return needle in diff_content
+
+    def apply_filter(self):
+        """Filter the stash list dynamically by title and optionally diff content"""
+        needle = get(self.filter_text).strip().lower()
+        include_content = get(self.filter_content_checkbox)
+
+        first_visible = None
+        current_item = self.stash_list.currentItem()
+
+        for idx in range(self.stash_list.count()):
+            item = self.stash_list.item(idx)
+            matches = self._matches_filter(idx, needle, include_content)
+            item.setHidden(not matches)
+            if matches and first_visible is None:
+                first_visible = item
+
+        if (
+            current_item is None
+            or current_item.isHidden()
+            or not current_item.isSelected()
+        ):
+            if first_visible is not None:
+                self.stash_list.setCurrentItem(first_visible)
+            else:
+                self.stash_list.clearSelection()
+                self.stash_list.setCurrentItem(None)
+                self.stash_text.setPlainText('')
+                self.update_actions()
+
+        return first_visible is not None
+
     def item_selected(self):
         """Shows the current stash in the main view."""
         self.update_actions()
         selection = self.selected_stash()
         if not selection:
+            self.stash_text.setPlainText('')
             return
         diff_text = self.model.stash_diff(selection)
         self.stash_text.setPlainText(diff_text)
@@ -236,17 +323,14 @@ class StashView(standard.Dialog):
         stashes, revids, author_dates, names = self.model.stash_info()
         self.stashes = stashes
         self.revids = revids
+        self.oids = self.model.stash_oids()
         self.names = names
 
-        displayed = False
         self.stash_list.clear()
         self.stash_list.addItems(self.stashes)
-        if self.stash_list.count() > 0:
-            for i in range(self.stash_list.count()):
-                self.stash_list.item(i).setToolTip(author_dates[i])
-            item = self.stash_list.item(0)
-            self.stash_list.setCurrentItem(item)
-            displayed = True
+        for i in range(self.stash_list.count()):
+            self.stash_list.item(i).setToolTip(author_dates[i])
+        displayed = self.apply_filter()
 
         # "Stash Index" depends on staged changes, so disable this option
         # if there are no staged changes.
@@ -402,6 +486,7 @@ ctrl + 2, alt + s   set save mode to "Staged only"
 ctrl + 3, alt + u   set save mode to "Unstaged only"
 ctrl + enter        apply stash
 ctrl + s            save stash
+ctrl + l            focus stash filter
 """
     )
     title = N_('Help')

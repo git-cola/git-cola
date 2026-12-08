@@ -33,6 +33,10 @@ class StashModel:
     def stash_list(self, *args: str) -> list[str]:
         return self.git.stash('list', *args)[STDOUT].splitlines()
 
+    def stash_oids(self) -> list[str]:
+        """Return commit object IDs for each stash entry."""
+        return self.stash_list('--format=%H')
+
     def is_staged(self) -> bool:
         return bool(self.model.staged)
 
