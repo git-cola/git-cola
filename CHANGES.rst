@@ -10,9 +10,10 @@ Fixes
   (`#1664 <https://github.com/git-cola/git-cola/pull/1664>`_)
 
 * The check that prevents entering amend mode now correctly guards against an
-  in-progress rebase. The window title now correctly displays when a cherry-pick
+  in-progress cherry-pick. The window title now correctly displays when a cherry-pick
   is in progress.
   (`#1660 <https://github.com/git-cola/git-cola/pull/1660>`_)
+  (`#1667 <https://github.com/git-cola/git-cola/pull/1667>`_)
 
 Translations
 ------------
