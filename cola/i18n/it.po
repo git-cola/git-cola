@@ -4,86 +4,93 @@
 # Paolo Ciarrocchi <paolo.ciarrocchi@gmail.com>, 2007
 # Michele Ballabio <barra_cuda@katamail.com>, 2007.
 #
+# SPDX-FileCopyrightText: 2026 Paolo Zamponi <feus73@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: git-cola VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-10-17 01:06-0700\n"
-"PO-Revision-Date: 2008-03-12 22:12+0100\n"
-"Last-Translator: David Aguilar <davvid@gmail.com>\n"
-"Language-Team: Italian\n"
-"Language: \n"
+"PO-Revision-Date: 2026-12-09 10:28+0100\n"
+"Last-Translator: Paolo Zamponi <feus73@gmail.com>\n"
+"Language-Team: Italian <kde-i18n-it@kde.org>\n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 26.08.3\n"
 
 #: cola/actions.py:76
-#, fuzzy
 msgid "Next File"
-msgstr "Seleziona tutto"
+msgstr "File successivo"
 
 #: cola/actions.py:85
 msgid "Previous File"
-msgstr ""
+msgstr "File precedente"
 
 #: cola/app.py:434
 #, python-format
-msgid "fatal: \"%s\" is not a directory.  Please specify a correct --repo <path>."
+msgid ""
+"fatal: \"%s\" is not a directory.  Please specify a correct --repo <path>."
 msgstr ""
+"errore fatale: «%s» non è una cartella. Specifica un percorso corretto con --r"
+"epo <percorso>"
 
 #: cola/app.py:563
 #, python-format
 msgid "%(app_name)s is already running"
-msgstr ""
+msgstr "%(app_name)s è già in esecuzione"
 
 #: cola/app.py:564
 #, python-format
 msgid "%(app_name)s is already running in %(dirname)s (--single-instance)."
-msgstr ""
+msgstr "%(app_name)s è già in esecuzione in %(dirname)s (--single-instance)."
 
 #: cola/app.py:714
 msgid "Error Opening Repository"
-msgstr ""
+msgstr "Errore nell'apertura del repository"
 
 #: cola/app.py:722 cola/widgets/startup.py:266
 msgid "Repository Not Found"
-msgstr ""
+msgstr "Repository non trovato"
 
 #: cola/app.py:723 cola/widgets/bookmarks.py:484
-#, fuzzy, python-format
+#, python-format
 msgid "%s is not a Git repository."
-msgstr "Archivio Git"
+msgstr "%s non è un repository Git."
 
 #: cola/app.py:724
 msgid "Create a new repository at that location?"
-msgstr ""
+msgstr "Creare un nuovo repository in questa posizione?"
 
 #: cola/app.py:725
 msgid "Create"
-msgstr ""
+msgstr "Crea"
 
 #: cola/app.py:727 cola/guicmds.py:118
-#, fuzzy
 msgid "Error Creating Repository"
-msgstr "Crea nuovo archivio"
+msgstr "Errore nella creazione del repository"
 
 #: cola/cmds.py:163
 msgid "Abort Applying Patch..."
-msgstr ""
+msgstr "Interruzione dell'applicazione della patch..."
 
 #: cola/cmds.py:164
 msgid "Aborting applying the current patch?"
-msgstr ""
+msgstr "Interrompere l'applicazione della patch corrente?"
 
 #: cola/cmds.py:166
 msgid ""
 "Aborting a patch can cause uncommitted changes to be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
+"L'interruzione di una patch può causare la perdita delle modifiche non registr"
+"ate nel commit.\n"
+"Non sarà possibile recuperare le modifiche non registrate nel commit."
 
 #: cola/cmds.py:169
 msgid "Abort Applying Patch"
-msgstr ""
+msgstr "Interrompi l'applicazione della patch"
 
 #: cola/cmds.py:183 cola/cmds.py:215 cola/cmds.py:248 cola/cmds.py:332
 #: cola/cmds.py:344 cola/cmds.py:362 cola/cmds.py:375 cola/cmds.py:540
@@ -94,17 +101,16 @@ msgstr ""
 #: cola/models/stash.py:75 cola/models/stash.py:99 cola/models/stash.py:124
 #: cola/models/stash.py:155 cola/widgets/bookmarks.py:484
 #: cola/widgets/branch.py:885
-#, fuzzy
 msgid "Error"
-msgstr "errore"
+msgstr "Errore"
 
 #: cola/cmds.py:195 cola/widgets/main.py:330
 msgid "Abort Cherry-Pick..."
-msgstr ""
+msgstr "Interruzione del Cherry-Pick..."
 
 #: cola/cmds.py:196
 msgid "Aborting the current cherry-pick?"
-msgstr ""
+msgstr "Interrompere il Cherry-Pick corrente?"
 
 #: cola/cmds.py:198
 msgid ""
@@ -132,7 +138,8 @@ msgid ""
 msgstr ""
 "Interrompere fusione?\n"
 "\n"
-"L'interruzione della fusione attuale causerà la perdita di *TUTTE* le modifiche non ancora presenti nell'archivio.\n"
+"L'interruzione della fusione attuale causerà la perdita di *TUTTE* le modifich"
+"e non ancora presenti nell'archivio.\n"
 "\n"
 "Continuare con l'interruzione della fusione attuale?"
 
@@ -187,7 +194,8 @@ msgstr ""
 
 #: cola/cmds.py:558
 msgid ""
-"This operation will replace the selected unmerged files with content from the branch being merged using \"git checkout --theirs\".\n"
+"This operation will replace the selected unmerged files with content from the "
+"branch being merged using \"git checkout --theirs\".\n"
 "*ALL* uncommitted changes will be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
@@ -206,7 +214,8 @@ msgstr ""
 
 #: cola/cmds.py:599
 msgid ""
-"This operation will replace the selected unmerged files with content from your current branch using \"git checkout --ours\".\n"
+"This operation will replace the selected unmerged files with content from your"
+" current branch using \"git checkout --ours\".\n"
 "*ALL* uncommitted changes will be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
@@ -569,7 +578,9 @@ msgstr ""
 #: cola/cmds.py:2114
 #, fuzzy, python-format
 msgid "%s: No such file or directory."
-msgstr "errore grave: impossibile effettuare lo stat del path %s: file o directory non trovata"
+msgstr ""
+"errore grave: impossibile effettuare lo stat del path %s: file o directory non"
+" trovata"
 
 #: cola/cmds.py:2141
 msgid "Error: Unconfigured commit template"
@@ -996,19 +1007,26 @@ msgid "Difftool"
 msgstr "Opzioni"
 
 #: cola/editpatch.py:40
-msgid "Edit the following patch, which will then be applied to the worktree to revert the changes:"
+msgid ""
+"Edit the following patch, which will then be applied to the worktree to revert"
+" the changes:"
 msgstr ""
 
 #: cola/editpatch.py:46
-msgid "Edit the following patch, which will then be applied to the staging area to unstage the changes:"
+msgid ""
+"Edit the following patch, which will then be applied to the staging area to un"
+"stage the changes:"
 msgstr ""
 
 #: cola/editpatch.py:51
-msgid "Edit the following patch, which will then be applied to the staging area to stage the changes:"
+msgid ""
+"Edit the following patch, which will then be applied to the staging area to st"
+"age the changes:"
 msgstr ""
 
 #: cola/editpatch.py:61
-msgid "To avoid applying removal lines ('-'), change them to context lines (' ')."
+msgid ""
+"To avoid applying removal lines ('-'), change them to context lines (' ')."
 msgstr ""
 
 #: cola/editpatch.py:63
@@ -1025,7 +1043,9 @@ msgid "Lines starting with '%s' will be ignored."
 msgstr ""
 
 #: cola/editpatch.py:67
-msgid "It is not necessary to update the hunk header lines as they will be regenerated automatically."
+msgid ""
+"It is not necessary to update the hunk header lines as they will be regenerate"
+"d automatically."
 msgstr ""
 
 #: cola/editpatch.py:103
@@ -1040,21 +1060,28 @@ msgstr "Fidati delle date di modifica dei file\n"
 
 #: cola/fsmonitor.py:244
 msgid ""
-"File system change monitoring: disabled because the limit on the total number of inotify watches was reached.  You may be able to increase the limit on the number of watches by running:\n"
+"File system change monitoring: disabled because the limit on the total number "
+"of inotify watches was reached.  You may be able to increase the limit on the "
+"number of watches by running:\n"
 "\n"
-"    echo fs.inotify.max_user_watches=100000 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p\n"
+"    echo fs.inotify.max_user_watches=100000 | sudo tee -a /etc/sysctl.conf && "
+"sudo sysctl -p\n"
 msgstr ""
 
 #: cola/fsmonitor.py:615
-msgid "File system change monitoring: disabled because \"cola.inotify\" is false.\n"
+msgid ""
+"File system change monitoring: disabled because \"cola.inotify\" is false.\n"
 msgstr ""
 
 #: cola/fsmonitor.py:628
-msgid "File system change monitoring: disabled because pywin32 is not installed.\n"
+msgid ""
+"File system change monitoring: disabled because pywin32 is not installed.\n"
 msgstr ""
 
 #: cola/fsmonitor.py:634
-msgid "File system change monitoring: disabled because libc does not support the inotify system calls.\n"
+msgid ""
+"File system change monitoring: disabled because libc does not support the inot"
+"ify system calls.\n"
 msgstr ""
 
 #: cola/gitcmds.py:711
@@ -1063,7 +1090,9 @@ msgid "Nothing to do"
 msgstr "Niente da clonare da %s."
 
 #: cola/gitcmds.py:1046
-msgid "Hint: The \"Actions > Abort Cherry-Pick\" menu action can be used to cancel the current cherry-pick."
+msgid ""
+"Hint: The \"Actions > Abort Cherry-Pick\" menu action can be used to cancel th"
+"e current cherry-pick."
 msgstr ""
 
 #: cola/guicmds.py:52 cola/widgets/branch.py:335
@@ -1756,72 +1785,72 @@ msgstr ""
 #: cola/widgets/about.py:432 cola/widgets/about.py:445
 #: cola/widgets/about.py:469
 msgid "Traditional Chinese (Taiwan) translation"
-msgstr ""
+msgstr "Traduzione in cinese tradizionale (Taiwan)"
 
 #: cola/widgets/about.py:435 cola/widgets/about.py:479
 msgid "Czech translation"
-msgstr ""
+msgstr "Traduzione in ceco"
 
 #: cola/widgets/about.py:436 cola/widgets/about.py:465
 #: cola/widgets/about.py:466
 msgid "French translation"
-msgstr ""
+msgstr "Traduzione in francese"
 
 #: cola/widgets/about.py:437 cola/widgets/about.py:471
 #: cola/widgets/about.py:477
 msgid "Spanish translation"
-msgstr ""
+msgstr "Traduzione in spagnolo"
 
 #: cola/widgets/about.py:438
 msgid "Polish translation"
-msgstr ""
+msgstr "Traduzione in polacco"
 
 #: cola/widgets/about.py:439 cola/widgets/about.py:454
 #: cola/widgets/about.py:455
 msgid "Brazilian translation"
-msgstr ""
+msgstr "Traduzione in brasiliano"
 
 #: cola/widgets/about.py:440 cola/widgets/about.py:450
 msgid "Simplified Chinese translation"
-msgstr ""
+msgstr "Traduzione in cinese semplificato"
 
 #: cola/widgets/about.py:441 cola/widgets/about.py:456
 #: cola/widgets/about.py:462 cola/widgets/about.py:464
 msgid "Japanese translation"
-msgstr ""
+msgstr "Traduzione in giapponese"
 
 #: cola/widgets/about.py:442
 msgid "Ukrainian translation"
-msgstr ""
+msgstr "Traduzione in ucraino"
 
 #: cola/widgets/about.py:447 cola/widgets/about.py:478
 msgid "Hungarian translation"
-msgstr ""
+msgstr "Traduzione in ungherese"
 
 #: cola/widgets/about.py:448 cola/widgets/about.py:459
 #: cola/widgets/about.py:472
 msgid "Turkish translation"
-msgstr ""
+msgstr "Traduzione in turco"
 
 #: cola/widgets/about.py:449 cola/widgets/about.py:451
 #: cola/widgets/about.py:460 cola/widgets/about.py:474
 #: cola/widgets/about.py:475 cola/widgets/about.py:476
 #: cola/widgets/about.py:480
 msgid "Translation"
-msgstr ""
+msgstr "Traduzione"
 
 #: cola/widgets/about.py:452 cola/widgets/about.py:473
 msgid "Indonesian translation"
-msgstr ""
+msgstr "Traduzione in indonesiano"
 
 #: cola/widgets/about.py:453 cola/widgets/about.py:458
 msgid "Russian translation"
-msgstr ""
+msgstr "Traduzione in russo"
 
 #: cola/widgets/about.py:457 cola/widgets/about.py:461
 #: cola/widgets/about.py:463
 msgid "German translation"
-msgstr ""
+msgstr "Traduzione in tedesco"
 
 #: cola/widgets/about.py:489
 #, python-format
@@ -1843,7 +1872,8 @@ msgid ""
 "\n"
 "        <br>\n"
 "        <p>\n"
-"            We invite you to participate in translation by adding or updating\n"
+"            We invite you to participate in translation by adding or updating"
+"\n"
 "            a translation and opening a pull request.\n"
 "        </p>\n"
 "\n"
@@ -2466,7 +2496,8 @@ msgid ""
 msgstr ""
 "Nessuna modifica per la nuova revisione.\n"
 "\n"
-"Devi preparare per una nuova revisione almeno 1 file prima di effettuare questa operazione."
+"Devi preparare per una nuova revisione almeno 1 file prima di effettuare quest"
+"a operazione."
 
 #: cola/widgets/commitmsg.py:576
 msgid "Would you like to stage and commit all modified files?"
@@ -2652,7 +2683,8 @@ msgstr "Rami"
 #: cola/widgets/createbranch.py:263
 #, fuzzy, python-format
 msgid "Resetting \"%(branch)s\" to \"%(revision)s\" will lose commits."
-msgstr "Ripristinare '%s' a '%s' comporterà la perdita delle seguenti revisioni:"
+msgstr ""
+"Ripristinare '%s' a '%s' comporterà la perdita delle seguenti revisioni:"
 
 #: cola/widgets/createbranch.py:278
 #, python-format
@@ -3784,7 +3816,9 @@ msgid "Squash the merged commits into a single commit"
 msgstr ""
 
 #: cola/widgets/merge.py:59
-msgid "Always create a merge commit when enabled, even when the merge is a fast-forward update"
+msgid ""
+"Always create a merge commit when enabled, even when the merge is a fast-forwa"
+"rd update"
 msgstr ""
 
 #: cola/widgets/merge.py:63
@@ -3793,7 +3827,9 @@ msgid "No fast forward"
 msgstr "Solo fast forward"
 
 #: cola/widgets/merge.py:68
-msgid "Commit the merge if there are no conflicts.  Uncheck to leave the merge uncommitted"
+msgid ""
+"Commit the merge if there are no conflicts.  Uncheck to leave the merge uncomm"
+"itted"
 msgstr ""
 
 #: cola/widgets/merge.py:78
@@ -3857,7 +3893,9 @@ msgid ""
 msgstr ""
 
 #: cola/widgets/prefs.py:182
-msgid "Enable file system change monitoring using inotify on Linux and win32event on Windows"
+msgid ""
+"Enable file system change monitoring using inotify on Linux and win32event on "
+"Windows"
 msgstr ""
 
 #: cola/widgets/prefs.py:189
@@ -4323,7 +4361,9 @@ msgid "Fast-forward only"
 msgstr "Solo fast forward"
 
 #: cola/widgets/remote.py:240
-msgid "Refuse to merge unless the current HEAD is already up-to-date or the merge can be resolved as a fast-forward"
+msgid ""
+"Refuse to merge unless the current HEAD is already up-to-date or the merge can"
+" be resolved as a fast-forward"
 msgstr ""
 
 #: cola/widgets/remote.py:248
@@ -4340,7 +4380,9 @@ msgid "Force"
 msgstr ""
 
 #: cola/widgets/remote.py:258
-msgid "Allow non-fast-forward updates.  Using \"force\" can cause the remote repository to lose commits; use it with care"
+msgid ""
+"Allow non-fast-forward updates.  Using \"force\" can cause the remote reposito"
+"ry to lose commits; use it with care"
 msgstr ""
 
 #: cola/widgets/remote.py:267
@@ -4810,7 +4852,9 @@ msgid "Submodule branch to track (optional)"
 msgstr ""
 
 #: cola/widgets/submodules.py:104
-msgid "Create a shallow clone with history truncated to the specified number of revisions.  0 performs a full clone."
+msgid ""
+"Create a shallow clone with history truncated to the specified number of revis"
+"ions.  0 performs a full clone."
 msgstr ""
 
 #: cola/widgets/submodules.py:109
