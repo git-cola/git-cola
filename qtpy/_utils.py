@@ -6,20 +6,20 @@
 # -----------------------------------------------------------------------------
 
 """Provides utility functions for use by QtPy itself."""
-from functools import wraps
+from functools import cache, wraps
 from typing import TYPE_CHECKING
 
-import qtpy
+from . import QtModuleNotInstalledError
 
 if TYPE_CHECKING:
-    from qtpy.QtWidgets import QAction
+    from .QtWidgets import QAction
 
 
 def _wrap_missing_optional_dep_error(
     attr_error,
     *,
     import_error,
-    wrapper=qtpy.QtModuleNotInstalledError,
+    wrapper=QtModuleNotInstalledError,
     **wrapper_kwargs,
 ):
     """Create a __cause__-chained wrapper error for a missing optional dep."""
@@ -70,10 +70,24 @@ def possibly_static_exec_(cls, *args, **kwargs):
     return cls.exec_(*args, **kwargs)
 
 
+@cache  # Reloading QtGui must not wrap the same binding method twice.
+def patch_qfont_set_weight(qfont):
+    """Accept integer font weights emitted by PyQt6's UI compiler on PySide6."""
+    set_weight = qfont.setWeight
+
+    @wraps(set_weight)
+    def set_weight_compat(self, weight, /):
+        if isinstance(weight, int):
+            weight = qfont.Weight(weight)
+        return set_weight(self, weight)
+
+    qfont.setWeight = set_weight_compat
+
+
 def set_shortcut(self, shortcut, old_set_shortcut):
     """Ensure that the type of `shortcut` is compatible to `QAction.setShortcut`."""
-    from qtpy.QtCore import Qt
-    from qtpy.QtGui import QKeySequence
+    from .QtCore import Qt
+    from .QtGui import QKeySequence
 
     if isinstance(shortcut, (QKeySequence.StandardKey, Qt.Key, int)):
         shortcut = QKeySequence(shortcut)
@@ -82,8 +96,8 @@ def set_shortcut(self, shortcut, old_set_shortcut):
 
 def set_shortcuts(self, shortcuts, old_set_shortcuts):
     """Ensure that the type of `shortcuts` is compatible to `QAction.setShortcuts`."""
-    from qtpy.QtCore import Qt
-    from qtpy.QtGui import QKeySequence
+    from .QtCore import Qt
+    from .QtGui import QKeySequence
 
     if isinstance(
         shortcuts,
@@ -104,8 +118,8 @@ def set_shortcuts(self, shortcuts, old_set_shortcuts):
 
 def add_action(self, *args, old_add_action):
     """Re-order arguments of `addAction` to backport compatibility with Qt>=6.3."""
-    from qtpy.QtCore import QObject, Qt
-    from qtpy.QtGui import QIcon, QKeySequence
+    from .QtCore import QObject, Qt
+    from .QtGui import QIcon, QKeySequence
 
     action: QAction
     icon: QIcon
