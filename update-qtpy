@@ -7,8 +7,13 @@ usage () {
 }
 
 latest_tag () {
-	git tag --sort=version:refname |
-	tail -n 1
+	if test -n "${QTPY_COMMIT_ID}"
+	then
+		echo "${QTPY_COMMIT_ID}"
+	else
+		git tag --sort=version:refname |
+		tail -n 1
+	fi
 }
 
 latest_tag_in_repo () {
