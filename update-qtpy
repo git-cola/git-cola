@@ -1,4 +1,6 @@
 #!/bin/sh
+set -e
+
 . "$(dirname "$0")/common.sh"
 
 usage () {
@@ -9,7 +11,7 @@ usage () {
 latest_tag () {
 	if test -n "${QTPY_COMMIT_ID}"
 	then
-		echo "${QTPY_COMMIT_ID}"
+		printf '%s' "${QTPY_COMMIT_ID}"
 	else
 		git tag --sort=version:refname |
 		tail -n 1
@@ -17,15 +19,19 @@ latest_tag () {
 }
 
 latest_tag_in_repo () {
-	(cd "$1" && latest_tag)
+	(
+		cd "$1"
+		latest_tag
+	)
 }
 
 update_repo () {
-	(cd "$1" &&
-		git remote -vv &&
-		git fetch --verbose --prune --tags origin &&
-		refname=$(latest_tag) &&
-		git checkout "$refname"
+	(
+		cd "$1"
+		git remote -vv
+		git fetch --verbose --prune --tags origin
+		refname=$(latest_tag)
+		git checkout "${refname}"
 	)
 }
 
@@ -38,26 +44,26 @@ main () {
 	qtpy=qtpy
 	qtpy_license=extras/qtpy
 
-	if ! test -d "$qtpy" || ! test -d "$qtpy_license"
+	if ! test -d "${qtpy}" || ! test -d "${qtpy_license}"
 	then
 		echo 1>&2 "error: $0 must be run from a git-cola worktree"
 		exit 1
 	fi
 
-	repo="$1" &&
-	update_repo "$repo" &&
-	qtpy_tag=$(latest_tag_in_repo "$repo") &&
+	repo="$1"
+	update_repo "${repo}"
+	qtpy_tag=$(latest_tag_in_repo "${repo}")
 
 	cp -v \
-		"$repo/AUTHORS.md" \
-		"$repo/CHANGELOG.md" \
-		"$repo/LICENSE.txt" \
-		"$qtpy_license/" &&
+		"${repo}/AUTHORS.md" \
+		"${repo}/CHANGELOG.md" \
+		"${repo}/LICENSE.txt" \
+		"${qtpy_license}/"
 
-	printf 'updating %s/ from %s/\n' "$qtpy" "$repo" &&
-	rsync -r --delete --exclude=tests "$repo/qtpy/" "$qtpy/" &&
-	git add -u -- "$qtpy" "$qtpy_license" &&
-	git commit -sm"qtpy: update to spider-ide/qtpy $qtpy_tag"
+	printf 'updating %s/ from %s/\n' "${qtpy}" "${repo}"
+	rsync -r --delete --exclude=tests "$repo/qtpy/" "${qtpy}/"
+	git add -u -- "${qtpy}" "${qtpy_license}"
+	git commit -sm"qtpy: update to spider-ide/qtpy@${qtpy_tag}"
 }
 
 main "$@"
