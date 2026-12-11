@@ -10,15 +10,13 @@ msgstr ""
 "Project-Id-Version: git-cola VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2017-10-17 01:06-0700\n"
-"PO-Revision-Date: 2026-12-10 18:49+0100\n"
+"PO-Revision-Date: 2026-12-11 22:46+0100\n"
 "Last-Translator: Paolo Zamponi <feus73@gmail.com>\n"
-"Language-Team: Italian <kde-i18n-it@kde.org>\n"
-"Language: it\n"
+"Language-Team: Italian\n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.3\n"
 
 #: cola/actions.py:76
 msgid "Next File"
@@ -117,6 +115,9 @@ msgid ""
 "Aborting a cherry-pick can cause uncommitted changes to be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
+"L'interruzione del Cherry-Pick può causare la perdita delle modifiche non regi"
+"strate nel commit.\n"
+"Non sarà possibile recuperare le modifiche non registrate nel commit."
 
 #: cola/cmds.py:201
 msgid "Abort Cherry-Pick"
@@ -124,29 +125,24 @@ msgstr "Interrompi il Cherry-Pick"
 
 #: cola/cmds.py:227 cola/widgets/main.py:374
 msgid "Abort Merge..."
-msgstr "Interrompi fusione..."
+msgstr "Interrompi merge..."
 
 #: cola/cmds.py:228
 msgid "Aborting the current merge?"
-msgstr ""
+msgstr "Interrompere il merge corrente?"
 
 #: cola/cmds.py:230
-#, fuzzy
 msgid ""
 "Aborting the current merge will cause *ALL* uncommitted changes to be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
-"Interrompere fusione?\n"
-"\n"
-"L'interruzione della fusione attuale causerà la perdita di *TUTTE* le modifich"
-"e non ancora presenti nell'archivio.\n"
-"\n"
-"Continuare con l'interruzione della fusione attuale?"
+"L' interruzione del merge corrente causerà la perdita di *TUTTE* le modifiche "
+"non registrate nel commit.\n"
+"Non sarà possibile recuperare le modifiche non registrate nel commit."
 
 #: cola/cmds.py:234
-#, fuzzy
 msgid "Abort Merge"
-msgstr "Interrompi fusione..."
+msgstr "Interrompi merge"
 
 #: cola/cmds.py:262
 msgid "Amend"
@@ -161,6 +157,8 @@ msgid ""
 "You are in the middle of a merge.\n"
 "Cannot amend while merging."
 msgstr ""
+"Se nel mezzo di un merge.\n"
+"Impossibile modificare mentre è in corso un merge."
 
 #: cola/cmds.py:429
 msgid "Patch failed to apply"
@@ -177,11 +175,13 @@ msgstr "%d patch applicata/e."
 
 #: cola/cmds.py:456
 msgid "Failed to commit and continue applying patches"
-msgstr ""
+msgstr "Impossibile eseguire il commit e continuare ad applicare le patch"
 
 #: cola/cmds.py:474
 msgid "Failed to continue applying patches after skipping the current patch"
 msgstr ""
+"Impossibile continuare nell'applicazione delle patch dopo aver saltato quella "
+"corrente"
 
 #: cola/cmds.py:552
 msgid "Checkout files from their branch (MERGE_HEAD)"
@@ -198,6 +198,10 @@ msgid ""
 "*ALL* uncommitted changes will be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
+"Questa operazione sostituirà i file selezionati con conflitti di merge con il "
+"contenuto del ramo che si sta integrando, usando «git checkout --theirs».\n"
+"*TUTTE*  le modifiche non registrate nel commit verranno perse.\n"
+"Non sarà possibile recuperare le modifiche non registrate nel commit."
 
 #: cola/cmds.py:563 cola/cmds.py:604
 msgid "Checkout Files"
@@ -218,20 +222,23 @@ msgid ""
 "*ALL* uncommitted changes will be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
+"Questa operazione sostituirà i file selezionati con conflitti di merge con il "
+"contenuto del tuo ramo, usando «git checkout --ours».\n"
+"*TUTTE*  le modifiche non registrate nel commit verranno perse.\n"
+"Non sarà possibile recuperare le modifiche non registrate nel commit."
 
 #: cola/cmds.py:634 cola/widgets/status.py:295
 msgid "Blame..."
 msgstr "Blame..."
 
 #: cola/cmds.py:651
-#, fuzzy
 msgid "Error Launching Blame Viewer"
-msgstr "File browser"
+msgstr "Errore nell'avvio del visualizzatore Blame"
 
 #: cola/cmds.py:652
 #, python-format
 msgid "Cannot exec \"%s\": please configure a blame viewer"
-msgstr ""
+msgstr "Impossibile eseguire «%s»: configura un visualizzatore Blame"
 
 #: cola/cmds.py:681
 msgid "Cherry-pick failed"
@@ -243,12 +250,12 @@ msgstr "Annullamento non riuscito"
 
 #: cola/cmds.py:710
 msgid "Mode Reset"
-msgstr ""
+msgstr "Modalità reimposta"
 
 #: cola/cmds.py:761
 #, python-format
 msgid "The branch will be reset using \"git reset --mixed %s\""
-msgstr ""
+msgstr "Il ramo verrà ripristinato usando «git reset --mixed %s»"
 
 #: cola/cmds.py:765 cola/guicmds.py:396 cola/widgets/dag.py:558
 #: cola/widgets/main.py:454
@@ -257,7 +264,7 @@ msgstr "Reimposta il ramo e lo stage (Mixed)"
 
 #: cola/cmds.py:766
 msgid "Point the current branch head to a new commit?"
-msgstr ""
+msgstr "Spostare HEAD del ramo corrente su un nuovo commit?"
 
 #: cola/cmds.py:768 cola/cmds.py:829 cola/guicmds.py:386
 #: cola/widgets/createbranch.py:292
@@ -267,19 +274,19 @@ msgstr "Reimposta il ramo"
 #: cola/cmds.py:782
 #, python-format
 msgid "The repository will be reset using \"git reset --keep %s\""
-msgstr ""
+msgstr "Il repository verrà ripristinato usando «git reset --keep %s»"
 
 #: cola/cmds.py:786 cola/widgets/main.py:462
 msgid "Restore Worktree and Reset All (Keep Unstaged Changes)"
 msgstr ""
-"Ripristina l'albero di lavoro e reimposta tutto (mantieni le modifiche non mes"
-"se in stage)"
+"Ripristina l'albero di lavoro e reimposta tutto (mantieni le modifiche tolte d"
+"a stage)"
 
 #: cola/cmds.py:787
 msgid "Restore worktree, reset, and preserve unstaged edits?"
 msgstr ""
-"Ripristinare l'albero di lavoro, reimpostare, e mantenere le modifiche non mes"
-"se in stage?"
+"Ripristinare l'albero di lavoro, reimpostare, e mantenere le modifiche tolte d"
+"a stage?"
 
 #: cola/cmds.py:789 cola/cmds.py:810 cola/cmds.py:848 cola/guicmds.py:409
 #: cola/guicmds.py:423 cola/guicmds.py:434
@@ -298,12 +305,12 @@ msgstr "Ripristina l'albero di lavoro e reimposta tutto (Merge)"
 
 #: cola/cmds.py:808
 msgid "Reset Worktree and Reset All?"
-msgstr ""
+msgstr "Reimpostare l'albero di lavoro e reimpostare tutto?"
 
 #: cola/cmds.py:822 cola/cmds.py:919
 #, python-format
 msgid "The branch will be reset using \"git reset --soft %s\""
-msgstr ""
+msgstr "Il ramo verrà reimpostato usando «git reset --soft %s»"
 
 #: cola/cmds.py:826 cola/guicmds.py:385 cola/widgets/dag.py:553
 #: cola/widgets/main.py:446
@@ -317,7 +324,7 @@ msgstr "Reimpostare il ramo?"
 #: cola/cmds.py:841
 #, python-format
 msgid "The repository will be reset using \"git reset --hard %s\""
-msgstr ""
+msgstr "Il repository verrà reimpostato usando «git reset --hard %s»"
 
 #: cola/cmds.py:845 cola/guicmds.py:433 cola/widgets/dag.py:581
 #: cola/widgets/main.py:478
@@ -332,11 +339,13 @@ msgstr "Ripristinare l'albero di lavoro e reimpostare tutto?"
 #, python-format
 msgid "The worktree will be restored using \"git read-tree --reset -u %s\""
 msgstr ""
+"L'albero di lavoro verrà ripristinato utilizzando «git read-tree --reset -u %s"
+"»"
 
 #: cola/cmds.py:884 cola/cmds.py:887 cola/guicmds.py:444 cola/guicmds.py:445
 #: cola/widgets/dag.py:587 cola/widgets/main.py:486
 msgid "Restore Worktree"
-msgstr "Ripristina albero di lavoro"
+msgstr "Ripristina l'albero di lavoro"
 
 #: cola/cmds.py:885
 #, python-format
@@ -345,7 +354,7 @@ msgstr "Ripristinare l'albero di lavoro a %s?"
 
 #: cola/cmds.py:905 cola/widgets/commitmsg.py:600
 msgid "Rewrite Published Commit?"
-msgstr ""
+msgstr "Riscrivere un commit già pubblicato?"
 
 #: cola/cmds.py:907 cola/widgets/commitmsg.py:602
 msgid ""
@@ -353,10 +362,13 @@ msgid ""
 "This operation will rewrite published history.\n"
 "You probably don't want to do this."
 msgstr ""
+"Il commit è già stato pubblicato.\n"
+"Questa operazione riscriverà la cronologia pubblicata.\n"
+"Probabilmente non vuoi farlo."
 
 #: cola/cmds.py:911
 msgid "Undo the published commit?"
-msgstr ""
+msgstr "Annullare il commit pubblicato?"
 
 #: cola/cmds.py:912 cola/cmds.py:917 cola/cmds.py:920 cola/widgets/main.py:193
 msgid "Undo Last Commit"
@@ -416,7 +428,7 @@ msgstr "Errore nella rinomina di «%(name)s» in «%(new_name)s»"
 #: cola/cmds.py:1184
 #, python-format
 msgid "Unable to set URL for \"%(name)s\" to \"%(url)s\""
-msgstr ""
+msgstr "Impossibile impostare l'URL per «%(name)s» su «%(url)s»"
 
 #: cola/cmds.py:1230
 msgid "Sync failed"
@@ -517,7 +529,7 @@ msgstr "Il ramo non sarà più disponibile."
 #: cola/cmds.py:1470 cola/cmds.py:3693
 #, python-format
 msgid "Untracking: %s"
-msgstr ""
+msgstr "Interruzione del monitoraggio: %s"
 
 #: cola/cmds.py:1482
 #, python-format
@@ -561,7 +573,7 @@ msgstr "Carica messaggio di commit"
 
 #: cola/cmds.py:2113
 msgid "Error: Cannot find commit template"
-msgstr ""
+msgstr "Errore: impossibile trovare modello di commit"
 
 #: cola/cmds.py:2114
 #, python-format
@@ -570,7 +582,7 @@ msgstr "%s: file o directory inesistente."
 
 #: cola/cmds.py:2141
 msgid "Error: Unconfigured commit template"
-msgstr ""
+msgstr "Errore: modello di commit non configurato"
 
 #: cola/cmds.py:2144
 msgid ""
@@ -578,36 +590,38 @@ msgid ""
 "Use \"git config\" to define \"commit.template\"\n"
 "so that it points to a commit template."
 msgstr ""
+"Non è stato configurato un modello di commit.\n"
+"Usa «git config» per definire «commit.template»\n"
+"in modo che punti al modello di commit."
 
 #: cola/cmds.py:2184 cola/widgets/main.py:343
 msgid "Prepare Commit Message"
 msgstr "Prepara messaggio di commit"
 
 #: cola/cmds.py:2191
-#, fuzzy
 msgid "Error running prepare-commitmsg hook"
-msgstr "Avvio pre-commit hook..."
+msgstr "Errore durante l'esecuzione dell'hook prepare-commitmsg"
 
 #: cola/cmds.py:2228
 #, python-format
 msgid "A hook must be provided at \"%s\""
-msgstr ""
+msgstr "È necessario specificare un hook in «%s»"
 
 #: cola/cmds.py:2266 cola/widgets/merge.py:86
 msgid "Merge"
-msgstr "Fusione (Merge)"
+msgstr "Merge"
 
 #: cola/cmds.py:2302
 msgid "Merge failed.  Conflict resolution is required."
-msgstr "Fusione non riuscita. Bisogna risolvere i conflitti."
+msgstr "Merge non riuscito. Devi risolvere i conflitti."
 
 #: cola/cmds.py:2316
 msgid "Merge Branch"
-msgstr ""
+msgstr "Esegui il merge del ramo"
 
 #: cola/cmds.py:2334
 msgid "Open Using Default Application"
-msgstr ""
+msgstr "Apri usando l'applicazione predefinita"
 
 #: cola/cmds.py:2354
 msgid "Open Directory"
@@ -623,7 +637,7 @@ msgstr "Apri albero di lavoro"
 
 #: cola/cmds.py:2664 cola/cmds.py:2671
 msgid "Update stacked branches when rebasing?"
-msgstr ""
+msgstr "Aggiornare i rami sovrapposti durante il rebase?"
 
 #: cola/cmds.py:2666
 msgid ""
@@ -634,55 +648,58 @@ msgid ""
 "\n"
 "Using this feature is helpful for \"stacked\" branch workflows."
 msgstr ""
+"«git rebase --update-refs» aggiorna automaticamente, anche forzatamente,\n"
+"tutti i rami che puntano ai commit sottoposti a rebase.\n"
+"\n"
+"I rami sui quali è stato eseguito il checkout in un albero di lavoro non vengo"
+"no aggiornati.\n"
+"\n"
+"Questa funzionalità è utile nei flussi di lavoro con rami sovrapposti (\"stack"
+"ed\")."
 
 #: cola/cmds.py:2672
 msgid "Update stacked branches"
-msgstr ""
+msgstr "Aggiornare i rami sovrapposti?"
 
 #: cola/cmds.py:2673
 msgid "Do not update stacked branches"
-msgstr ""
+msgstr "Non aggiornare i rami sovrapposti"
 
 #: cola/cmds.py:2703
-#, fuzzy
 msgid "Unable to rebase"
-msgstr "Impossibile ripulire %s"
+msgstr "Impossibile eseguire il rebase"
 
 #: cola/cmds.py:2704
-#, fuzzy
 msgid "You cannot rebase with uncommitted changes."
-msgstr "Annulla modifiche"
+msgstr ""
+"Impossibile eseguire il rebase con modifiche non registrate nel commit."
 
 #: cola/cmds.py:2710
-#, fuzzy
 msgid "Select New Upstream"
-msgstr "Seleziona"
+msgstr "Seleziona il nuovo upstream"
 
 #: cola/cmds.py:2711
 msgid "Interactive Rebase"
-msgstr ""
+msgstr "Rebase interattivo"
 
 #: cola/cmds.py:2731
-#, fuzzy, python-format
+#, python-format
 msgid "Rebase onto %s"
-msgstr "Ripristina"
+msgstr "Esegui il rebase su %s"
 
 #: cola/cmds.py:2732 cola/cmds.py:2779 cola/cmds.py:2780 cola/cmds.py:2798
 #: cola/cmds.py:2799 cola/sequenceeditor.py:177 cola/sequenceeditor.py:219
 #: cola/widgets/main.py:941 cola/widgets/remote.py:277
-#, fuzzy
 msgid "Rebase"
-msgstr "Ripristina"
+msgstr "Rebase"
 
 #: cola/cmds.py:2744
-#, fuzzy
 msgid "Rebase stopped"
-msgstr "Ripristina"
+msgstr "Rebase interrotto"
 
 #: cola/cmds.py:2760
-#, fuzzy
 msgid "Edit Rebase"
-msgstr "Ripristina"
+msgstr "Modifica rebase"
 
 #: cola/cmds.py:2761 cola/widgets/archive.py:123 cola/widgets/browse.py:642
 #: cola/widgets/editremotes.py:52 cola/widgets/stash.py:55
@@ -699,30 +716,32 @@ msgstr "Aggiorna"
 
 #: cola/cmds.py:2915
 msgid "Revert Unstaged Edits..."
-msgstr "Ripristina le modifiche non in stage..."
+msgstr "Annulla le modifiche tolte da stage..."
 
 #: cola/cmds.py:2923
 msgid "Revert Unstaged Changes?"
-msgstr "Annullare le modifiche non messe in stage?"
+msgstr "Annullare le modifiche tolte da stage?"
 
 #: cola/cmds.py:2925
 msgid ""
 "This operation removes unstaged edits from selected files.\n"
 "These changes cannot be recovered."
 msgstr ""
+"Questa operazione rimuove le modifiche tolte da stage dai file selezionati"
+".\n"
+"Queste modifiche non possono essere ripristinate."
 
 #: cola/cmds.py:2928
 msgid "Revert the unstaged changes?"
-msgstr "Annullare le modifiche non messe in stage?"
+msgstr "Annullare le modifiche tolte da stage?"
 
 #: cola/cmds.py:2929
 msgid "Revert Unstaged Changes"
-msgstr "Annulla le modifiche non messe in stage"
+msgstr "Annulla le modifiche tolte da stage"
 
 #: cola/cmds.py:2948
-#, fuzzy
 msgid "Revert Uncommitted Edits..."
-msgstr "Annulla modifiche"
+msgstr "Annulla le modifiche non registrate nel commit..."
 
 #: cola/cmds.py:2955
 msgid "Revert Uncommitted Changes?"
@@ -733,10 +752,13 @@ msgid ""
 "This operation removes uncommitted edits from selected files.\n"
 "These changes cannot be recovered."
 msgstr ""
+"Questa operazione rimuove le modifiche non registrate nel commit dai file sele"
+"zionati.\n"
+"Queste modifiche non possono essere ripristinate."
 
 #: cola/cmds.py:2960 cola/widgets/diff.py:1879
 msgid "Revert the uncommitted changes?"
-msgstr ""
+msgstr "Annullare le modifiche non registrate nel commit?"
 
 #: cola/cmds.py:2961
 msgid "Revert Uncommitted Changes"
@@ -785,6 +807,10 @@ msgid ""
 "You should probably skip this file.\n"
 "Stage it anyways?"
 msgstr ""
+"%s sembra contenere conflitti di merge.\n"
+"\n"
+"Probabilmente dovresti saltare questo file.\n"
+"Lo metti in stage lo stesso?"
 
 #: cola/cmds.py:3250
 msgid "Stage conflicts"
@@ -799,9 +825,9 @@ msgid "Stage"
 msgstr "Metti in stage"
 
 #: cola/cmds.py:3282
-#, fuzzy, python-format
+#, python-format
 msgid "Staging: %s"
-msgstr "Analisi in corso %s..."
+msgstr "Stage in corso: %s"
 
 #: cola/cmds.py:3394
 msgid "Stage Modified"
@@ -809,7 +835,7 @@ msgstr "Stage modificato"
 
 #: cola/cmds.py:3407
 msgid "Stage Unmerged"
-msgstr "Metti in stage i file non uniti"
+msgstr "Metti in stage i file con conflitti di merge"
 
 #: cola/cmds.py:3420
 msgid "Stage Untracked"
@@ -821,20 +847,19 @@ msgstr "Metti in stage i file modificati e non tracciati"
 
 #: cola/cmds.py:3450
 msgid "Stage / Unstage All"
-msgstr "Metti tutto in stage / rimuovi tutto da stage"
+msgstr "Metti tutto in stage / togli tutto da stage"
 
 #: cola/cmds.py:3471
 msgid "Stage / Unstage"
-msgstr "Metti in stage / rimuovi da stage"
+msgstr "Metti in stage / togli da stage"
 
 #: cola/cmds.py:3518
 msgid "Missing Revision"
 msgstr "Revisione mancante"
 
 #: cola/cmds.py:3518
-#, fuzzy
 msgid "Please specify a revision to tag."
-msgstr "Scegliere un ramo da rinominare."
+msgstr "Specifica una revisione a cui assegnare un tag."
 
 #: cola/cmds.py:3524
 msgid "Missing Name"
@@ -845,23 +870,24 @@ msgid "Please specify a name for the new tag."
 msgstr "Specifica un nome per il nuovo tag."
 
 #: cola/cmds.py:3528
-#, fuzzy
 msgid "Missing Tag Message"
-msgstr "Revisione da fondere"
+msgstr "Messaggio relativo al tag mancante"
 
 #: cola/cmds.py:3529
 msgid "Tag-signing was requested but the tag message is empty."
-msgstr ""
+msgstr "È stata richiesta la firma del tag, ma il messaggio del tag è vuoto."
 
 #: cola/cmds.py:3531
 msgid ""
 "An unsigned, lightweight tag will be created instead.\n"
 "Create an unsigned tag?"
 msgstr ""
+"Verrà invece creato un tag leggero non firmato.\n"
+"Creare un tag non firmato?"
 
 #: cola/cmds.py:3534
 msgid "Create Unsigned Tag"
-msgstr ""
+msgstr "Crea tag non firmato"
 
 #: cola/cmds.py:3567
 #, python-format
@@ -880,12 +906,12 @@ msgstr "È stato creato un nuovo ramo chiamato «%s»"
 #: cola/cmds.py:3589 cola/widgets/action.py:61 cola/widgets/diff.py:1809
 #: cola/widgets/main.py:198
 msgid "Unstage"
-msgstr "Rimuovi da stage"
+msgstr "Togli da stage"
 
 #: cola/cmds.py:3610
-#, fuzzy, python-format
+#, python-format
 msgid "Unstaging: %s"
-msgstr "%s non farà parte della prossima revisione"
+msgstr "Rimozione da stage: %s"
 
 #: cola/cmds.py:3818 cola/widgets/main.py:388
 msgid "Add Submodule..."
@@ -953,11 +979,11 @@ msgstr ""
 #: cola/difftool.py:37 cola/sequenceeditor.py:184 cola/sequenceeditor.py:419
 #: cola/widgets/dag.py:526 cola/widgets/filelist.py:33
 msgid "Launch Diff Tool"
-msgstr "Avvia strumento per le differenze"
+msgstr "Avvia strumento di confronto"
 
 #: cola/difftool.py:102
 msgid "git cola diff"
-msgstr ""
+msgstr "git cola diff"
 
 #: cola/difftool.py:117 cola/widgets/compare.py:69
 msgid "Compare"
@@ -969,59 +995,70 @@ msgstr "Confronta tutto"
 
 #: cola/difftool.py:378
 msgid "Difftool"
-msgstr "Strumento per le differenze"
+msgstr "Strumento di confronto"
 
 #: cola/editpatch.py:40
 msgid ""
 "Edit the following patch, which will then be applied to the worktree to revert"
 " the changes:"
 msgstr ""
+"Modifica la seguente patch, che verrà poi applicata all'albero di lavoro per a"
+"nnullare le modifiche:"
 
 #: cola/editpatch.py:46
 msgid ""
 "Edit the following patch, which will then be applied to the staging area to un"
 "stage the changes:"
 msgstr ""
+"Modifica la patch seguente, che verrà poi applicata all'area di stage per togl"
+"iere da stage le modifiche:"
 
 #: cola/editpatch.py:51
 msgid ""
 "Edit the following patch, which will then be applied to the staging area to st"
 "age the changes:"
 msgstr ""
+"Modifica la seguente patch, che verrà poi applicata all'area di staging per ag"
+"giungere le modifiche:"
 
 #: cola/editpatch.py:61
 msgid ""
 "To avoid applying removal lines ('-'), change them to context lines (' ')."
 msgstr ""
+"Per evitare di applicare le righe di rimozione ('-'), trasformale in righe di "
+"contesto (' ')."
 
 #: cola/editpatch.py:63
 msgid "To avoid applying addition lines ('+'), delete them."
-msgstr ""
+msgstr "Per evitare di applicare le righe di aggiunta ('+'), eliminale."
 
 #: cola/editpatch.py:64
 msgid "To abort applying this patch, remove all lines."
 msgstr ""
+"Per interrompere l'applicazione di questa patch rimuovi tutte le righe."
 
 #: cola/editpatch.py:65
 #, python-format
 msgid "Lines starting with '%s' will be ignored."
-msgstr ""
+msgstr "Le righe che iniziano per «%s» verranno ignorate."
 
 #: cola/editpatch.py:67
 msgid ""
 "It is not necessary to update the hunk header lines as they will be regenerate"
 "d automatically."
 msgstr ""
+"Non è necessario aggiornare le righe di intestazione delle sezioni di differen"
+"ze, poiché verranno rigenerate automaticamente."
 
 #: cola/editpatch.py:103
 #, python-format
 msgid "Editor returned %s exit code.  Not applying patch."
 msgstr ""
+"L'editor ha restituito il codice di uscita %s.  La patch non verrà applicata."
 
 #: cola/fsmonitor.py:166
-#, fuzzy
 msgid "File system change monitoring: enabled.\n"
-msgstr "Fidati delle date di modifica dei file\n"
+msgstr "Monitoraggio delle modifiche al file system: abilitato.\n"
 
 #: cola/fsmonitor.py:244
 msgid ""
@@ -1032,22 +1069,34 @@ msgid ""
 "    echo fs.inotify.max_user_watches=100000 | sudo tee -a /etc/sysctl.conf && "
 "sudo sysctl -p\n"
 msgstr ""
+"Monitoraggio delle modifiche al file system: disabilitato perché è stato raggi"
+"unto il limite massimo di notifiche inotify. È possibile aumentare il limite d"
+"i notifiche eseguendo:\n"
+"\n"
+"    echo fs.inotify.max_user_watches=100000 | sudo tee -a /etc/sysctl.conf && "
+"sudo sysctl -p\n"
 
 #: cola/fsmonitor.py:615
 msgid ""
 "File system change monitoring: disabled because \"cola.inotify\" is false.\n"
 msgstr ""
+"Monitoraggio delle modifiche al file system: disabilitato perché «cola.inotify"
+"» è falso.\n"
 
 #: cola/fsmonitor.py:628
 msgid ""
 "File system change monitoring: disabled because pywin32 is not installed.\n"
 msgstr ""
+"Monitoraggio delle modifiche al file system: disabilitato perché pywin32 non è"
+" installato.\n"
 
 #: cola/fsmonitor.py:634
 msgid ""
 "File system change monitoring: disabled because libc does not support the inot"
 "ify system calls.\n"
 msgstr ""
+"Monitoraggio delle modifiche al file system: disabilitato perché libc non supp"
+"orta il sistema di chiamate di inotify.\n"
 
 #: cola/gitcmds.py:711
 msgid "Nothing to do"
@@ -1058,6 +1107,8 @@ msgid ""
 "Hint: The \"Actions > Abort Cherry-Pick\" menu action can be used to cancel th"
 "e current cherry-pick."
 msgstr ""
+"Suggerimento: l'azione nel menu «Azioni -> Interrompi il Cherry-Pick» può esse"
+"re utilizzata per annullare il cherry-pick corrente."
 
 #: cola/guicmds.py:52 cola/widgets/branch.py:335
 msgid "Delete Remote Branch"
@@ -1124,7 +1175,7 @@ msgstr "Apri repository git"
 
 #: cola/guicmds.py:271
 msgid "Quick Open Repository"
-msgstr ""
+msgstr "Apertura rapida repository"
 
 #: cola/guicmds.py:272 cola/widgets/bookmarks.py:57
 msgid "Search repositories by name..."
@@ -1157,11 +1208,11 @@ msgstr "Rinomina"
 #: cola/guicmds.py:397 cola/widgets/createbranch.py:123 cola/widgets/dag.py:427
 #: cola/widgets/editremotes.py:56 cola/widgets/main.py:951
 msgid "Reset"
-msgstr "Ripristina"
+msgstr "Reimposta"
 
 #: cola/guicmds.py:407
 msgid "Reset All (Keep Unstaged Changes)"
-msgstr ""
+msgstr "Reimposta tutto (mantieni le modifiche tolte da stage)"
 
 #: cola/guicmds.py:498 cola/widgets/main.py:711
 msgid "Load Layout"
@@ -1206,7 +1257,7 @@ msgstr "Tema chiaro"
 #: cola/interaction.py:57
 #, python-format
 msgid "\"%(command)s\" returned exit status %(status)d"
-msgstr ""
+msgstr "«%(command)s» ha restituito lo stato di uscita %(status)d"
 
 #: cola/interaction.py:145 cola/widgets/main.py:657
 msgid "Continue"
@@ -1263,6 +1314,8 @@ msgid ""
 "Accept changes and rebase\n"
 "Shortcut: Ctrl+Enter"
 msgstr ""
+"Accetta le modifiche ed esegui il rebase\n"
+"Scorciatoia: Ctrl+Invio"
 
 #: cola/sequenceeditor.py:185
 msgid ""
@@ -1291,6 +1344,8 @@ msgid ""
 "Cancel rebase\n"
 "Shortcut: Ctrl+Q"
 msgstr ""
+"Annulla il rebase\n"
+"Scorciatoia: Ctrl+Q"
 
 #: cola/sequenceeditor.py:402
 msgid "#"
@@ -1310,7 +1365,7 @@ msgstr "Commit"
 
 #: cola/sequenceeditor.py:406
 msgid "Remarks"
-msgstr ""
+msgstr "Annotazioni"
 
 #: cola/sequenceeditor.py:407 cola/widgets/dag.py:1155
 msgid "Summary"
@@ -1323,36 +1378,35 @@ msgstr "Copia commit"
 
 #: cola/sequenceeditor.py:423
 msgid "Toggle Enabled"
-msgstr ""
+msgstr "Attiva/disattiva"
 
 #: cola/sequenceeditor.py:427
 msgid "Pick"
-msgstr "Preleva"
+msgstr "Pick"
 
 #: cola/sequenceeditor.py:432
 msgid "Reword"
-msgstr ""
+msgstr "Reword"
 
 #: cola/sequenceeditor.py:443
 msgid "Fixup"
-msgstr ""
+msgstr "Fixup"
 
 #: cola/sequenceeditor.py:450 cola/widgets/merge.py:56
-#, fuzzy
 msgid "Squash"
-msgstr "Propaga (Push)"
+msgstr "Squash"
 
 #: cola/sequenceeditor.py:457 cola/widgets/stash.py:62
 msgid "Drop"
-msgstr ""
+msgstr "Drop"
 
 #: cola/sequenceeditor.py:463
 msgid "Shift Down"
-msgstr ""
+msgstr "Shift Down"
 
 #: cola/sequenceeditor.py:467
 msgid "Shift Up"
-msgstr ""
+msgstr "Shift Up"
 
 #: cola/sequenceeditor.py:657 cola/widgets/bookmarks.py:323
 #: cola/widgets/branch.py:277 cola/widgets/browse.py:389
@@ -1365,7 +1419,7 @@ msgstr "Azioni"
 
 #: cola/sequenceeditor.py:672
 msgid "Toggle Remark"
-msgstr ""
+msgstr "Mostra/nascondi annotazione"
 
 #: cola/sequenceeditor.py:946
 msgid ""
@@ -1411,10 +1465,52 @@ msgid ""
 "ctrl+q     = cancel and abort the rebase\n"
 "ctrl+d     = launch difftool\n"
 msgstr ""
+"\n"
+"Comandi\n"
+"--------\n"
+"pick = usa il commit\n"
+"reword = usa il commit, ma modifica il messaggio del commit\n"
+"edit = usa il commit, ma interrompi per modificarlo\n"
+"squash = usa il commit, ma uniscilo al precedente\n"
+"fixup = come \"squash\", ma scarta il messaggio del commit\n"
+"exec = esegui il comando (il resto della riga) tramite la shell\n"
+"break = interrompi qui (riprendi il rebase in seguito)\n"
+"drop = rimuovi il commit\n"
+"label = assegna un nome a HEAD\n"
+"reset = reimposta HEAD su un'etichetta\n"
+"merge = crea un commit di merge\n"
+"update-ref = aggiorna i rami che puntano ai commit\n"
+"\n"
+"Queste righe possono essere riordinate; vengono eseguite dall'alto verso il ba"
+"sso.\n"
+"\n"
+"Se disabiliti una riga, QUEL COMMIT ANDRÀ PERSO.\n"
+"\n"
+"Se invece disabiliti tutte le righe, il rebase verrà annullato.\n"
+"\n"
+"Scorciatoie da tastiera\n"
+"------------------\n"
+"? = mostra la guida\n"
+"j = sposta verso il basso\n"
+"k = sposta verso l'alto\n"
+"J = sposta la riga verso il basso\n"
+"K = sposta la riga verso l'alto\n"
+"\n"
+"1, p = pick\n"
+"2, r = reword\n"
+"3, e = edit\n"
+"4, f = fixup\n"
+"5, s = squash\n"
+"6, d = drop\n"
+"barra spaziatrice = attiva/disattiva\n"
+"\n"
+"Ctrl+Invio = conferma le modifiche ed esegui il rebase\n"
+"Ctrl+Q = annulla e interrompi il rebase\n"
+"Ctrl+D = avvia lo strumento di confronto\n"
 
 #: cola/sequenceeditor.py:989
 msgid "Help - git-cola-sequence-editor"
-msgstr ""
+msgstr "Aiuto - git-cola-sequence-editor"
 
 #: cola/themes.py:680
 msgid "Flat light blue"
@@ -1504,9 +1600,8 @@ msgstr "%d giorni fa"
 
 #: cola/models/browse.py:331 cola/widgets/status.py:165
 #: cola/widgets/status.py:677
-#, fuzzy
 msgid "Unmerged"
-msgstr "Fusione (Merge)"
+msgstr "Con conflitti di merge"
 
 #: cola/models/browse.py:333
 msgid "Partially Staged"
@@ -1524,33 +1619,33 @@ msgstr "In stage"
 
 #: cola/models/browse.py:339
 msgid "Changed Upstream"
-msgstr ""
+msgstr "Upstream modificato"
 
 #: cola/models/dag.py:345
 msgid "STAGE: changes ready to commit"
-msgstr ""
+msgstr "STAGE: modifiche pronte per il commit"
 
 #: cola/models/dag.py:346
 msgid "WORKTREE: unstaged changes"
-msgstr ""
+msgstr "ALBERO DI LAVORO: modifiche tolte da stage"
 
 #: cola/models/main.py:714
 #, python-format
 msgid "http proxy configured by \"git config http.proxy %(url)s\""
-msgstr ""
+msgstr "Proxy HTTP configurato da «git config http.proxy %(url)s»"
 
 #: cola/models/main.py:749
 msgid "http proxy configured by the \"http_proxy\" environment variable"
-msgstr ""
+msgstr "Proxy HTTP configurato dalla variabile d'ambiente «http_proxy»"
 
 #: cola/models/main.py:753 cola/models/main.py:764
 #, python-format
 msgid "%(scheme)s proxy configured from %(desktop)s settings: %(url)s"
-msgstr ""
+msgstr "Proxy %(scheme)s configurato dall'impostazione %(desktop)s: %(url)s"
 
 #: cola/models/main.py:760
 msgid "https proxy configured by the \"https_proxy\" environment variable"
-msgstr ""
+msgstr "Proxy https configurato dalla variabile d'ambiente «https_proxy»"
 
 #: cola/models/stash.py:161
 msgid "Error Renaming Stash"
@@ -1558,7 +1653,7 @@ msgstr "Errore durante la rinomina dello stash"
 
 #: cola/models/stash.py:162
 msgid "\"git stash drop\" did not return a ref to rename."
-msgstr ""
+msgstr "«git stash drop» non ha restituito un riferimento da rinominare."
 
 #: cola/models/stash.py:257
 msgid "Error creating stash"
@@ -1570,25 +1665,23 @@ msgstr "Tutte le modifiche"
 
 #: cola/models/stash.py:270
 msgid "Stash all changes"
-msgstr ""
+msgstr "Accantona tutte le modifiche"
 
 #: cola/models/stash.py:271 cola/widgets/stash.py:155
 msgid "Staged only"
-msgstr ""
+msgstr "Solo messi in stage"
 
 #: cola/models/stash.py:271
-#, fuzzy
 msgid "Stash staged changes only"
-msgstr "Archiviazione modifiche..."
+msgstr "Accantona solo le modifiche non messe in stage"
 
 #: cola/models/stash.py:273 cola/widgets/stash.py:162
 msgid "Unstaged only"
-msgstr ""
+msgstr "Solo tolti da stage"
 
 #: cola/models/stash.py:274
-#, fuzzy
 msgid "Stash unstaged changes only, keeping staged changes"
-msgstr "Annullare le modifiche nel file %s?"
+msgstr "Accantona solo le modifiche tolte da stage, mantenendo quelle messe"
 
 #: cola/widgets/about.py:65
 msgid "About git-cola"
@@ -1626,6 +1719,18 @@ msgid ""
 "        </ul>\n"
 "    "
 msgstr ""
+"\n"
+"        <br>\n"
+"            Versione di Git Cola %(cola_version)s\n"
+"        <ul>\n"
+"            <li> %(platform_version)s\n"
+"            <li> Python (%(python_path)s) %(python_version)s\n"
+"            <li> Git %(git_version)s\n"
+"            <li> Qt %(qt_version)s\n"
+"            <li> QtPy %(qtpy_version)s\n"
+"            <li> %(pyqt_api_name)s %(pyqt_api_version)s\n"
+"        </ul>\n"
+"    "
 
 #: cola/widgets/about.py:237 cola/widgets/about.py:425
 msgid "Email contributor"
@@ -1723,6 +1828,11 @@ msgid ""
 "        <br>\n"
 "    "
 msgstr ""
+"\n"
+"        <br>\n"
+"        Per favore, utilizza %(bug_link)s per segnalare i problemi.\n"
+"        <br>\n"
+"    "
 
 #: cola/widgets/about.py:432 cola/widgets/about.py:445
 #: cola/widgets/about.py:469
@@ -1860,11 +1970,11 @@ msgstr "Scorciatoie"
 
 #: cola/widgets/action.py:58
 msgid "Stage changes using \"git add\""
-msgstr ""
+msgstr "Metti in stage le modifiche usando «git add»"
 
 #: cola/widgets/action.py:61
 msgid "Unstage changes using \"git reset\""
-msgstr ""
+msgstr "Togli da stage le modifiche usando «git reset»"
 
 #: cola/widgets/action.py:65 cola/widgets/main.py:395
 msgid "Fetch..."
@@ -1872,7 +1982,7 @@ msgstr "Fetch..."
 
 #: cola/widgets/action.py:67 cola/widgets/main.py:396
 msgid "Fetch from one or more remotes using \"git fetch\""
-msgstr ""
+msgstr "Esegui il fetch da uno o più repository remoti usando «git fetch»"
 
 #: cola/widgets/action.py:70 cola/widgets/main.py:404
 msgid "Push..."
@@ -1880,7 +1990,7 @@ msgstr "Push..."
 
 #: cola/widgets/action.py:70 cola/widgets/main.py:405
 msgid "Push to one or more remotes using \"git push\""
-msgstr ""
+msgstr "Esegui il push verso uno o più repository remoti usando «git push»"
 
 #: cola/widgets/action.py:73 cola/widgets/main.py:413
 msgid "Pull..."
@@ -1888,7 +1998,7 @@ msgstr "Pull..."
 
 #: cola/widgets/action.py:73 cola/widgets/main.py:414
 msgid "Integrate changes using \"git pull\""
-msgstr ""
+msgstr "Integra le modifiche usando «git pull»"
 
 #: cola/widgets/action.py:76
 msgid "Sync"
@@ -1896,7 +2006,7 @@ msgstr "Sincronizza"
 
 #: cola/widgets/action.py:78
 msgid "Integrate changes from tracking branches using \"git pull\""
-msgstr ""
+msgstr "Integra le modifiche dai rami monitorati usando «git pull»"
 
 #: cola/widgets/action.py:81
 msgid "Sync out"
@@ -1904,16 +2014,17 @@ msgstr "Sincronizza in uscita"
 
 #: cola/widgets/action.py:83
 msgid "Push changes to tracking branch using \"git push\""
-msgstr ""
+msgstr "Invia le modifiche al ramo monitorato usando «git push»"
 
 #: cola/widgets/action.py:86 cola/widgets/main.py:437
-#, fuzzy
 msgid "Stash..."
-msgstr "Propaga..."
+msgstr "Stash..."
 
 #: cola/widgets/action.py:88 cola/widgets/main.py:438
 msgid "Temporarily stash away uncommitted changes using \"git stash\""
 msgstr ""
+"Accantona temporaneamente le modifiche non registrate nel commit usando «git s"
+"tash»"
 
 #: cola/widgets/action.py:91
 msgid "Exit Diff"
@@ -2013,11 +2124,11 @@ msgstr "Copia"
 
 #: cola/widgets/bookmarks.py:249 cola/widgets/startup.py:386
 msgid "Prune Missing Entries"
-msgstr ""
+msgstr "Rimuovi le voci mancanti"
 
 #: cola/widgets/bookmarks.py:252 cola/widgets/startup.py:389
 msgid "Remove stale entries for repositories that no longer exist"
-msgstr ""
+msgstr "Rimuovi le voci obsolete relative a repository che non esistono più"
 
 #: cola/widgets/bookmarks.py:470 cola/widgets/submodules.py:122
 msgid "Path"
@@ -2029,13 +2140,16 @@ msgstr "Aggiungi preferito"
 
 #: cola/widgets/branch.py:69
 msgid "Toggle the branches filter"
-msgstr ""
+msgstr "Attiva o disattiva il filtro dei rami"
 
 #: cola/widgets/branch.py:78
 msgid ""
 "Set the sort order for branches and tags.\n"
 "Toggle between date-based and version-name-based sorting."
 msgstr ""
+"Imposta l'ordinamento dei rami e dei tag.\n"
+"Alterna l'ordinamento in base alla data e quello in base al nome della version"
+"e."
 
 #: cola/widgets/branch.py:91 cola/widgets/main.py:128
 msgid "Branches"
@@ -2067,9 +2181,8 @@ msgid "Checkout as new branch"
 msgstr "Esegui il checkout come nuovo ramo"
 
 #: cola/widgets/branch.py:298
-#, fuzzy
 msgid "Merge into current branch"
-msgstr "Esplora i file del ramo attuale"
+msgstr "Esegui il merge nel ramo corrente"
 
 #: cola/widgets/branch.py:312 cola/widgets/remote.py:1051
 msgid "Pull"
@@ -2085,14 +2198,13 @@ msgid "Rename Branch"
 msgstr "Rinomina ramo"
 
 #: cola/widgets/branch.py:356 cola/widgets/branch.py:916
-#, fuzzy
 msgid "Set Upstream Branch"
-msgstr "Seleziona"
+msgstr "Imposta il ramo upstream"
 
 #: cola/widgets/branch.py:439
-#, fuzzy, python-format
+#, python-format
 msgid "Executing action %s"
-msgstr "Il dizionario è stato reimpostato su %s."
+msgstr "Esecuzione dell'azione %s"
 
 #: cola/widgets/branch.py:439 cola/widgets/createbranch.py:299
 msgid "Updating"
@@ -2138,39 +2250,36 @@ msgid "View history for selected paths"
 msgstr "Visualizza la cronologia per i percorsi selezionati"
 
 #: cola/widgets/browse.py:146
-#, fuzzy
 msgid "Stage/unstage selected paths for commit"
-msgstr "Preparato per una nuova revisione"
+msgstr "Metti in stage/togli da stage i percorsi selezionati per il commit"
 
 #: cola/widgets/browse.py:153
 msgid "Untrack Selected"
-msgstr ""
+msgstr "Interrompi il monitoraggio degli elementi selezionati"
 
 #: cola/widgets/browse.py:154
 msgid "Stop tracking paths"
-msgstr ""
+msgstr "Interrompi il monitoraggio dei percorsi"
 
 #: cola/widgets/browse.py:159
-#, fuzzy
 msgid "Rename selected paths"
-msgstr "Rinomina ramo"
+msgstr "Rinomina i percorsi selezionati"
 
 #: cola/widgets/browse.py:165
 msgid "Launch git-difftool on the current path"
-msgstr ""
+msgstr "Avvia git-difftool sul percorso corrente"
 
 #: cola/widgets/browse.py:172
 msgid "Diff Against Predecessor..."
-msgstr ""
+msgstr "Confronta con il predecessore..."
 
 #: cola/widgets/browse.py:173
 msgid "Launch git-difftool against previous versions"
-msgstr ""
+msgstr "Avvia git-difftool rispetto alle versioni precedenti"
 
 #: cola/widgets/browse.py:181
-#, fuzzy
 msgid "Revert unstaged changes to selected paths"
-msgstr "Annullare le modifiche nel file %s?"
+msgstr "Annulla le modifiche tolte da stage nei percorsi selezionati"
 
 #: cola/widgets/browse.py:190
 msgid "Revert uncommitted changes to selected paths"
@@ -2182,9 +2291,8 @@ msgid "Edit selected paths"
 msgstr "Modifica i percorsi selezionati"
 
 #: cola/widgets/browse.py:206
-#, fuzzy
 msgid "Blame selected paths"
-msgstr "Rinomina ramo"
+msgstr "Mostra il blame per i percorsi selezionati"
 
 #: cola/widgets/browse.py:540
 msgid "Select Previous Version"
@@ -2197,12 +2305,12 @@ msgstr "Errore nel salvataggio del file"
 #: cola/widgets/browse.py:602
 #, python-format
 msgid "Saved \"%(filename)s\" from \"%(ref)s\" to \"%(destination)s\""
-msgstr ""
+msgstr "«%(filename)s» salvato da «%(ref)s» a «%(destination)s»"
 
 #: cola/widgets/browse.py:622
-#, fuzzy, python-format
+#, python-format
 msgid "Browsing %s"
-msgstr "Aggiunta di %s in corso"
+msgstr "Esplorazione di %s"
 
 #: cola/widgets/cfgactions.py:82 cola/widgets/main.py:670
 msgid "Abort"
@@ -2256,9 +2364,9 @@ msgid "Clone Repository"
 msgstr "Clona repository"
 
 #: cola/widgets/clone.py:60
-#, fuzzy, python-format
+#, python-format
 msgid "Cloning repository at %s"
-msgstr "Clona archivio esistente"
+msgstr "Clonazione del repository in %s"
 
 #: cola/widgets/clone.py:106 cola/widgets/editremotes.py:494
 #: cola/widgets/submodules.py:121
@@ -2272,7 +2380,7 @@ msgstr "https://git.example.com/user/repo.git"
 
 #: cola/widgets/clone.py:109
 msgid "Path or URL to clone (Env. $VARS okay)"
-msgstr ""
+msgstr "Percorso o URL da clonare (sono ammesse le variabili d'ambiente $VARS)"
 
 #: cola/widgets/clone.py:113
 msgid "Initialize submodules"
@@ -2280,7 +2388,7 @@ msgstr "Inizializza i submodule"
 
 #: cola/widgets/clone.py:118
 msgid "Reduce commit history to minimum"
-msgstr ""
+msgstr "Riduci al minimo la cronologia dei commit"
 
 #: cola/widgets/clone.py:123
 msgid "Clone"
@@ -2293,7 +2401,7 @@ msgstr "Errore nella clonazione"
 #: cola/widgets/clone.py:185 cola/widgets/clone.py:187
 #, python-format
 msgid "Could not parse Git URL: \"%s\""
-msgstr ""
+msgstr "Impossibile elaborare l'URL Git: «%s»"
 
 #: cola/widgets/clone.py:191
 msgid "Select a parent directory for the new clone"
@@ -2318,9 +2426,8 @@ msgid "Commit@@verb"
 msgstr "Commit"
 
 #: cola/widgets/commitmsg.py:76 cola/widgets/commitmsg.py:119
-#, fuzzy
 msgid "Commit staged changes"
-msgstr "Archiviazione modifiche..."
+msgstr "Esegui il commit delle modifiche messe in stage"
 
 #: cola/widgets/commitmsg.py:77
 msgid "Clear..."
@@ -2349,12 +2456,11 @@ msgstr "Imposta autore del commit"
 
 #: cola/widgets/commitmsg.py:180
 msgid "Bypass Commit Hooks"
-msgstr ""
+msgstr "Ignora gli hook del commit"
 
 #: cola/widgets/commitmsg.py:186 cola/widgets/merge.py:76
-#, fuzzy
 msgid "Create Signed Commit"
-msgstr "Creata revisione %s: %s"
+msgstr "Crea un commit firmato"
 
 #: cola/widgets/commitmsg.py:192 cola/widgets/prefs.py:411
 msgid "Check Spelling"
@@ -2362,7 +2468,7 @@ msgstr "Controllo ortografico"
 
 #: cola/widgets/commitmsg.py:199 cola/widgets/prefs.py:368
 msgid "Auto-Wrap Lines"
-msgstr ""
+msgstr "A capo automatico delle righe"
 
 #: cola/widgets/commitmsg.py:206
 msgid "Load Previous Commit Message"
@@ -2374,19 +2480,19 @@ msgstr "Correggi il commit precedente"
 
 #: cola/widgets/commitmsg.py:216
 msgid "Cancel the commit author override."
-msgstr ""
+msgstr "Annulla la sostituzione dell'autore del commit."
 
 #: cola/widgets/commitmsg.py:218
 msgid "A commit will be recorded with this author"
-msgstr ""
+msgstr "Verrà registrato un commit con questo autore"
 
 #: cola/widgets/commitmsg.py:223
 msgid "A commit will be recorded with this date and time"
-msgstr ""
+msgstr "Verrà registrato un commit con questa data e ora"
 
 #: cola/widgets/commitmsg.py:228
 msgid "Cancel the commit date override."
-msgstr ""
+msgstr "Annulla la sostituzione della data del commit."
 
 #: cola/widgets/commitmsg.py:413
 msgid "Clear commit message?"
@@ -2398,7 +2504,7 @@ msgstr "Il messaggio di commit verrà cancellato."
 
 #: cola/widgets/commitmsg.py:415
 msgid "This cannot be undone.  Clear commit message?"
-msgstr "Non è possibile tornare indietro. Cancellare il messaggio del commit?"
+msgstr "Non è possibile annullare. Cancellare il messaggio del commit?"
 
 #: cola/widgets/commitmsg.py:416
 msgid "Clear commit message"
@@ -2427,34 +2533,31 @@ msgid "Missing Commit Message"
 msgstr "Messaggio di commit mancante"
 
 #: cola/widgets/commitmsg.py:571
-#, fuzzy
 msgid ""
 "No changes to commit.\n"
 "\n"
 "You must stage at least 1 file before you can commit."
 msgstr ""
-"Nessuna modifica per la nuova revisione.\n"
+"Nessuna modifica per il commit.\n"
 "\n"
-"Devi preparare per una nuova revisione almeno 1 file prima di effettuare quest"
-"a operazione."
+"Devi aver messo in stage almeno un file prima di poter eseguire il commit."
 
 #: cola/widgets/commitmsg.py:576
 msgid "Would you like to stage and commit all modified files?"
 msgstr ""
+"Vorresti mettere in stage ed eseguire il commit a tutti i file modificati?"
 
 #: cola/widgets/commitmsg.py:579
-#, fuzzy
 msgid "Stage and commit?"
-msgstr "Preparato per una nuova revisione"
+msgstr "Mettere in stage ed eseguire il commit?"
 
 #: cola/widgets/commitmsg.py:582
-#, fuzzy
 msgid "Stage and Commit"
-msgstr "Prepara per una nuova revisione"
+msgstr "Metti in stage ed esegui il commit"
 
 #: cola/widgets/commitmsg.py:588
 msgid "Nothing to commit"
-msgstr "Niente da registrare nel commit"
+msgstr "Nessuna modifica da registrare"
 
 #: cola/widgets/commitmsg.py:606
 msgid "Amend the published commit?"
@@ -2496,11 +2599,11 @@ msgstr "Incremento"
 
 #: cola/widgets/commitmsg.py:898
 msgid "Reset time to latest commit"
-msgstr ""
+msgstr "Reimposta l'ora all'ultimo commit"
 
 #: cola/widgets/commitmsg.py:904
 msgid "Reset time to current time"
-msgstr ""
+msgstr "Reimposta l'ora all'ora corrente"
 
 #: cola/widgets/commitmsg.py:910
 msgid "Set Date and Time"
@@ -2508,19 +2611,19 @@ msgstr "Imposta data e ora"
 
 #: cola/widgets/commitmsg.py:1073
 msgid "Override the commit author when authoring commits"
-msgstr ""
+msgstr "Sostituisci l'autore del commit durante la creazione dei commit"
 
 #: cola/widgets/commitmsg.py:1083
 msgid "Set author to match the latest commit"
-msgstr ""
+msgstr "Imposta l'autore in modo che corrisponda all'ultimo commit"
 
 #: cola/widgets/commitmsg.py:1089
 msgid "Reset author to the current author"
-msgstr ""
+msgstr "Reimposta l'autore all'autore corrente"
 
 #: cola/widgets/commitmsg.py:1095
 msgid "Reset to default author"
-msgstr ""
+msgstr "Reimposta all'autore predefinito"
 
 #: cola/widgets/commitmsg.py:1101
 msgid "Set Author"
@@ -2544,7 +2647,7 @@ msgstr "*** Sandbox ***"
 
 #: cola/widgets/compare.py:43
 msgid "Branch Diff Viewer"
-msgstr ""
+msgstr "Visualizzatore delle differenze tra i rami"
 
 #: cola/widgets/compare.py:74
 msgid "File Differences"
@@ -2597,7 +2700,7 @@ msgstr "Dato mancante"
 
 #: cola/widgets/createbranch.py:250
 msgid "Please provide both a branch name and revision expression."
-msgstr ""
+msgstr "Specifica sia il nome del ramo che l'espressione di revisione."
 
 #: cola/widgets/createbranch.py:255
 #, python-format
@@ -2618,7 +2721,7 @@ msgstr ""
 #: cola/widgets/createbranch.py:278
 #, python-format
 msgid "%d skipped"
-msgstr ""
+msgstr "%d saltato"
 
 #: cola/widgets/createbranch.py:280
 msgid "Recovering lost commits may not be easy."
@@ -2627,7 +2730,7 @@ msgstr "Recuperare i commit perduti potrebbe non essere semplice."
 #: cola/widgets/createbranch.py:283
 #, python-format
 msgid "Reset \"%(branch)s\" to \"%(revision)s\"?"
-msgstr ""
+msgstr "Reimpostare «%(branch)s» a «%(revision)s»?"
 
 #: cola/widgets/createbranch.py:289
 msgid "Reset Branch?"
@@ -2640,7 +2743,7 @@ msgstr "Errore nella creazione del ramo"
 #: cola/widgets/createbranch.py:313
 #, python-format
 msgid "\"%(command)s\" returned exit status \"%(status)d\""
-msgstr ""
+msgstr "«%(command)s» ha restituito lo stato di uscita «%(status)d»"
 
 #: cola/widgets/createtag.py:53 cola/widgets/createtag.py:89
 #: cola/widgets/dag.py:508
@@ -2656,13 +2759,12 @@ msgid "Specifies the tag name"
 msgstr "Specifica il nome del tag"
 
 #: cola/widgets/createtag.py:69
-#, fuzzy
 msgid "Sign Tag"
-msgstr "Sign Off"
+msgstr "Firma il tag"
 
 #: cola/widgets/createtag.py:71
 msgid "Whether to sign the tag (git tag -s)"
-msgstr ""
+msgstr "Se firmare il tag (git tag -s)"
 
 #: cola/widgets/createtag.py:78
 msgid "Tag message..."
@@ -2682,7 +2784,7 @@ msgstr "Confronta questo con la selezione"
 
 #: cola/widgets/dag.py:495
 msgid "Diff selected -> this"
-msgstr ""
+msgstr "Confronta la selezione con questo"
 
 #: cola/widgets/dag.py:504
 msgid "Create Patch"
@@ -2698,50 +2800,49 @@ msgstr "Cherry Pick"
 
 #: cola/widgets/dag.py:521
 msgid "Revert"
-msgstr "Ripristina"
+msgstr "Annulla"
 
 #: cola/widgets/dag.py:533
 msgid "Launch Directory Diff Tool"
-msgstr ""
+msgstr "Avvia lo strumento di confronto delle cartelle"
 
 #: cola/widgets/dag.py:543
-#, fuzzy
 msgid "Checkout Detached HEAD"
-msgstr "Attiva ramo"
+msgstr "Esegui il checkout di un HEAD scollegato"
 
 #: cola/widgets/dag.py:548
 msgid "Rebase to this commit"
-msgstr ""
+msgstr "Esegui il rebase fino a questo commit"
 
 #: cola/widgets/dag.py:565
 msgid "Restore Worktree and Reset All (Keep Unstaged Edits)"
 msgstr ""
-"Ripristinare l'albero di lavoro e reimpostare tutto (tieni le modifiche non me"
-"sse in stage)"
+"Ripristinare l'albero di lavoro e reimpostare tutto (tieni le modifiche tolte "
+"da stage)"
 
 #: cola/widgets/dag.py:591 cola/widgets/filelist.py:39
 msgid "Grab File..."
-msgstr ""
+msgstr "Recupera file..."
 
 #: cola/widgets/dag.py:597 cola/widgets/filelist.py:42
 msgid "Grab File from Parent Commit..."
-msgstr ""
+msgstr "Recupera il file dal commit genitore..."
 
 #: cola/widgets/dag.py:605 cola/widgets/filelist.py:45
 msgid "Trace Evolution of Line Range..."
-msgstr ""
+msgstr "Traccia l'evoluzione dell'intervallo di righe..."
 
 #: cola/widgets/dag.py:622 cola/widgets/diff.py:2064
 msgid "Copy Commit (Short)"
-msgstr ""
+msgstr "Copia commit (formato breve)"
 
 #: cola/widgets/dag.py:636
 msgid "Commits authored by me"
-msgstr ""
+msgstr "Commit creati da me"
 
 #: cola/widgets/dag.py:639
 msgid "Pickaxe search for changes containing text"
-msgstr ""
+msgstr "Cerca le modifiche che contengono il testo specificato (Pickaxe)"
 
 #: cola/widgets/dag.py:643
 msgid "Search commit messages"
@@ -2749,11 +2850,11 @@ msgstr "Cerca messaggio di commit"
 
 #: cola/widgets/dag.py:647
 msgid "Ignore merge commits"
-msgstr ""
+msgstr "Ignora i commit di merge"
 
 #: cola/widgets/dag.py:650
 msgid "Filter commits by line range"
-msgstr ""
+msgstr "Filtra i commit in base all'intervallo di righe"
 
 #: cola/widgets/dag.py:1155
 msgid "Date, Time"
@@ -2794,11 +2895,11 @@ msgstr "Grafico"
 
 #: cola/widgets/dag.py:1543
 msgid "Display Inline Graph"
-msgstr ""
+msgstr "Mostra il grafico in linea"
 
 #: cola/widgets/dag.py:1548
 msgid "Display Worktree Status"
-msgstr ""
+msgstr "Visualizza lo stato del l'albero di lavoro"
 
 #: cola/widgets/dag.py:1551 cola/widgets/main.py:700
 msgid "Lock Layout"
@@ -2819,33 +2920,31 @@ msgstr " - DAG"
 
 #: cola/widgets/dag.py:1882
 msgid "Trace Evolution of Line Range"
-msgstr ""
+msgstr "Traccia l'evoluzione dell'intervallo di righe"
 
 #: cola/widgets/dag.py:1883
 msgid "Select Line Range"
-msgstr ""
+msgstr "Seleziona intervallo di righe"
 
 #: cola/widgets/dag.py:2474
-#, fuzzy
 msgid "Select Parent"
-msgstr "Seleziona"
+msgstr "Seleziona il genitore"
 
 #: cola/widgets/dag.py:2479
 msgid "Select Oldest Parent"
-msgstr ""
+msgstr "Seleziona il genitore più remoto"
 
 #: cola/widgets/dag.py:2485
-#, fuzzy
 msgid "Select Child"
-msgstr "Seleziona tutto"
+msgstr "Seleziona il figlio"
 
 #: cola/widgets/dag.py:2489
 msgid "Select Newest Child"
-msgstr ""
+msgstr "Seleziona il figlio più vicino"
 
 #: cola/widgets/diff_intraline.py:220
 msgid "Off (Line-level only)"
-msgstr ""
+msgstr "Disattivo (solo all'interno delle righe)"
 
 #: cola/widgets/diff_intraline.py:223
 msgid ""
@@ -2853,10 +2952,14 @@ msgid ""
 "\n"
 "Disable intra-line highlighting and show line-level diff coloring only."
 msgstr ""
+"Solo all'interno delle righe\n"
+"\n"
+"Disattiva l'evidenziazione all'interno della riga e mostra solo la colorazione"
+" delle differenze a livello delle righe."
 
 #: cola/widgets/diff_intraline.py:232
 msgid "Char (Same index)"
-msgstr ""
+msgstr "Carattere (stesso indice)"
 
 #: cola/widgets/diff_intraline.py:235
 msgid ""
@@ -2864,10 +2967,13 @@ msgid ""
 "\n"
 "Same-index pairing strategy with character-level highlighting."
 msgstr ""
+"Carattere (stesso indice)\n"
+"\n"
+"Strategia di abbinamento per indice con evidenziazione a livello di carattere."
 
 #: cola/widgets/diff_intraline.py:244
 msgid "Word (Same index)"
-msgstr ""
+msgstr "Parola (stesso indice)"
 
 #: cola/widgets/diff_intraline.py:247
 msgid ""
@@ -2875,10 +2981,13 @@ msgid ""
 "\n"
 "Same-index pairing strategy with word-level highlighting."
 msgstr ""
+"Parola (stesso indice)\n"
+"\n"
+"Strategia di abbinamento per indice con evidenziazione a livello di parola."
 
 #: cola/widgets/diff_intraline.py:256
 msgid "Char (Nearby greedy)"
-msgstr ""
+msgstr "Carattere (accoppiamento greedy locale)"
 
 #: cola/widgets/diff_intraline.py:259
 msgid ""
@@ -2886,10 +2995,14 @@ msgid ""
 "\n"
 "Nearby greedy pairing strategy with character-level highlighting."
 msgstr ""
+"Carattere (accoppiamento greedy locale)\n"
+"\n"
+"Strategia di accoppiamento greedy locale con evidenziazione a livello di carat"
+"tere."
 
 #: cola/widgets/diff_intraline.py:268
 msgid "Word (Nearby greedy)"
-msgstr ""
+msgstr "Parola (accoppiamento greedy locale)"
 
 #: cola/widgets/diff_intraline.py:271
 msgid ""
@@ -2897,6 +3010,10 @@ msgid ""
 "\n"
 "Nearby greedy pairing strategy with word-level highlighting."
 msgstr ""
+"Parola (accoppiamento greedy locale)\n"
+"\n"
+"Strategia di accoppiamento greedy locale con evidenziazione a livello di parol"
+"a."
 
 #: cola/widgets/diff.py:287
 msgid "Copy Diff"
@@ -2912,19 +3029,19 @@ msgstr "Caricamento..."
 
 #: cola/widgets/diff.py:1252
 msgid "Ignore changes in whitespace at EOL"
-msgstr ""
+msgstr "Ignora le modifiche agli spazi bianchi alla fine della riga"
 
 #: cola/widgets/diff.py:1255
 msgid "Ignore changes in amount of whitespace"
-msgstr ""
+msgstr "Ignora le modifiche alla quantità di spazi bianchi"
 
 #: cola/widgets/diff.py:1257
 msgid "Ignore all whitespace"
-msgstr ""
+msgstr "Ignora tutti gli spazi bianchi"
 
 #: cola/widgets/diff.py:1259
 msgid "Show whole surrounding functions of changes"
-msgstr ""
+msgstr "Mostra le funzioni complete che contengono le modifiche"
 
 #: cola/widgets/diff.py:1262
 msgid "Show line numbers"
@@ -2936,19 +3053,19 @@ msgstr "Mostra i nomi dei file"
 
 #: cola/widgets/diff.py:1266
 msgid "Enable word wrapping"
-msgstr ""
+msgstr "Abilita il ritorno a capo automatico"
 
 #: cola/widgets/diff.py:1269
 msgid "Maximum diff size in megabytes (MB)"
-msgstr ""
+msgstr "Dimensione massima della differenza (MB)"
 
 #: cola/widgets/diff.py:1276
 msgid "The maximum diff size in megabytes (MB)"
-msgstr ""
+msgstr "La dimensione massima della differenza in megabyte (MB)"
 
 #: cola/widgets/diff.py:1279
 msgid "Unlimited"
-msgstr "Illimitato"
+msgstr "Senza limite"
 
 #: cola/widgets/diff.py:1300 cola/widgets/diff.py:1383
 msgid "Diff Options"
@@ -2956,7 +3073,7 @@ msgstr "Opzioni di confronto"
 
 #: cola/widgets/diff.py:1304
 msgid "Toggle image diff"
-msgstr ""
+msgstr "Attiva/disattiva il confronto delle immagini"
 
 #: cola/widgets/diff.py:1309
 msgid "Side by side"
@@ -2964,11 +3081,11 @@ msgstr "Fianco a fianco"
 
 #: cola/widgets/diff.py:1309
 msgid "XOR"
-msgstr ""
+msgstr "XOR"
 
 #: cola/widgets/diff.py:1309
 msgid "Pixel XOR"
-msgstr ""
+msgstr "XOR dei pixel"
 
 #: cola/widgets/diff.py:1314
 msgid "25%"
@@ -2996,11 +3113,11 @@ msgstr "800%"
 
 #: cola/widgets/diff.py:1329
 msgid "Intra-line diff mode"
-msgstr ""
+msgstr "Modalità differenze all'interno delle righe"
 
 #: cola/widgets/diff.py:1375
 msgid "Enable intra-line diff timing log"
-msgstr ""
+msgstr "Abilita il log dei tempi del confronto all'interno delle righe"
 
 #: cola/widgets/diff.py:1517
 msgid "Select a file to view its diff"
@@ -3013,7 +3130,7 @@ msgstr "Applica"
 
 #: cola/widgets/diff.py:1536 cola/widgets/diff.py:1868
 msgid "Revert Selected Lines"
-msgstr "Ripristina le righe selezionate"
+msgstr "Annulla le righe selezionate"
 
 #: cola/widgets/diff.py:1556
 msgid "Edit and Apply"
@@ -3021,15 +3138,15 @@ msgstr "Modifica e applica"
 
 #: cola/widgets/diff.py:1563
 msgid "Edit and Revert"
-msgstr "Modifica e ripristina"
+msgstr "Modifica e annulla"
 
 #: cola/widgets/diff.py:1657
 msgid "Unstage Selected Lines"
-msgstr "Rimuovi da stage le righe selezionate"
+msgstr "Togli da stage le righe selezionate"
 
 #: cola/widgets/diff.py:1659
 msgid "Unstage Diff Hunk"
-msgstr ""
+msgstr "Togli da stage la sezione di differenze"
 
 #: cola/widgets/diff.py:1688 cola/widgets/diff.py:1750
 #: cola/widgets/status.py:891 cola/widgets/status.py:994
@@ -3046,11 +3163,11 @@ msgstr "Modifica le righe selezionate da mettere in stage..."
 
 #: cola/widgets/diff.py:1696
 msgid "Revert Selected Lines..."
-msgstr "Ripristina le righe selezionate..."
+msgstr "Annulla le righe selezionate..."
 
 #: cola/widgets/diff.py:1697
 msgid "Edit Selected Lines to Revert..."
-msgstr "Modifica le righe selezionate da ripristinare..."
+msgstr "Modifica le righe selezionate da annullare..."
 
 #: cola/widgets/diff.py:1699
 msgid "Stage Diff Hunk"
@@ -3058,27 +3175,27 @@ msgstr "Metti in stage questa sezione delle differenze"
 
 #: cola/widgets/diff.py:1700
 msgid "Edit Diff Hunk to Stage..."
-msgstr ""
+msgstr "Modifica la sezione di differenze per metterlo in stage..."
 
 #: cola/widgets/diff.py:1701
 msgid "Revert Diff Hunk..."
-msgstr ""
+msgstr "Annulla questa sezione delle differenze..."
 
 #: cola/widgets/diff.py:1702
 msgid "Edit Diff Hunk to Revert..."
-msgstr ""
+msgstr "Modifica la sezione di differenze da annullare..."
 
 #: cola/widgets/diff.py:1766
 msgid "Edit Selected Lines to Unstage..."
-msgstr ""
+msgstr "Modifica le righe selezionate per toglierle da stage..."
 
 #: cola/widgets/diff.py:1768
 msgid "Edit Diff Hunk to Unstage..."
-msgstr ""
+msgstr "Modifica la sezione di differenze per toglierla da stage..."
 
 #: cola/widgets/diff.py:1867
 msgid "Revert Selected Lines?"
-msgstr "Ripristinare le righe selezionate?"
+msgstr "Annullare le righe selezionate?"
 
 #: cola/widgets/diff.py:1870
 msgid "Revert Diff Hunk?"
@@ -3093,6 +3210,8 @@ msgid ""
 "This operation drops uncommitted changes.\n"
 "These changes cannot be recovered."
 msgstr ""
+"Questa operazione elimina le modifiche non registrate nel commit.\n"
+"Queste modifiche non possono essere ripristinate."
 
 #: cola/widgets/diff.py:1937 cola/widgets/main.py:752
 msgid "Patches"
@@ -3147,6 +3266,13 @@ msgid ""
 "            </p>\n"
 "            "
 msgstr ""
+"\n"
+"            <p>\n"
+"                Trascina oppure usa il pulsante <strong>Aggiungi</strong> per"
+"\n"
+"                aggiungere le patch alla lista\n"
+"            </p>\n"
+"            "
 
 #: cola/widgets/diff.py:2493
 msgid "Add patches (+)"
@@ -3154,12 +3280,11 @@ msgstr "Aggiungi patch (+)"
 
 #: cola/widgets/diff.py:2499 cola/widgets/prefs.py:653
 msgid "Remove selected (Delete)"
-msgstr "Rimuovi il selezionato (elimina)"
+msgstr "Rimuovi selezionato (elimina)"
 
 #: cola/widgets/diff.py:2565
-#, fuzzy
 msgid "Select patch file(s)..."
-msgstr "Elimina..."
+msgstr "Seleziona i file di patch..."
 
 #: cola/widgets/editremotes.py:37
 msgid "Edit Remotes"
@@ -3167,7 +3292,7 @@ msgstr "Modifica i remoti"
 
 #: cola/widgets/editremotes.py:47
 msgid "Remote git repositories - double-click to rename"
-msgstr ""
+msgstr "Repository git remoti - doppio clic per rinominare"
 
 #: cola/widgets/editremotes.py:60
 msgid ""
@@ -3177,6 +3302,11 @@ msgid ""
 "Remotes can be renamed by selecting one from the list\n"
 "and pressing \"enter\", or by double-clicking."
 msgstr ""
+"Aggiungi e rimuovi i repository remoti usando i \n"
+"pulsanti Aggiungi(+) ed Elimina(-) nella parte sinistra.\n"
+"\n"
+"I remoti possono essere rinominati selezionandone uno\n"
+"dalla lista e premendo «Invio», oppure con un doppio clic."
 
 #: cola/widgets/editremotes.py:66
 msgid "Edit remotes by selecting them from the list"
@@ -3191,9 +3321,9 @@ msgid "Delete remote"
 msgstr "Elimina remoto"
 
 #: cola/widgets/editremotes.py:357
-#, fuzzy, python-format
+#, python-format
 msgid "Gathering info for \"%s\"..."
-msgstr "Caricamento delle differenze di %s..."
+msgstr "Raccolta di informazioni su «%s»..."
 
 #: cola/widgets/editremotes.py:417
 msgid "Add Remote"
@@ -3226,7 +3356,7 @@ msgstr "Mostra cronologia"
 
 #: cola/widgets/filelist.py:172
 msgid "Toggle remark of touching commits"
-msgstr ""
+msgstr "Mostra/nascondi l'annotazione dei commit che modificano queste righe"
 
 #: cola/widgets/finder.py:63
 msgid ""
@@ -3243,6 +3373,18 @@ msgid ""
 "The up and down arrows change focus between the text entry field\n"
 "and the results.\n"
 msgstr ""
+"\n"
+"Scorciatoie da tastiera\n"
+"------------------\n"
+"J, Giù       = Muovi giù\n"
+"K, Su       = Muovi su\n"
+"Invio       = Modifica i file selezionati\n"
+"Barra      = Apri file usando l'applicazione predefinita\n"
+"Ctrl + L    = Focus sul campo di immissione testo\n"
+"?               = Mostra aiuto\n"
+"\n"
+"Le frecce su e giù consentono di spostare il focus tra il campo di\n"
+"immissione del testo e i risultati.\n"
 
 #: cola/widgets/finder.py:77
 msgid "Help - Find Files"
@@ -3258,7 +3400,7 @@ msgstr "<percorso> ..."
 
 #: cola/widgets/gitignore.py:27
 msgid "Add to exclusions"
-msgstr ""
+msgstr "Aggiungi alle esclusioni"
 
 #: cola/widgets/gitignore.py:31
 msgid "Ignore filename or pattern"
@@ -3270,7 +3412,7 @@ msgstr "Ignora il nome esatto del file"
 
 #: cola/widgets/gitignore.py:45
 msgid "Ignore custom pattern"
-msgstr ""
+msgstr "Ignora modello personalizzato"
 
 #: cola/widgets/gitignore.py:53
 msgid "Add to .gitignore"
@@ -3278,15 +3420,15 @@ msgstr "Aggiungi a .gitignore"
 
 #: cola/widgets/gitignore.py:54
 msgid "Add to local .git/info/exclude"
-msgstr ""
+msgstr "Aggiungi a .git/info/exclude locale"
 
 #: cola/widgets/grep.py:110
 msgid "command-line arguments"
-msgstr ""
+msgstr "Argomenti della riga di comando"
 
 #: cola/widgets/grep.py:114
 msgid "Choose the \"git grep\" regular expression mode"
-msgstr ""
+msgstr "Scegli la modalità espressione regolare «git grep»"
 
 #: cola/widgets/grep.py:115
 msgid "Basic Regexp"
@@ -3298,23 +3440,23 @@ msgstr "Espressione regolare estesa"
 
 #: cola/widgets/grep.py:115
 msgid "Fixed String"
-msgstr ""
+msgstr "Stringa letterale"
 
 #: cola/widgets/grep.py:120
 msgid "Search using a POSIX basic regular expression"
-msgstr ""
+msgstr "Cerca utilizzando un'espressione regolare di base POSIX"
 
 #: cola/widgets/grep.py:121
 msgid "Search using a POSIX extended regular expression"
-msgstr ""
+msgstr "Cerca utilizzando un'espressione regolare estesa POSIX"
 
 #: cola/widgets/grep.py:122
 msgid "Search for a fixed string"
-msgstr ""
+msgstr "Cerca una stringa letterale"
 
 #: cola/widgets/grep.py:130
 msgid "grep result..."
-msgstr ""
+msgstr "Risultato di grep..."
 
 #: cola/widgets/grep.py:140
 msgid "Shell arguments"
@@ -3325,6 +3467,9 @@ msgid ""
 "Parse arguments using a shell.\n"
 "Queries with spaces will require \"double quotes\"."
 msgstr ""
+"Analizza gli argomenti utilizzando una shell.\n"
+"Le interrogazioni che contengono spazi richiedono l'uso delle “virgolette dopp"
+"ie”."
 
 #: cola/widgets/log.py:32
 msgid "Clear"
@@ -3369,7 +3514,7 @@ msgstr "Minimizza la finestra"
 
 #: cola/widgets/main.py:187 cola/widgets/status.py:829
 msgid "Unstage All"
-msgstr "Rimuovi tutto da stage"
+msgstr "Togli tutto da stage"
 
 #: cola/widgets/main.py:204
 msgid "Diffstat"
@@ -3381,28 +3526,28 @@ msgstr "Applica patch..."
 
 #: cola/widgets/main.py:235
 msgid "Abort Applying Patches..."
-msgstr ""
+msgstr "Interrompi l'applicazione delle patch..."
 
 #: cola/widgets/main.py:236
 msgid "Abort the current \"git am\" patch session"
-msgstr ""
+msgstr "Interrompi la sessione corrente di applicazione delle patch («git am»)"
 
 #: cola/widgets/main.py:243
 msgid "Continue Applying Patches"
-msgstr ""
+msgstr "Continua ad applicare le patch"
 
 #: cola/widgets/main.py:244
 msgid "Commit the current state and continue applying patches"
-msgstr ""
+msgstr "Esegui il commit dello stato corrente e continua ad applicare le patch"
 
 #: cola/widgets/main.py:251 cola/widgets/main.py:665
-#, fuzzy
 msgid "Skip Current Patch"
-msgstr "Crea ramo"
+msgstr "Salta la patch corrente"
 
 #: cola/widgets/main.py:252
 msgid "Skip applying the current patch and continue applying patches"
 msgstr ""
+"Salta l'applicazione della patch corrente e continua ad applicare le patch"
 
 #: cola/widgets/main.py:259
 msgid "Export Patches..."
@@ -3437,9 +3582,8 @@ msgid "Grep"
 msgstr "Grep"
 
 #: cola/widgets/main.py:366
-#, fuzzy
 msgid "Merge..."
-msgstr "Fusione (Merge)"
+msgstr "Merge..."
 
 #: cola/widgets/main.py:381
 msgid "Update All Submodules..."
@@ -3543,25 +3687,23 @@ msgstr "DAG..."
 
 #: cola/widgets/main.py:645
 msgid "Start Interactive Rebase..."
-msgstr ""
+msgstr "Avvia il rebase interattivo..."
 
 #: cola/widgets/main.py:651
 msgid "Edit..."
 msgstr "Modifica..."
 
 #: cola/widgets/main.py:692
-#, fuzzy
 msgid "Initialize Git Annex"
-msgstr "Inizializzazione..."
+msgstr "Inizializza Git Annex"
 
 #: cola/widgets/main.py:696
-#, fuzzy
 msgid "Initialize Git LFS"
-msgstr "Inizializzazione..."
+msgstr "Inizializza Git LFS"
 
 #: cola/widgets/main.py:704
 msgid "Reset Layout"
-msgstr "Ripristina disposizione"
+msgstr "Reimposta disposizione"
 
 #: cola/widgets/main.py:708
 msgid "Save Layout"
@@ -3593,11 +3735,11 @@ msgstr "Ripeti"
 
 #: cola/widgets/main.py:811
 msgid "Undo Message"
-msgstr ""
+msgstr "Annulla la modifica al messaggio"
 
 #: cola/widgets/main.py:820
 msgid "Redo Message"
-msgstr ""
+msgstr "Ripeti la modifica al messaggio"
 
 #: cola/widgets/main.py:830
 msgid "Cut"
@@ -3635,12 +3777,12 @@ msgstr "Disposizioni"
 #: cola/widgets/main.py:1301
 #, python-brace-format
 msgid "Undo \"{}\""
-msgstr ""
+msgstr "Annulla \"{}\""
 
 #: cola/widgets/main.py:1309
 #, python-brace-format
 msgid "Redo \"{}\""
-msgstr ""
+msgstr "Ripeti \"{}\""
 
 #: cola/widgets/main.py:1562
 msgid ""
@@ -3648,24 +3790,32 @@ msgid ""
 "Resolve conflicts, commit changes, and run:\n"
 "    Rebase > Continue"
 msgstr ""
+"Il repository è attualmente sottoposto a rebase.\n"
+"Risolvi i conflitti ed esegui il commit delle modifiche."
 
 #: cola/widgets/main.py:1569
 msgid ""
 "This repository has unresolved conflicts after applying a patch.\n"
 "Resolve conflicts and commit changes."
 msgstr ""
+"Il repository ha dei conflitti non risolti dopo l'applicazione di una patch.\n"
+"Risolvi i conflitti ed esegui il commit delle modifiche."
 
 #: cola/widgets/main.py:1575
 msgid ""
 "This repository is in the middle of a cherry-pick.\n"
 "Resolve conflicts and commit changes."
 msgstr ""
+"Il repository è nel mezzo di un cherry-pick.\n"
+"Risolvi i conflitti ed esegui il commit delle modifiche."
 
 #: cola/widgets/main.py:1581
 msgid ""
 "This repository is in the middle of a merge.\n"
 "Resolve conflicts and commit changes."
 msgstr ""
+"Il repository è nel mezzo di un merge\n"
+"Risolvi i conflitti ed esegui il commit delle modifiche."
 
 #: cola/widgets/main.py:1601
 msgid "Amending"
@@ -3677,17 +3827,15 @@ msgstr "Modalità differenze"
 
 #: cola/widgets/main.py:1605
 msgid "Cherry-picking"
-msgstr ""
+msgstr "Cherry-pick in corso"
 
 #: cola/widgets/main.py:1607
-#, fuzzy
 msgid "Merging"
-msgstr "Fusione (Merge)"
+msgstr "Merge in corso"
 
 #: cola/widgets/main.py:1609
-#, fuzzy
 msgid "Rebasing"
-msgstr "Ripristina"
+msgstr "Rebase in corso"
 
 #: cola/widgets/main.py:1611
 msgid "Applying Patch"
@@ -3699,13 +3847,15 @@ msgstr "Revisione da fondere"
 
 #: cola/widgets/merge.py:55
 msgid "Squash the merged commits into a single commit"
-msgstr ""
+msgstr "Raggruppa i commit integrati in un unico commit (Squash)"
 
 #: cola/widgets/merge.py:59
 msgid ""
 "Always create a merge commit when enabled, even when the merge is a fast-forwa"
 "rd update"
 msgstr ""
+"Quando l'opzione è abilitata viene creato sempre un commit di merge, anche se "
+"l'unione consiste in un aggiornamento fast-forward"
 
 #: cola/widgets/merge.py:63
 msgid "No fast forward"
@@ -3716,20 +3866,22 @@ msgid ""
 "Commit the merge if there are no conflicts.  Uncheck to leave the merge uncomm"
 "itted"
 msgstr ""
+"Esegui il commit del merge se non ci sono conflitti. Deseleziona per lasciare "
+"il merge senza commit."
 
 #: cola/widgets/merge.py:78
 msgid "GPG-sign the merge commit"
-msgstr ""
+msgstr "Firma con GPG il commit di merge"
 
 #: cola/widgets/merge.py:159
 #, python-format
 msgid "Merge \"%(revision)s\" into \"%(branch)s\""
-msgstr ""
+msgstr "Esegui il merge di «%(revision)s» in «%(branch)s»"
 
 #: cola/widgets/merge.py:164
-#, fuzzy, python-format
+#, python-format
 msgid "Merge into \"%s\""
-msgstr "Fusione in %s"
+msgstr "Esegui il merge in «%s»"
 
 #: cola/widgets/merge.py:214 cola/widgets/merge.py:224
 msgid "No Revision Specified"
@@ -3741,7 +3893,7 @@ msgstr "Devi specificare una revisione da visualizzare."
 
 #: cola/widgets/merge.py:224
 msgid "You must specify a revision to merge."
-msgstr ""
+msgstr "Devi specificare una revisione da integrare tramite merge."
 
 #: cola/widgets/prefs.py:133
 msgid ""
@@ -3807,8 +3959,8 @@ msgid ""
 "Enable file system change monitoring using inotify on Linux and win32event on "
 "Windows"
 msgstr ""
-"Abilitare il monitoraggio delle modifiche al file system utilizzando inotify s"
-"u Linux, e win32event su Windows"
+"Abilita il monitoraggio delle modifiche al file system utilizzando inotify su "
+"Linux, e win32event su Windows"
 
 #: cola/widgets/prefs.py:189
 msgid ""
@@ -3825,6 +3977,7 @@ msgid ""
 "This value is passed to git log --date=<format>"
 msgstr ""
 "Formato di data e ora utilizzato per visualizzare le date nel DAG di Git.\n"
+"Questo valore viene passato a git log --date=<formato>"
 
 #: cola/widgets/prefs.py:202
 msgid "Use gravatar.com to lookup icons for author emails"
@@ -3875,7 +4028,7 @@ msgstr "Aggiorna i rami/riferimenti sovrapposti durante il rebase"
 
 #: cola/widgets/prefs.py:233
 msgid "Show Diffstat After Merge"
-msgstr "Mostra statistiche delle differenze dopo la fusione"
+msgstr "Mostra statistiche delle differenze dopo il merge"
 
 #: cola/widgets/prefs.py:234
 msgid "Summarize Merge Commits"
@@ -3883,7 +4036,7 @@ msgstr "Riepiloga i commit di merge"
 
 #: cola/widgets/prefs.py:235
 msgid "Merge Verbosity"
-msgstr "Prolissità della fusione"
+msgstr "Prolissità del merge"
 
 #: cola/widgets/prefs.py:238
 msgid "Display Untracked Files"
@@ -3946,10 +4099,11 @@ msgstr ""
 #: cola/widgets/prefs.py:332
 msgid "Override the merge tool setting when configured"
 msgstr ""
+"Sostituisci l'impostazione dello strumento per il merge, se configurata"
 
 #: cola/widgets/prefs.py:340
 msgid "Detect conflict markers in unmerged files"
-msgstr "Rileva i marcatori di conflitto nei file non uniti"
+msgstr "Rileva i marcatori di conflitto nei file con conflitti di merge"
 
 #: cola/widgets/prefs.py:342
 msgid "Insert tabs instead of spaces"
@@ -3963,7 +4117,7 @@ msgstr ""
 
 #: cola/widgets/prefs.py:345
 msgid "Check whether a commit has been published when amending"
-msgstr ""
+msgstr "Verifica se un commit è già stato pubblicato prima di modificarlo"
 
 #: cola/widgets/prefs.py:348
 msgid "Refresh repository state whenever the window is focused or un-minimized"
@@ -3987,6 +4141,7 @@ msgstr ""
 #: cola/widgets/prefs.py:362
 msgid "Set the verbosity level to 1 or higher to log Git commands"
 msgstr ""
+"Imposta il livello di verbosità su 1 o superiore per registrare i comandi Git"
 
 #: cola/widgets/prefs.py:365
 msgid "Text Width"
@@ -4041,17 +4196,16 @@ msgid "Blame Viewer"
 msgstr "Visualizzatore Blame"
 
 #: cola/widgets/prefs.py:385
-#, fuzzy
 msgid "Recent Repository Count"
-msgstr "Archivi recenti"
+msgstr "Numero di repository recenti"
 
 #: cola/widgets/prefs.py:387
 msgid "Load Previous Commit Message Count"
-msgstr ""
+msgstr "Numero di messaggi di commit precedenti da caricare"
 
 #: cola/widgets/prefs.py:389
 msgid "Fixup Previous Commit Count"
-msgstr ""
+msgstr "Numero di commit precedenti da correggere"
 
 #: cola/widgets/prefs.py:392
 msgid "Detect Conflict Markers"
@@ -4558,7 +4712,7 @@ msgstr "Elimina lo stash selezionato"
 
 #: cola/widgets/stash.py:66 cola/widgets/stash.py:139
 msgid "Pop"
-msgstr ""
+msgstr "Pop"
 
 #: cola/widgets/stash.py:67
 msgid "Apply and drop the selected stash (git stash pop)"
@@ -4586,7 +4740,7 @@ msgstr "Nessuna modifica apportata"
 
 #: cola/widgets/stash.py:265
 msgid "The stash has not been renamed"
-msgstr ""
+msgstr "Lo stash non è stato rinominato"
 
 #: cola/widgets/stash.py:293
 msgid "Enter a name for the stash"
@@ -4601,14 +4755,13 @@ msgid "Drop Stash?"
 msgstr "Eliminare lo stash?"
 
 #: cola/widgets/stash.py:314
-#, fuzzy
 msgid "Recovering a dropped stash is not possible."
-msgstr "Ricomporre le revisioni perdute potrebbe non essere semplice."
+msgstr "Non è possibile recuperare uno stash eliminato."
 
 #: cola/widgets/stash.py:315
 #, python-format
 msgid "Drop the \"%s\" stash?"
-msgstr ""
+msgstr "Eliminare lo stash «%s»?"
 
 #: cola/widgets/stash.py:316
 msgid "Drop Stash"
@@ -4627,10 +4780,22 @@ msgid ""
 "ctrl + enter        apply stash\n"
 "ctrl + s            save stash\n"
 msgstr ""
+"\n"
+"Scorciatoia da tastiera  Azioni\n"
+"-----------------------  ----------------------------\n"
+"?                        mostra l'aiuto exit\n"
+"ctrl + 1, alt + a        imposta la modalità di salvataggio a «Tutte le modifi"
+"che»\n"
+"ctrl + 2, alt + s        imposta la modalità di salvataggio a «Solo messi in s"
+"tage»\n"
+"ctrl + 3, alt + u        imposta la modalità di salvataggio a «Solo tolti da s"
+"tage»\n"
+"ctrl + enter             applica stash\n"
+"ctrl + s                 salva stash\n"
 
 #: cola/widgets/status.py:64
 msgid "Toggle the paths filter"
-msgstr ""
+msgstr "Attiva/disattiva filtro sui percorsi"
 
 #: cola/widgets/status.py:72
 msgid "Exit \"Diff\" mode"
@@ -4650,7 +4815,7 @@ msgstr "Copia il percorso relativo negli appunti"
 
 #: cola/widgets/status.py:281
 msgid "Copy Basename to Clipboard"
-msgstr ""
+msgstr "Copia nome base negli appunti"
 
 #: cola/widgets/status.py:286
 msgid "Customize..."
@@ -4658,11 +4823,11 @@ msgstr "Personalizza..."
 
 #: cola/widgets/status.py:299
 msgid "Add to Git Annex"
-msgstr ""
+msgstr "Aggiungi a Git Annex"
 
 #: cola/widgets/status.py:303
 msgid "Add to Git LFS"
-msgstr ""
+msgstr "Aggiungi a Git LFS"
 
 #: cola/widgets/status.py:313
 msgid "Move files to trash"
@@ -4678,12 +4843,12 @@ msgstr "Copia..."
 
 #: cola/widgets/status.py:785
 msgid "Copy Leading Path to Clipboard"
-msgstr ""
+msgstr "Copia il percorso iniziale negli appunti"
 
 #: cola/widgets/status.py:862 cola/widgets/status.py:897
 #: cola/widgets/status.py:918
 msgid "Unstage Selected"
-msgstr "Rimuovi da stage i selezionati"
+msgstr "Togli da stage i selezionati"
 
 #: cola/widgets/status.py:911 cola/widgets/status.py:938
 #: cola/widgets/status.py:1008
@@ -4712,10 +4877,20 @@ msgid ""
 "      %(basename)s  =  file basename without extension\n"
 "           %(ext)s  =  file extension\n"
 msgstr ""
+"\n"
+"        Variabili di stringa di formattazione\n"
+"        -----------------------\n"
+"          %(path)s  =  percorso relativo del file\n"
+"       %(abspath)s  =  percorso assoluto del fileh\n"
+"       %(dirname)s  =  percorso relativo della cartella\n"
+"    %(absdirname)s  =  percorso assoluto della cartella\n"
+"      %(filename)s  =  nome base del file\n"
+"      %(basename)s  =  nome base del file senza estensione\n"
+"           %(ext)s  =  estensione del file\n"
 
 #: cola/widgets/status.py:1404
 msgid "Help - Custom Copy Actions"
-msgstr ""
+msgstr "Aiuto - azioni di copia personalizzate"
 
 #: cola/widgets/status.py:1415
 msgid "Filter paths..."
@@ -4723,7 +4898,7 @@ msgstr "Filtra percorsi..."
 
 #: cola/widgets/status.py:1452
 msgid "Custom Copy Actions"
-msgstr ""
+msgstr "Azioni di copia personalizzate"
 
 #: cola/widgets/status.py:1457
 msgid "Action Name"
@@ -4731,20 +4906,19 @@ msgstr "Nome dell'azione"
 
 #: cola/widgets/status.py:1457
 msgid "Format String"
-msgstr ""
+msgstr "Stringa di formattazione"
 
 #: cola/widgets/status.py:1726
 msgid "The number of leading paths to strip"
-msgstr ""
+msgstr "Numero di componenti iniziali del percorso da rimuovere"
 
 #: cola/widgets/submodules.py:46
-#, fuzzy
 msgid "Open Parent"
-msgstr "Apri archivio recente:"
+msgstr "Apri la cartella superiore"
 
 #: cola/widgets/submodules.py:86
 msgid "Submodule URL (can be relative, ex: ../repo.git)"
-msgstr ""
+msgstr "URL del submodule (può essere relativo, es: ../repo.git)"
 
 #: cola/widgets/submodules.py:89
 msgid "path/to/submodule"
@@ -4753,6 +4927,7 @@ msgstr "/percorso/al/submodule"
 #: cola/widgets/submodules.py:90
 msgid "Submodule path within the current repository (optional)"
 msgstr ""
+"Percorso del submodule all'interno del repository corrente (facoltativo)"
 
 #: cola/widgets/submodules.py:93
 msgid "Branch name"
@@ -4760,13 +4935,15 @@ msgstr "Nome del ramo"
 
 #: cola/widgets/submodules.py:94
 msgid "Submodule branch to track (optional)"
-msgstr ""
+msgstr "Ramo del submodule da monitorare (facoltativo)"
 
 #: cola/widgets/submodules.py:104
 msgid ""
 "Create a shallow clone with history truncated to the specified number of revis"
 "ions.  0 performs a full clone."
 msgstr ""
+"Crea un clone superficiale, limitando la cronologia al numero di revisioni spe"
+"cificato. 0 crea un clone completo."
 
 #: cola/widgets/submodules.py:109
 msgid "Reference URL"
@@ -4774,7 +4951,7 @@ msgstr "URL di riferimento"
 
 #: cola/widgets/submodules.py:110
 msgid "Reference repository to use when cloning (optional)"
-msgstr ""
+msgstr "Repository di riferimento da usare nella clonazione (facoltativo)"
 
 #: cola/widgets/submodules.py:124
 msgid "Depth"
