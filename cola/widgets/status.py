@@ -687,7 +687,7 @@ class StatusTreeWidget(QtWidgets.QTreeWidget):
     ):
         """Add a list of items to a treewidget item."""
         parent = self.topLevelItem(idx)
-        hide = not bool(items)
+        hide = not bool(items) and not prefs.status_show_empty(self.context)
         parent.setHidden(hide)
 
         # sip v4.14.7 and below leak memory in parent.takeChildren()

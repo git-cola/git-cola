@@ -507,6 +507,7 @@ class AppearanceFormWidget(FormWidget):
         self.high_dpi.setEnabled(hidpi.is_supported())
         self.bold_fonts = qtutils.checkbox()
         self.bold_headers = qtutils.checkbox()
+        self.status_show_empty = qtutils.checkbox()
         self.status_show_totals = qtutils.checkbox()
         self.status_indent = qtutils.checkbox()
         self.block_cursor = qtutils.checkbox(checked=True)
@@ -539,6 +540,7 @@ class AppearanceFormWidget(FormWidget):
         self.add_row(N_('Bold all fonts'), self.bold_fonts)
         self.add_row(N_('Bold on Dark Headers Instead of Italic'), self.bold_headers)
         self.add_row(N_('Show File Counts in Status Titles'), self.status_show_totals)
+        self.add_row(N_('Always Show Status Categories'), self.status_show_empty)
         self.add_row(N_('Indent Status paths'), self.status_indent)
         self.add_row(N_('Use a Block Cursor in Diff Editors'), self.block_cursor)
         self.set_config({
@@ -552,6 +554,10 @@ class AppearanceFormWidget(FormWidget):
             prefs.STATUS_SHOW_TOTALS: (
                 self.status_show_totals,
                 Defaults.status_show_totals,
+            ),
+            prefs.STATUS_SHOW_EMPTY: (
+                self.status_show_empty,
+                Defaults.status_show_empty,
             ),
             prefs.STATUS_INDENT: (self.status_indent, Defaults.status_indent),
             prefs.THEME: (self.theme, Defaults.theme),

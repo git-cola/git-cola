@@ -1259,6 +1259,15 @@ Set to `true` to indent files in the Status widget.  Files in the `Staged`,
 `Modified`, etc. categories will be grouped in a tree-like structure.
 Defaults to `false`.
 
+cola.statusshowempty
+--------------------
+
+Set to `true` to keep the `Staged`, `Unmerged`, `Modified`, and `Untracked`
+categories visible in the Status widget when they are empty.  The categories
+keep their order so the list does not move while files are staged.  Combined
+with `cola.statusshowtotals` an empty category shows a count of `(0)`.
+Defaults to `false`.
+
 cola.statusshowtotals
 ---------------------
 

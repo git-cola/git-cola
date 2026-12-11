@@ -11,6 +11,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from cola.models import prefs
 from cola.models import selection
 from cola.widgets import status
 from qtpy import QtWidgets
@@ -45,8 +46,26 @@ class _FakeModel:
 @pytest.fixture
 def widget(qapp):
     tree = status.StatusTreeWidget(MagicMock(), None)
+    tree.context.cfg.get.side_effect = lambda _key, default=None: default
     tree._model = _FakeModel()
     return tree
+
+
+def _set_prefs(widget, **values):
+    """Return the configured value, or the option default, for each key."""
+    widget.context.cfg.get.side_effect = lambda key, default=None: values.get(
+        key, default
+    )
+
+
+def _headers(widget):
+    return [widget.topLevelItem(idx).text(0) for idx in range(status.UNTRACKED_IDX + 1)]
+
+
+def _hidden_headers(widget):
+    return [
+        widget.topLevelItem(idx).isHidden() for idx in range(status.UNTRACKED_IDX + 1)
+    ]
 
 
 def _untracked_child_paths(widget):
@@ -130,3 +149,51 @@ def test_staging_all_untracked_leaves_nothing_selected(widget):
 
     assert _untracked_child_paths(widget) == []
     assert _selected_untracked(widget) == []
+
+
+def test_empty_categories_are_hidden_by_default(widget):
+    """Empty categories stay out of the way unless the option is enabled."""
+    widget.refresh()
+    assert _hidden_headers(widget) == [True, True, True, True]
+
+
+def test_empty_categories_stay_visible_when_configured(widget):
+    """cola.statusshowempty keeps the four categories and their order."""
+    _set_prefs(widget, **{prefs.STATUS_SHOW_EMPTY: True})
+    widget.refresh()
+    assert _headers(widget) == ['Staged', 'Unmerged', 'Modified', 'Untracked']
+    assert _hidden_headers(widget) == [False, False, False, False]
+
+    widget._model.set_contents(modified=['a'])
+    widget.refresh()
+    assert _hidden_headers(widget) == [False, False, False, False]
+    modified = widget.topLevelItem(status.MODIFIED_IDX)
+    assert modified.childCount() == 1
+
+
+def test_empty_categories_show_a_zero_count_with_totals(widget):
+    """Both options together read e.g. 'Staged (0)' and 'Modified (2)'."""
+    _set_prefs(
+        widget,
+        **{prefs.STATUS_SHOW_EMPTY: True, prefs.STATUS_SHOW_TOTALS: True},
+    )
+    widget._model.set_contents(modified=['a', 'b'])
+    widget.refresh()
+    assert _headers(widget) == [
+        'Staged (0)',
+        'Unmerged (0)',
+        'Modified (2)',
+        'Untracked (0)',
+    ]
+
+
+def test_empty_categories_hide_again_when_disabled(widget):
+    """Disabling the option restores the previous hide-when-empty behavior."""
+    _set_prefs(widget, **{prefs.STATUS_SHOW_EMPTY: False})
+    widget._model.set_contents(untracked=['a'])
+    widget.refresh()
+    assert widget.topLevelItem(status.UNTRACKED_IDX).isHidden() is False
+
+    widget._model.set_contents(untracked=[])
+    widget.refresh()
+    assert _hidden_headers(widget) == [True, True, True, True]
