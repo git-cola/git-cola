@@ -300,6 +300,7 @@ Thanks
 * Szymon Judasz
 * Tamil Neram தமிழ் நேரம்
 * Taylor Braun-Jones
+* Thanh Nguyen
 * Thiemo van Engelen
 * Thomas McKay
 * Thomas Kiley
