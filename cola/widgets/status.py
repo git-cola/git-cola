@@ -687,8 +687,10 @@ class StatusTreeWidget(QtWidgets.QTreeWidget):
     ):
         """Add a list of items to a treewidget item."""
         parent = self.topLevelItem(idx)
-        hide = not bool(items)
-        parent.setHidden(hide)
+        show_empty = prefs.status_show_empty(self.context) and (
+            not untracked or prefs.display_untracked(self.context)
+        )
+        parent.setHidden(not items and not show_empty)
 
         # sip v4.14.7 and below leak memory in parent.takeChildren()
         # so we use this backwards-compatible construct instead

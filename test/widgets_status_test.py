@@ -11,6 +11,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from cola.models import prefs
 from cola.models import selection
 from cola.widgets import status
 from qtpy import QtWidgets
@@ -130,3 +131,60 @@ def test_staging_all_untracked_leaves_nothing_selected(widget):
 
     assert _untracked_child_paths(widget) == []
     assert _selected_untracked(widget) == []
+
+
+def _status_widget(config):
+    """Create a status tree whose context reads config values from a dict."""
+    context = MagicMock()
+    context.cfg.get.side_effect = lambda key, default=None: config.get(key, default)
+    tree = status.StatusTreeWidget(context, None)
+    tree._model = _FakeModel()
+    return tree
+
+
+def _visible_headers(widget):
+    return [
+        widget.topLevelItem(idx).text(0)
+        for idx in range(widget.topLevelItemCount())
+        if not widget.topLevelItem(idx).isHidden()
+    ]
+
+
+def test_empty_headers_are_shown_with_statusshowempty(qapp):
+    """cola.statusshowempty keeps every header visible, even when empty."""
+    widget = _status_widget({prefs.STATUS_SHOW_EMPTY: True})
+    expected = ['Staged', 'Unmerged', 'Modified', 'Untracked']
+
+    widget._model.set_contents(modified=['a', 'b'])
+    widget.refresh()
+    assert _visible_headers(widget) == expected
+
+    widget._model.set_contents(staged=['a', 'b'])
+    widget.refresh()
+    assert _visible_headers(widget) == expected
+
+
+def test_statusshowempty_honors_displayuntracked(qapp):
+    """An empty Untracked header stays hidden when gui.displayuntracked is off."""
+    widget = _status_widget({
+        prefs.STATUS_SHOW_EMPTY: True,
+        prefs.DISPLAY_UNTRACKED: False,
+    })
+    widget.refresh()
+    assert _visible_headers(widget) == ['Staged', 'Unmerged', 'Modified']
+
+
+def test_empty_headers_show_zero_totals(qapp):
+    """Empty headers display a (0) count when totals are enabled."""
+    widget = _status_widget({
+        prefs.STATUS_SHOW_EMPTY: True,
+        prefs.STATUS_SHOW_TOTALS: True,
+    })
+    widget._model.set_contents(modified=['a', 'b'])
+    widget.refresh()
+    assert _visible_headers(widget) == [
+        'Staged (0)',
+        'Unmerged (0)',
+        'Modified (2)',
+        'Untracked (0)',
+    ]
