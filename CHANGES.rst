@@ -1,5 +1,14 @@
-v4.20.2
+v4.21.0
 =======
+
+Usability, bells and whistles
+-----------------------------
+* The Status widget can now keep its ``Staged``, ``Unmerged``, ``Modified`` and
+  ``Untracked`` headers visible when they are empty, so they stay in place as files
+  are staged and unstaged. Enable ``Show Empty Status Sections`` in the preferences
+  or set ``cola.statusshowempty`` to ``true``.
+  (`#1668 <https://github.com/git-cola/git-cola/issues/1668>`_)
+  (`#1669 <https://github.com/git-cola/git-cola/pull/1669>`_)
 
 Fixes
 -----
@@ -14,6 +23,8 @@ Fixes
   is in progress.
   (`#1660 <https://github.com/git-cola/git-cola/pull/1660>`_)
   (`#1667 <https://github.com/git-cola/git-cola/pull/1667>`_)
+
+* An exception that occurs when editing preferences has been corrected.
 
 Translations
 ------------
