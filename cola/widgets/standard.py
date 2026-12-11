@@ -808,7 +808,7 @@ class ProgressAnimationThread(QtCore.QThread):
     # The updated signal is emitted on each tick.
     updated = Signal(object)
 
-    def __init__(self, txt, parent, sleep_time=0.1):
+    def __init__(self, txt, parent, sleep_time=100):
         QtCore.QThread.__init__(self, parent)
         self.running = False
         self.txt = txt
@@ -840,7 +840,7 @@ class ProgressAnimationThread(QtCore.QThread):
         self.running = True
         while self.running:
             self.updated.emit(self.tick())
-            time.sleep(self.sleep_time)
+            self.msleep(self.sleep_time)
 
 
 class ProgressTickThread(QtCore.QThread):
@@ -856,7 +856,7 @@ class ProgressTickThread(QtCore.QThread):
         parent,
         maximum,
         start_time=1.0,
-        sleep_time=0.05,
+        sleep_time=50,
     ):
         QtCore.QThread.__init__(self, parent)
         self.running = False
@@ -903,7 +903,7 @@ class ProgressTickThread(QtCore.QThread):
                 if self.start_time < (now - initial_time):
                     active = True
                     self.activated.emit()
-            time.sleep(self.sleep_time)
+            self.msleep(self.sleep_time)
 
 
 class SpinBox(QtWidgets.QSpinBox):
@@ -1331,7 +1331,7 @@ class ProgressBar(QtWidgets.QProgressBar):
         QtWidgets.QApplication.restoreOverrideCursor()
 
 
-def progress_bar(parent, maximum=10, hide=(), disable=()):
+def progress_bar(parent, maximum=200, hide=(), disable=()):
     """Return a text-less progress bar"""
     widget = ProgressBar(parent, maximum, hide=hide, disable=disable)
     return widget
