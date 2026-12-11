@@ -509,6 +509,10 @@ class AppearanceFormWidget(FormWidget):
         self.bold_headers = qtutils.checkbox()
         self.status_show_totals = qtutils.checkbox()
         self.status_indent = qtutils.checkbox()
+        tooltip = N_(
+            'Display empty sections and their headers in the Status tool when enabled'
+        )
+        self.status_show_empty = qtutils.checkbox(tooltip=tooltip)
         self.block_cursor = qtutils.checkbox(checked=True)
         self.text_elide_mode = qtutils.combo_mapped([
             (N_('Left'), 'left'),
@@ -540,6 +544,7 @@ class AppearanceFormWidget(FormWidget):
         self.add_row(N_('Bold on Dark Headers Instead of Italic'), self.bold_headers)
         self.add_row(N_('Show File Counts in Status Titles'), self.status_show_totals)
         self.add_row(N_('Indent Status paths'), self.status_indent)
+        self.add_row(N_('Show Empty Status Sections'), self.status_show_empty)
         self.add_row(N_('Use a Block Cursor in Diff Editors'), self.block_cursor)
         self.set_config({
             prefs.BOLD_FONTS: (self.bold_fonts, Defaults.bold_fonts),
@@ -554,6 +559,10 @@ class AppearanceFormWidget(FormWidget):
                 Defaults.status_show_totals,
             ),
             prefs.STATUS_INDENT: (self.status_indent, Defaults.status_indent),
+            prefs.STATUS_SHOW_EMPTY: (
+                self.status_show_empty,
+                Defaults.status_show_empty,
+            ),
             prefs.THEME: (self.theme, Defaults.theme),
             prefs.ICON_THEME: (self.icon_theme, Defaults.icon_theme),
             prefs.BLOCK_CURSOR: (self.block_cursor, Defaults.block_cursor),

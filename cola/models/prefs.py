@@ -68,6 +68,7 @@ SHOW_PATH = 'cola.showpath'
 SORT_BOOKMARKS = 'cola.sortbookmarks'
 SPELL_CHECK = 'cola.spellcheck'
 STATUS_INDENT = 'cola.statusindent'
+STATUS_SHOW_EMPTY = 'cola.statusshowempty'
 STATUS_SHOW_TOTALS = 'cola.statusshowtotals'
 THEME = 'cola.theme'
 TABWIDTH = 'cola.tabwidth'
@@ -192,6 +193,7 @@ class Defaults:
     hidpi = hidpi.Option.AUTO
     patches_directory = 'patches'
     status_indent = False
+    status_show_empty = False
     status_show_totals = False
     text_elide_mode = 'middle'
     logdate = DateFormat.DEFAULT
@@ -485,6 +487,11 @@ def textwidth(context) -> int:
 def status_indent(context) -> bool:
     """Should we indent items in the status widget?"""
     return context.cfg.get(STATUS_INDENT, default=Defaults.status_indent)
+
+
+def status_show_empty(context) -> bool:
+    """Should we display empty headers in the status widget?"""
+    return context.cfg.get(STATUS_SHOW_EMPTY, default=Defaults.status_show_empty)
 
 
 def status_show_totals(context) -> bool:

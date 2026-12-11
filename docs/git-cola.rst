@@ -1259,6 +1259,15 @@ Set to `true` to indent files in the Status widget.  Files in the `Staged`,
 `Modified`, etc. categories will be grouped in a tree-like structure.
 Defaults to `false`.
 
+cola.statusshowempty
+--------------------
+
+Set to `true` to always display the `Staged`, `Unmerged`, `Modified` and
+`Untracked` headers in the Status widget, even when they are empty.
+This keeps the headers in a stable position as files are staged
+and unstaged. The `Untracked` header stays hidden when `gui.displayuntracked`
+is `false`. Defaults to `false`, which hides empty headers.
+
 cola.statusshowtotals
 ---------------------
 
