@@ -1237,6 +1237,10 @@ class MainView(standard.MainWindow):
             # the path in the window title was toggled
             self.refresh_window_title()
 
+        elif config == prefs.STATUS_SHOW_EMPTY:
+            # Show or hide empty categories in the open Status widget.
+            self.statuswidget.sync_category_visibility()
+
     def start(self, context):
         """Do the expensive "get_config_actions()" call in the background"""
         # Install .git-config-defined actions

@@ -110,6 +110,10 @@ class StatusWidget(QtWidgets.QFrame):
         """Refresh the tree and rerun the diff to see updates"""
         self.tree.show_selection()
 
+    def sync_category_visibility(self):
+        """Apply the empty category setting to the open tree"""
+        self.tree.sync_category_visibility()
+
     def set_filter(self, txt):
         """Set the filter text"""
         self.filter_widget.setVisible(True)
@@ -708,6 +712,13 @@ class StatusTreeWidget(QtWidgets.QTreeWidget):
 
         if prefs.status_show_totals(self.context):
             parent.setText(0, f'{parent_title} ({len(items)})')
+
+    def sync_category_visibility(self):
+        """Show or hide empty categories after the setting changes"""
+        show_empty = prefs.status_show_empty(self.context)
+        for idx in range(END_IDX):
+            parent = self.topLevelItem(idx)
+            parent.setHidden(parent.childCount() == 0 and not show_empty)
 
     def _update_column_widths(self):
         self.resizeColumnToContents(0)
