@@ -24,6 +24,8 @@ Fixes
   (`#1660 <https://github.com/git-cola/git-cola/pull/1660>`_)
   (`#1667 <https://github.com/git-cola/git-cola/pull/1667>`_)
 
+* An exception that occurs when editing preferences has been corrected.
+
 Translations
 ------------
 * Updated Japanese translation now covers all translations.
