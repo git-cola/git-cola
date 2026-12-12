@@ -242,6 +242,7 @@ Thanks
 * Owen Healy
 * Pamela Strucker
 * Paolo G. Giarrusso
+* Paolo Zamponi
 * Parashurama Rhagdamaziel
 * Patrick Browne
 * Paul Hildebrandt
