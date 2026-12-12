@@ -429,11 +429,13 @@ def process_args(
     if not args.repo:
         args.repo = ops.getcwd()
 
-    # Bail out if --repo is not a directory
+    # Bail out if --repo does not exist.  A path to a file is allowed so that
+    # Windows shell integration can open the repository containing a file.
     repo: TextType = core.decode(args.repo)
     repo = repo.removeprefix('file:')
     repo = ops.realpath(repo)
-    if not ops.isdir(repo):
+    is_file = ops.isfile(repo)
+    if not ops.isdir(repo) and not is_file:
         errmsg = (
             N_(
                 'fatal: "%s" is not a directory.  '
@@ -443,6 +445,25 @@ def process_args(
         )
         ops.print_stderr(errmsg)
         sys.exit(core.EXIT_USAGE)
+
+    if is_file:
+        set_path_filter(args, repo)
+
+
+def set_path_filter(args: argparse.Namespace, path: TextType) -> None:
+    """Use a selected file as the initial path filter"""
+    if core.IS_WIN32:
+        # Git pathspecs use forward slashes, not Windows backslashes.
+        path = path.replace('\\', '/')
+
+    status_filter = getattr(args, 'status_filter', None)
+    if status_filter is not None and not status_filter:
+        args.status_filter = path
+
+    # The DAG commands use "args" as their git-log arguments.
+    log_args = getattr(args, 'args', None)
+    if hasattr(args, 'count') and isinstance(log_args, list):
+        log_args.insert(0, path)
 
 
 def restore_session(ops: operations.IOperations, args: argparse.Namespace) -> None:

@@ -42,6 +42,7 @@ Prompt for a Git repository instead of using the current directory.
 
 Open the git repository located at ``<path>``.
 Defaults to the current directory.
+The path may point to a directory or to a file inside the repository.
 
 ``--version``
 -------------

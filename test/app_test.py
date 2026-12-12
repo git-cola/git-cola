@@ -1,11 +1,20 @@
 import argparse
+import os
 import sys
 import types
 from unittest.mock import MagicMock
 
+import pytest
+
 from cola import app
 from cola import core
+from cola import git
 from qtpy import QtCore
+
+from .helper import app_context
+
+# Prevent unused imports lint errors.
+assert app_context is not None
 
 
 def test_setup_environment():
@@ -120,3 +129,61 @@ def test_set_application_name_swallows_cocoa_exceptions(monkeypatch):
     app.set_application_name('Test App')
     # Qt-side name still got set despite the AppKit explosion.
     assert QtCore.QCoreApplication.applicationName() == 'Test App'
+
+
+def test_process_args_accepts_a_file_for_repo(app_context):
+    """A file path is a valid --repo value for shell integration.
+
+    Windows Explorer supplies the selected file when opening git-cola from a
+    file's context menu.  The repository is discovered by walking up from the
+    file's directory.
+    """
+    ops = app_context.ops
+    repo = os.path.join(ops.getcwd(), 'A')
+    args = argparse.Namespace(
+        version=False,
+        session=None,
+        repo=repo,
+        args=[],
+        status_filter='',
+        count=1000,
+    )
+
+    app.process_args(ops, args, setup_repo=True)
+
+    paths = git.find_git_directory(ops, args.repo)
+    assert paths.worktree == ops.realpath(ops.getcwd())
+    assert args.status_filter == ops.realpath(repo)
+    assert args.args == [ops.realpath(repo)]
+
+
+def test_process_args_rejects_a_missing_repo(app_context, capsys):
+    """Missing --repo paths are still rejected."""
+    ops = app_context.ops
+    repo = os.path.join(ops.getcwd(), 'does-not-exist')
+    args = argparse.Namespace(version=False, session=None, repo=repo, args=[])
+
+    with pytest.raises(SystemExit) as excinfo:
+        app.process_args(ops, args, setup_repo=True)
+
+    assert excinfo.value.code == core.EXIT_USAGE
+    assert 'is not a directory' in capsys.readouterr().err
+
+
+def test_set_path_filter_uses_forward_slashes_on_windows(monkeypatch):
+    monkeypatch.setattr(core, 'IS_WIN32', True)
+    args = argparse.Namespace(status_filter='', args=[], count=1000)
+
+    app.set_path_filter(args, r'C:\repo\file.txt')
+
+    assert args.status_filter == 'C:/repo/file.txt'
+    assert args.args == ['C:/repo/file.txt']
+
+
+def test_set_path_filter_preserves_an_existing_status_filter():
+    args = argparse.Namespace(status_filter='existing', args=[], count=1000)
+
+    app.set_path_filter(args, 'file.txt')
+
+    assert args.status_filter == 'existing'
+    assert args.args == ['file.txt']
