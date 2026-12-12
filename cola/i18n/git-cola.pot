@@ -2076,12 +2076,12 @@ msgstr ""
 msgid "Remote Branch"
 msgstr ""
 
-#: cola/widgets/browse.py:88 cola/widgets/main.py:1528
+#: cola/widgets/browse.py:88 cola/widgets/main.py:1531
 #, python-format
 msgid "Repository: %s"
 msgstr ""
 
-#: cola/widgets/browse.py:90 cola/widgets/main.py:1530
+#: cola/widgets/browse.py:90 cola/widgets/main.py:1533
 #, python-format
 msgid "Branch: %s"
 msgstr ""
@@ -3554,52 +3554,52 @@ msgstr ""
 msgid "Layouts"
 msgstr ""
 
-#: cola/widgets/main.py:1535
+#: cola/widgets/main.py:1538
 msgid ""
 "This repository is currently being rebased.\n"
 "Resolve conflicts, commit changes, and run:\n"
 "    Rebase > Continue"
 msgstr ""
 
-#: cola/widgets/main.py:1542
+#: cola/widgets/main.py:1545
 msgid ""
 "This repository has unresolved conflicts after applying a patch.\n"
 "Resolve conflicts and commit changes."
 msgstr ""
 
-#: cola/widgets/main.py:1548
+#: cola/widgets/main.py:1551
 msgid ""
 "This repository is in the middle of a cherry-pick.\n"
 "Resolve conflicts and commit changes."
 msgstr ""
 
-#: cola/widgets/main.py:1554
+#: cola/widgets/main.py:1557
 msgid ""
 "This repository is in the middle of a merge.\n"
 "Resolve conflicts and commit changes."
 msgstr ""
 
-#: cola/widgets/main.py:1574
+#: cola/widgets/main.py:1577
 msgid "Amending"
 msgstr ""
 
-#: cola/widgets/main.py:1576
+#: cola/widgets/main.py:1579
 msgid "Diff Mode"
 msgstr ""
 
-#: cola/widgets/main.py:1578
+#: cola/widgets/main.py:1581
 msgid "Cherry-picking"
 msgstr ""
 
-#: cola/widgets/main.py:1580
+#: cola/widgets/main.py:1583
 msgid "Merging"
 msgstr ""
 
-#: cola/widgets/main.py:1582
+#: cola/widgets/main.py:1585
 msgid "Rebasing"
 msgstr ""
 
-#: cola/widgets/main.py:1584
+#: cola/widgets/main.py:1587
 msgid "Applying Patch"
 msgstr ""
 
