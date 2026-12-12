@@ -559,12 +559,12 @@ def cmd_cola(
 ) -> int:
     """The "git cola" entry point"""
 
+    if context is None:
+        context = app.application_init(args)
+
     status_filter = getattr(args, 'status_filter', '')
     if status_filter:
         status_filter = context.ops.abspath(status_filter)
-
-    if context is None:
-        context = app.application_init(args)
 
     context.timer.start('view')
     view = MainView(context)
