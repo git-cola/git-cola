@@ -161,9 +161,7 @@ def test_process_args_rejects_a_missing_repo(app_context, capsys):
     """Missing --repo paths are still rejected."""
     ops = app_context.ops
     repo = os.path.join(ops.getcwd(), 'does-not-exist')
-    args = argparse.Namespace(
-        version=False, session=None, repo=repo, args=[]
-    )
+    args = argparse.Namespace(version=False, session=None, repo=repo, args=[])
 
     with pytest.raises(SystemExit) as excinfo:
         app.process_args(ops, args, setup_repo=True)
