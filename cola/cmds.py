@@ -3431,6 +3431,8 @@ class SetUpstreamBranch(Command):
         remote_branch = self.remote_branch
         cfg.set_repo(f'branch.{branch}.remote', remote)
         cfg.set_repo(f'branch.{branch}.merge', 'refs/heads/' + remote_branch)
+        # Refresh the ahead/behind counts and the files that have changed upstream.
+        self.model.update_status()
         return True
 
 
