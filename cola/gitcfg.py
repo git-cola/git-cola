@@ -322,11 +322,12 @@ class GitConfig(QtCore.QObject):
     def set_repo(self, key, value) -> None:
         if value in (None, ''):
             self.git.config(key, unset=True, _readonly=True)
-            self._local.pop(key, None)
         else:
             self.git.config(key, python_to_git(value), _readonly=True)
-            self._local[key] = value
-        self.updated.emit()
+        # The config is always re-read here. The timestamps used to validate the cache
+        # may not change when values are written in quick succession.
+        self._cache_key = None
+        self.update()
         self.repo_config_changed.emit(key, value)
 
     def find(self, pat: str) -> dict[str, str]:
