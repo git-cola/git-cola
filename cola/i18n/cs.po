@@ -2572,6 +2572,14 @@ msgstr ""
 msgid "*** Sandbox ***"
 msgstr "*** pískoviště ***"
 
+#: cola/widgets/compare.py:20
+msgid "All"
+msgstr ""
+
+#: cola/widgets/compare.py:178 cola/widgets/compare.py:209
+msgid "No differences"
+msgstr ""
+
 #: cola/widgets/compare.py:43
 msgid "Branch Diff Viewer"
 msgstr "Diff prohlížeč větví"

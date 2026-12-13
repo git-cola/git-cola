@@ -8,15 +8,18 @@ from .. import gitcmds
 from .. import icons
 from .. import qtutils
 from ..i18n import N_
+from ..models import prefs
 from ..qtutils import connect_button
 from . import defs
 from . import standard
+from .diff import DiffTextEdit
 
 
 class FileItem(QtWidgets.QTreeWidgetItem):
-    def __init__(self, path, icon):
-        QtWidgets.QTreeWidgetItem.__init__(self, [path])
-        self.path = path
+    def __init__(self, paths, icon):
+        label = ' → '.join(paths) if paths else N_('All')
+        QtWidgets.QTreeWidgetItem.__init__(self, [label])
+        self.paths = paths
         self.setIcon(0, icon)
 
 
@@ -34,24 +37,17 @@ class CompareBranchesDialog(standard.Dialog):
         self.context = context
         self.BRANCH_POINT = N_('*** Branch Point ***')
         self.SANDBOX = N_('*** Sandbox ***')
-        self.LOCAL = N_('Local')
         self.diff_arg = ()
-        self.use_sandbox = False
-        self.start = None
-        self.end = None
+        self._diff_request = 0
 
         self.setWindowTitle(N_('Branch Diff Viewer'))
 
         self.remote_branches = gitcmds.branch_list(context, remote=True)
         self.local_branches = gitcmds.branch_list(context, remote=False)
 
-        self.top_widget = QtWidgets.QWidget()
-        self.bottom_widget = QtWidgets.QWidget()
-
         self.left_combo = QtWidgets.QComboBox()
         self.left_combo.addItem(N_('Local'))
         self.left_combo.addItem(N_('Remote'))
-        self.left_combo.setCurrentIndex(0)
 
         self.right_combo = QtWidgets.QComboBox()
         self.right_combo.addItem(N_('Local'))
@@ -61,54 +57,54 @@ class CompareBranchesDialog(standard.Dialog):
         self.left_list = QtWidgets.QListWidget()
         self.right_list = QtWidgets.QListWidget()
 
-        Expanding = QtWidgets.QSizePolicy.Expanding
-        Minimum = QtWidgets.QSizePolicy.Minimum
-        self.button_spacer = QtWidgets.QSpacerItem(1, 1, Expanding, Minimum)
-
         self.button_compare = qtutils.create_button(
-            text=N_('Compare'), icon=icons.diff()
+            text=N_('Launch Diff Tool'), icon=icons.diff(), enabled=False
         )
         self.button_close = qtutils.close_button()
 
         self.diff_files = standard.TreeWidget()
         self.diff_files.headerItem().setText(0, N_('File Differences'))
+        self.diff_files.setRootIsDecorated(False)
+        self.diff = DiffTextEdit(context, self)
+        self.diff.set_tabwidth(prefs.tabwidth(context))
+        self.diff_splitter = qtutils.splitter(Qt.Horizontal, self.diff_files, self.diff)
+        self.diff_splitter.setStretchFactor(1, 1)
 
-        self.top_grid_layout = qtutils.grid(
-            defs.no_margin,
-            defs.spacing,
-            (self.left_combo, 0, 0, 1, 1),
-            (self.left_list, 1, 0, 1, 1),
-            (self.right_combo, 0, 1, 1, 1),
-            (self.right_list, 1, 1, 1, 1),
+        top_widget = QtWidgets.QWidget()
+        top_widget.setLayout(
+            qtutils.grid(
+                defs.no_margin,
+                defs.spacing,
+                (self.left_combo, 0, 0, 1, 1),
+                (self.left_list, 1, 0, 1, 1),
+                (self.right_combo, 0, 1, 1, 1),
+                (self.right_list, 1, 1, 1, 1),
+            )
         )
-        self.top_widget.setLayout(self.top_grid_layout)
+        self.splitter = qtutils.splitter(Qt.Vertical, top_widget, self.diff_splitter)
+        self.splitter.setStretchFactor(1, 1)
 
-        self.bottom_grid_layout = qtutils.grid(
+        button_layout = qtutils.hbox(
             defs.no_margin,
             defs.button_spacing,
-            (self.diff_files, 0, 0, 1, 4),
-            (self.button_spacer, 1, 0, 1, 1),
-            (self.button_close, 1, 2, 1, 1),
-            (self.button_compare, 1, 3, 1, 1),
+            qtutils.STRETCH,
+            self.button_close,
+            self.button_compare,
         )
-        self.bottom_widget.setLayout(self.bottom_grid_layout)
-
-        self.splitter = qtutils.splitter(
-            Qt.Vertical, self.top_widget, self.bottom_widget
+        self.setLayout(
+            qtutils.vbox(defs.margin, defs.spacing, self.splitter, button_layout)
         )
-
-        self.main_layout = qtutils.vbox(defs.margin, defs.spacing, self.splitter)
-        self.setLayout(self.main_layout)
 
         connect_button(self.button_close, self.accept)
         connect_button(self.button_compare, self.compare)
 
+        self.diff_files.currentItemChanged.connect(self.update_diff)
         self.diff_files.itemDoubleClicked.connect(lambda _: self.compare())
         self.left_combo.currentIndexChanged.connect(
-            lambda x: self.update_combo_boxes(left=True)
+            lambda _: self.update_combo_boxes(left=True)
         )
         self.right_combo.currentIndexChanged.connect(
-            lambda x: self.update_combo_boxes(left=False)
+            lambda _: self.update_combo_boxes(left=False)
         )
         self.left_list.itemSelectionChanged.connect(self.update_diff_files)
         self.right_list.itemSelectionChanged.connect(self.update_diff_files)
@@ -116,141 +112,159 @@ class CompareBranchesDialog(standard.Dialog):
         self.update_combo_boxes(left=True)
         self.update_combo_boxes(left=False)
 
-        # Pre-select the 0th elements
-        item = self.left_list.item(0)
-        if item:
-            self.left_list.setCurrentItem(item)
-            item.setSelected(True)
-
-        item = self.right_list.item(0)
-        if item:
-            self.right_list.setCurrentItem(item)
-            item.setSelected(True)
-
-        self.init_size(parent=parent)
-
-    def selection(self):
-        left_item = self.left_list.currentItem()
-        if left_item and left_item.isSelected():
-            left_item = left_item.text()
-        else:
-            left_item = None
-        right_item = self.right_list.currentItem()
-        if right_item and right_item.isSelected():
-            right_item = right_item.text()
-        else:
-            right_item = None
-        return (left_item, right_item)
+        self.init_size(parent=parent, width=900, height=650)
+        self.splitter.setSizes([200, 400])
+        self.diff_splitter.setSizes([250, 650])
 
     def update_diff_files(self):
-        """Updates the list of files whenever the selection changes"""
-        # Left and Right refer to the comparison pair (l,r)
-        left_item, right_item = self.selection()
-        if not left_item or not right_item or left_item == right_item:
-            self.set_diff_files([])
-            return
-        left_item = self.remote_ref(left_item)
-        right_item = self.remote_ref(right_item)
-
-        # If any of the selection includes sandbox then we
-        # generate the same diff, regardless.  This means we don't
-        # support reverse diffs against sandbox aka worktree.
-        if self.SANDBOX in (left_item, right_item):
-            self.use_sandbox = True
-            if left_item == self.SANDBOX:
-                self.diff_arg = (right_item,)
-            else:
-                self.diff_arg = (left_item,)
-        else:
-            self.diff_arg = (left_item, right_item)
-            self.use_sandbox = False
-
-        # start and end as in 'git diff start end'
-        self.start = left_item
-        self.end = right_item
-
-        context = self.context
-        if len(self.diff_arg) == 1:
-            files = gitcmds.diff_index_filenames(context, self.diff_arg[0])
-        else:
-            files = gitcmds.diff_filenames(context, *self.diff_arg)
-
-        self.set_diff_files(files)
-
-    def set_diff_files(self, files):
-        mk = FileItem
-        icon = icons.file_code()
+        """List changed files for the current pair of endpoints."""
+        self.diff_arg = ()
         self.diff_files.clear()
-        self.diff_files.addTopLevelItems([mk(f, icon) for f in files])
+        self.update_diff()
 
-    def remote_ref(self, branch):
-        """Returns the remote ref for 'git diff [local] [remote]'"""
-        context = self.context
+        left = self.selected_ref(self.left_list, self.left_combo)
+        right = self.selected_ref(self.right_list, self.right_combo)
+        if not left or not right:
+            return
+
+        # Preserve the worktree comparison direction regardless of sandbox position.
+        paths = []
+        if left != right:
+            refs = [ref + '^{commit}' for ref in (left, right) if ref != self.SANDBOX]
+            git = self.context.git
+            status, revisions, error = git.rev_parse(*refs, _readonly=True)
+            if status:
+                self.diff.set_diff(error)
+                return
+            # Use the same commit IDs when listing files and previewing patches.
+            self.diff_arg = tuple(revisions.splitlines())
+            status, out, error = git.diff(
+                *self.diff_arg,
+                '--',
+                name_status=True,
+                find_renames=True,
+                ignore_submodules='none',
+                z=True,
+                _readonly=True,
+            )
+            if status:
+                self.diff.set_diff(error)
+                return
+            fields = iter(out.split('\0')[:-1])
+            for change in fields:
+                old_path = next(fields)
+                if change.startswith(('R', 'C')):
+                    paths.append((old_path, next(fields)))
+                else:
+                    paths.append((old_path,))
+
+        items = [FileItem((), icons.diff())]
+        icon = icons.file_code()
+        items.extend(FileItem(entry, icon) for entry in paths)
+        self.diff_files.addTopLevelItems(items)
+        self.diff_files.setCurrentItem(items[0])
+
+    def update_diff(self):
+        """Preview the selected file or the full patch inside the dialog."""
+        self._diff_request += 1
+        request = self._diff_request
+        item = self.diff_files.currentItem()
+        self.button_compare.setEnabled(bool(item and item.paths))
+        self.diff.setPlaceholderText('')
+        self.diff.set_diff('')
+        if item is None:
+            return
+        if not self.diff_arg or self.diff_files.topLevelItemCount() == 1:
+            self.diff.setPlaceholderText(N_('No differences'))
+            return
+
+        self.diff.setPlaceholderText(N_('Loading...'))
+        opts = gitcmds.common_diff_opts(self.context)
+        for option in (
+            'ignore_space_at_eol',
+            'ignore_space_change',
+            'ignore_all_space',
+        ):
+            opts.pop(option, None)
+        opts['submodule'] = 'short'
+        encoding = self.context.cfg.gui_encoding()
+        if item.paths:
+            encoding = self.context.cfg.file_encoding(item.paths[-1])
+        task = qtutils.SimpleTask(
+            self.context.git.diff,
+            *self.diff_arg,
+            '--',
+            *self.pathspecs(item.paths),
+            patch=True,
+            find_renames=True,
+            ignore_submodules='none',
+            no_textconv=True,
+            _encoding=encoding,
+            **opts,
+        )
+
+        def show_diff(result):
+            if request == self._diff_request:
+                status, out, error = result
+                self.diff.setPlaceholderText(N_('No differences'))
+                self.diff.set_diff(error if status else out)
+
+        self.context.runtask.start(task, result=show_diff)
+
+    @staticmethod
+    def pathspecs(paths):
+        return [f':(top,literal){path}' for path in paths]
+
+    def selected_ref(self, widget, combo):
+        item = widget.currentItem()
+        if not item or not item.isSelected():
+            return None
+        branch = item.text()
         if branch == self.BRANCH_POINT:
-            # Compare against the branch point so find the merge-base
-            branch = gitcmds.current_branch(context)
-            tracked_branch = gitcmds.tracked_branch(context)
-            if tracked_branch:
-                return gitcmds.merge_base(context, branch, tracked_branch)
-            remote_branches = gitcmds.branch_list(context, remote=True)
-            remote_branch = f'origin/{branch}'
-            if remote_branch in remote_branches:
-                return gitcmds.merge_base(context, branch, remote_branch)
+            return self.branch_point()
+        if branch == self.SANDBOX:
+            return branch
+        if combo.currentIndex() == 0:
+            return f'refs/heads/{branch}'
+        return f'refs/remotes/{branch}'
 
-            if 'origin/main' in remote_branches:
-                return gitcmds.merge_base(context, branch, 'origin/main')
-
-            if 'origin/master' in remote_branches:
-                return gitcmds.merge_base(context, branch, 'origin/master')
-            return 'HEAD'
-        # Compare against the remote branch
-        return branch
+    def branch_point(self):
+        """Find where the current branch and its upstream diverged."""
+        context = self.context
+        branch = gitcmds.current_branch(context)
+        tracked_branch = gitcmds.tracked_branch(context)
+        if tracked_branch:
+            return gitcmds.merge_base(context, branch, tracked_branch)
+        remote_branch = f'origin/{branch}'
+        for candidate in (remote_branch, 'origin/main', 'origin/master'):
+            if candidate in self.remote_branches:
+                return gitcmds.merge_base(context, branch, candidate)
+        return 'HEAD'
 
     def update_combo_boxes(self, left=False):
-        """Update listwidgets from the combobox selection
-
-        Update either the left or right listwidgets
-        to reflect the available items.
-        """
-        if left:
-            which = self.left_combo.currentText()
-            widget = self.left_list
+        """Populate a branch list for its selected location."""
+        combo, widget = (
+            (self.left_combo, self.left_list)
+            if left
+            else (self.right_combo, self.right_list)
+        )
+        if combo.currentIndex() == 0:
+            branches = [self.SANDBOX] + self.local_branches
         else:
-            which = self.right_combo.currentText()
-            widget = self.right_list
-        if not which:
-            return
-        # If we're looking at "local" stuff then provide the
-        # sandbox as a valid choice.  If we're looking at
-        # "remote" stuff then also include the branch point.
-        if which == self.LOCAL:
-            new_list = [self.SANDBOX] + self.local_branches
-        else:
-            new_list = [self.BRANCH_POINT] + self.remote_branches
+            branches = [self.BRANCH_POINT] + self.remote_branches
 
         widget.clear()
-        widget.addItems(new_list)
-        if new_list:
-            item = widget.item(0)
-            widget.setCurrentItem(item)
-            item.setSelected(True)
+        widget.addItems(branches)
+        widget.setCurrentRow(0)
 
     def compare(self):
-        """Shows the diff for a specific file"""
-        tree_widget = self.diff_files
-        item = tree_widget.currentItem()
-        if item and item.isSelected():
-            self.compare_file(item.path)
-
-    def compare_file(self, filename):
-        """Initiates the difftool session"""
-        if self.use_sandbox:
-            left = self.diff_arg[0]
-            if len(self.diff_arg) > 1:
-                right = self.diff_arg[1]
-            else:
-                right = None
-        else:
-            left, right = self.start, self.end
-        context = self.context
-        difftool.difftool_launch(context, left=left, right=right, paths=[filename])
+        """Open the selected file in the external diff tool."""
+        item = self.diff_files.currentItem()
+        if item and item.paths:
+            left, *right = self.diff_arg
+            difftool.difftool_launch(
+                self.context,
+                left=left,
+                right=right[0] if right else None,
+                paths=self.pathspecs(item.paths),
+            )
