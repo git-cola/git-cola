@@ -373,3 +373,70 @@ def test_parse_range_str_empty():
     start, count = diffparse.parse_range_str('0,0')
     assert start == 0
     assert count == 0
+
+
+NO_NEWLINE_DIFF = """\
+@@ -1,3 +1,4 @@
+ line1
++added_earlier
+ line2
+-line3
+\\ No newline at end of file
++line3_modified
+\\ No newline at end of file
+"""
+
+
+def test_extract_subset_keeps_no_newline_after_earlier_skip():
+    """An unselected addition earlier in the hunk must not drop later markers"""
+    patch = diffparse.Patch.parse('foo.txt', NO_NEWLINE_DIFF)
+    expect = """\
+--- a/foo.txt
++++ b/foo.txt
+@@ -1,3 +1,3 @@
+ line1
+ line2
+-line3
+\\ No newline at end of file
++line3_modified
+\\ No newline at end of file
+"""
+    assert patch.extract_subset(4, 7).as_text() == expect
+
+
+def test_extract_subset_skips_no_newline_of_skipped_line():
+    """The marker that follows an unselected addition is still left out"""
+    patch = diffparse.Patch.parse('foo.txt', NO_NEWLINE_DIFF)
+    expect = """\
+--- a/foo.txt
++++ b/foo.txt
+@@ -1,3 +1,4 @@
+ line1
++added_earlier
+ line2
+ line3
+\\ No newline at end of file
+"""
+    assert patch.extract_subset(2, 2).as_text() == expect
+
+
+def test_extract_subset_reverse_keeps_no_newline_after_earlier_skip():
+    """An unselected deletion must not drop the marker of a selected addition"""
+    diff_text = """\
+@@ -1,2 +1,2 @@
+ line1
+-old_end
+\\ No newline at end of file
++new_end
+\\ No newline at end of file
+"""
+    patch = diffparse.Patch.parse('foo.txt', diff_text)
+    expect = """\
+--- a/foo.txt
++++ b/foo.txt
+@@ -1,2 +1 @@
+ line1
+-new_end
+\\ No newline at end of file
+"""
+    assert patch.extract_subset(4, 5, reverse=True).as_text() == expect
