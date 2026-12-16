@@ -390,6 +390,11 @@ class MainModel(QtCore.QObject):
         if selection.is_empty():
             self.set_diff_text('')
 
+    def update_upstream_details(self):
+        """Refresh the state related to upstream branches"""
+        self.upstream_changed = gitcmds.diff_upstream(self.context, self.head)
+        self.emit_updated()
+
     def is_empty(self) -> bool:
         return not (
             bool(self.staged or self.modified or self.unmerged or self.untracked)

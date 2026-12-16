@@ -77,6 +77,29 @@ def test_get_all(app_context):
     assert expect == app_context.cfg.get_all('test.value')
 
 
+def test_set_repo_updates_cached_values(app_context):
+    """Values written by set_repo() are visible through get()"""
+    cfg = app_context.cfg
+    helper.run_git('config', 'test.value', 'old')
+    assert cfg.get('test.value') == 'old'
+
+    cfg.set_repo('test.value', 'new')
+    assert cfg.get('test.value') == 'new'
+    assert cfg.get_repo('test.value') == 'new'
+    assert cfg.get_all('test.value') == ['new']
+
+
+def test_set_repo_unsets_cached_values(app_context):
+    """Values removed by set_repo() are no longer visible through get()"""
+    cfg = app_context.cfg
+    helper.run_git('config', 'test.value', 'old')
+    assert cfg.get('test.value') == 'old'
+
+    cfg.set_repo('test.value', None)
+    assert cfg.get('test.value') is None
+    assert cfg.get_repo('test.value') is None
+
+
 def test_color_rrggbb(app_context):
     assert_color(app_context, (0xAA, 0xBB, 0xCC), 'aabbcc')
     assert_color(app_context, (0xAA, 0xBB, 0xCC), '#aabbcc')

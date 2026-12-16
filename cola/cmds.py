@@ -3431,6 +3431,7 @@ class SetUpstreamBranch(Command):
         remote_branch = self.remote_branch
         cfg.set_repo(f'branch.{branch}.remote', remote)
         cfg.set_repo(f'branch.{branch}.merge', 'refs/heads/' + remote_branch)
+        self.context.model.update_upstream_details()
         return True
 
 
