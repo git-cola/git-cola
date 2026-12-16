@@ -431,9 +431,8 @@ variables:
     fi
   pip-editable: "--editable"
   pip-upgrade: ""
-  version-digits: |
-    $ eval "$(sed -e 's/ //g' "${GARDEN_CONFIG_DIR}/cola/_version.py")"
-    printf '%s' "$VERSION"
+  version-file: ${GARDEN_CONFIG_DIR}/cola/_version.py
+  version-digits: $ awk '{print substr($3, 2, length($3) - 2)}' "${version-file}"
   version-builtin: $ ${GARDEN_CONFIG_DIR}/bin/git-cola version --brief --builtin
   version-full: $ ${GARDEN_CONFIG_DIR}/bin/git-cola version --brief
   version-git: $ git -C "${GARDEN_CONFIG_DIR}" describe --first-parent --abbrev=0
