@@ -177,6 +177,7 @@ trees:
       baumicoder: "${gh-https}/BaumiCoder/git-cola.git"
       bearsh: "${gh-https}/bearsh/git-cola.git"
       bensmrs: "${gh-https}/bensmrs/git-cola.git"
+      birgersp: "${gh-https}/birgersp/git-cola.git"
       bobvanderlinden: "${gh-https}/bobvanderlinden/git-cola.git"
       brccabral: "${gh-https}/brccabral/git-cola.git"
       brlin-tw: "${gh-https}/brlin-tw/git-cola.git"
