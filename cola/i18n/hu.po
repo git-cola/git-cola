@@ -28,43 +28,43 @@ msgstr "Következő fájl"
 msgid "Previous File"
 msgstr "Előző fájl"
 
-#: cola/app.py:439
+#: cola/app.py:441
 #, python-format
 msgid "fatal: \"%s\" is not a directory.  Please specify a correct --repo <path>."
 msgstr "végzetes: „%s” nem könyvtár. Adjon meg egy helyes útvonalat: --repo <path>."
 
-#: cola/app.py:568
+#: cola/app.py:589
 #, python-format
 msgid "%(app_name)s is already running"
 msgstr ""
 
-#: cola/app.py:569
+#: cola/app.py:590
 #, python-format
 msgid "%(app_name)s is already running in %(dirname)s (--single-instance)."
 msgstr ""
 
-#: cola/app.py:719 cola/cmds.py:2699
+#: cola/app.py:740 cola/cmds.py:2699
 msgid "Error Opening Repository"
 msgstr "Hiba a tároló megnyitásakor"
 
-#: cola/app.py:727 cola/widgets/startup.py:266
+#: cola/app.py:748 cola/widgets/startup.py:266
 msgid "Repository Not Found"
 msgstr "Tároló nem található"
 
-#: cola/app.py:728 cola/widgets/bookmarks.py:484
+#: cola/app.py:749 cola/widgets/bookmarks.py:484
 #, python-format
 msgid "%s is not a Git repository."
 msgstr "A(z) %s nem git tároló."
 
-#: cola/app.py:729
+#: cola/app.py:750
 msgid "Create a new repository at that location?"
 msgstr "Létrehozza a tárolót ezen a helyen?"
 
-#: cola/app.py:730
+#: cola/app.py:751
 msgid "Create"
 msgstr "Létrehozás"
 
-#: cola/app.py:732 cola/guicmds.py:118
+#: cola/app.py:753 cola/guicmds.py:118
 msgid "Error Creating Repository"
 msgstr "Hiba a tároló létrehozásakor"
 
@@ -995,7 +995,8 @@ msgid "Cannot exec \"%s\": please configure a history browser"
 msgstr "A(z) „%s” nem futtatható: állítson be egy történetböngészőt"
 
 #: cola/difftool.py:38 cola/sequenceeditor.py:184 cola/sequenceeditor.py:419
-#: cola/widgets/dag.py:526 cola/widgets/filelist.py:33
+#: cola/widgets/compare.py:61 cola/widgets/dag.py:526
+#: cola/widgets/filelist.py:33
 msgid "Launch Diff Tool"
 msgstr "Összehasonlító eszköz indítása"
 
@@ -1003,7 +1004,7 @@ msgstr "Összehasonlító eszköz indítása"
 msgid "git cola diff"
 msgstr ""
 
-#: cola/difftool.py:118 cola/widgets/compare.py:69
+#: cola/difftool.py:118
 msgid "Compare"
 msgstr "Összehasonlítás"
 
@@ -2100,14 +2101,14 @@ msgid "Branches"
 msgstr "Ágak"
 
 #: cola/widgets/branch.py:212 cola/widgets/branch.py:306
-#: cola/widgets/branch.py:346 cola/widgets/compare.py:37
-#: cola/widgets/compare.py:52 cola/widgets/compare.py:57
+#: cola/widgets/branch.py:346 cola/widgets/compare.py:49
+#: cola/widgets/compare.py:53
 msgid "Local"
 msgstr "Helyi"
 
 #: cola/widgets/branch.py:222 cola/widgets/branch.py:292
 #: cola/widgets/branch.py:334 cola/widgets/branch.py:529
-#: cola/widgets/compare.py:53 cola/widgets/compare.py:58
+#: cola/widgets/compare.py:50 cola/widgets/compare.py:54
 #: cola/widgets/remote.py:206
 msgid "Remote"
 msgstr "Távoli"
@@ -2579,29 +2580,33 @@ msgstr "Véglegesítés összegzése"
 msgid "Extended description..."
 msgstr "Bővített leírás…"
 
-#: cola/widgets/compare.py:35
-msgid "*** Branch Point ***"
-msgstr "*** Elágazás ***"
-
-#: cola/widgets/compare.py:36
-msgid "*** Sandbox ***"
-msgstr "*** Homokozó ***"
-
 #: cola/widgets/compare.py:20
 msgid "All"
 msgstr ""
 
-#: cola/widgets/compare.py:178 cola/widgets/compare.py:209
-msgid "No differences"
-msgstr ""
+#: cola/widgets/compare.py:38
+msgid "*** Branch Point ***"
+msgstr "*** Elágazás ***"
+
+#: cola/widgets/compare.py:39
+msgid "*** Sandbox ***"
+msgstr "*** Homokozó ***"
 
 #: cola/widgets/compare.py:43
 msgid "Branch Diff Viewer"
 msgstr "Ág-összehasonlító megjelenítő"
 
-#: cola/widgets/compare.py:74
+#: cola/widgets/compare.py:66
 msgid "File Differences"
 msgstr "Fájlok különbségei"
+
+#: cola/widgets/compare.py:178 cola/widgets/compare.py:209
+msgid "No differences"
+msgstr ""
+
+#: cola/widgets/compare.py:181 cola/widgets/diff.py:796
+msgid "Loading..."
+msgstr "Betöltés…"
 
 #: cola/widgets/createbranch.py:84 cola/widgets/createbranch.py:133
 #: cola/widgets/createbranch.py:298 cola/widgets/dag.py:500
@@ -2950,10 +2955,6 @@ msgstr ""
 #: cola/widgets/diff.py:788 cola/widgets/diff.py:2388
 msgid "Search in Diff"
 msgstr ""
-
-#: cola/widgets/diff.py:796
-msgid "Loading..."
-msgstr "Betöltés…"
 
 #: cola/widgets/diff.py:1254
 msgid "Ignore changes in whitespace at EOL"
