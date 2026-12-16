@@ -40,6 +40,9 @@ Fixes
   (`#1673 <https://github.com/git-cola/git-cola/pull/1673>`_)
   (`#1675 <https://github.com/git-cola/git-cola/pull/1675>`_)
 
+* The "No newline" markers are now correctly kept after an earlier skipped line.
+  (`#1679 <https://github.com/git-cola/git-cola/pull/1679>`_)
+
 Translations
 ------------
 * Updated Japanese translation now covers all translations.
