@@ -3050,55 +3050,61 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
     def recompute_grid(self):
         self.reset_columns()
         self.reset_rows()
+        commits = sort_by_generation(list(self.commits))
+        commits_set = set(commits)
 
-        for node in sort_by_generation(list(self.commits)):
+        for node in commits:
             if node.column is None:
                 # Node is either root or its parent is not in items. This
                 # happens when tree loading is in progress. Allocate new
                 # columns for such nodes.
                 node.column = self.alloc_column()
 
+            # A commit whose column was deferred to its first parent still
+            # needs to be placed strictly above all of its parents.
+            for parent in node.parents:
+                if parent.row is not None:
+                    self.propagate_frontier(node.column, parent.row + 1)
+
             node.row = self.alloc_cell(node.column, node.tags)
 
-            # Allocate columns for children which are still without one. Also
-            # propagate frontier for children.
-            if node.is_fork():
-                sorted_children = sorted(
-                    node.children, key=lambda c: c.generation, reverse=True
+            # Prefer children for which this commit is the first parent so
+            # merge commits stay on their target branch's first-parent chain
+            # rather than displacing an active side branch into a new column.
+            sorted_children = sorted(
+                node.children,
+                key=lambda c: (
+                    bool(c.parents and c.parents[0] == node),
+                    c.generation,
+                ),
+                reverse=True,
+            )
+            kept_column = False
+            for child in sorted_children:
+                is_first_parent = bool(child.parents and child.parents[0] == node)
+                defer_to_first_parent = (
+                    not is_first_parent
+                    and bool(child.parents)
+                    and child.parents[0] in commits_set
                 )
-                citer = iter(sorted_children)
-                for child in citer:
-                    if child.column is None:
-                        # Top most child occupies column of parent.
-                        child.column = node.column
-                        # Note that frontier is propagated in course of
-                        # alloc_cell.
-                        break
-                    self.propagate_frontier(child.column, node.row + 1)
-                else:
-                    # No child occupies same column.
-                    self.leave_column(node.column)
-                    # Note that the loop below will pass no iteration.
+                if defer_to_first_parent:
+                    if child.column is not None:
+                        self.propagate_frontier(child.column, node.row + 1)
+                    continue
 
-                # Rest children are allocated new column.
-                for child in citer:
-                    if child.column is None:
-                        child.column = self.alloc_column(node.column)
-                    self.propagate_frontier(child.column, node.row + 1)
-            elif node.children:
-                child = node.children[0]
                 if child.column is None:
-                    child.column = node.column
-                    # Note that frontier is propagated in course of alloc_cell.
-                elif child.column != node.column:
-                    # Child node have other parents and occupies column of one
-                    # of them.
-                    self.leave_column(node.column)
-                    # But frontier must be propagated with respect to this
-                    # parent.
+                    if not kept_column:
+                        child.column = node.column
+                        kept_column = True
+                    else:
+                        child.column = self.alloc_column(node.column)
+                elif child.column == node.column:
+                    kept_column = True
+
+                if child.column != node.column:
                     self.propagate_frontier(child.column, node.row + 1)
-            else:
-                # This is a leaf node.
+
+            if not kept_column:
                 self.leave_column(node.column)
 
     def position_nodes(self):

@@ -4,6 +4,7 @@ from unittest.mock import patch
 import pytest
 
 from cola.models import dag
+from cola.widgets.dag import GraphView
 from cola.widgets.dag import _prepare_labels
 
 from .helper import app_context
@@ -202,3 +203,76 @@ def test_prepare_labels_two_groups_with_locals():
         ('remotes/origin/main', 'origin/main', 'origin/\u2026'),
         ('heads/main', 'main', None),
     ]
+
+
+def _make_commit(oid, parents=None, generation=None):
+    """Create a Commit node with linked parents and children for layout tests."""
+    commit = dag.Commit(None, oid=oid)
+    commit.parents = list(parents or [])
+    for parent in commit.parents:
+        parent.children.append(commit)
+    if generation is None:
+        if commit.parents:
+            commit.generation = max(p.generation for p in commit.parents) + 1
+        else:
+            commit.generation = 1
+    else:
+        commit.generation = generation
+    return commit
+
+
+def _run_layout(commits):
+    """Run GraphView.recompute_grid without constructing a QWidget."""
+    view = GraphView.__new__(GraphView)
+    view.commits = list(commits)
+    view.x_off = 24
+    view.recompute_grid()
+    return view
+
+
+def test_recompute_grid_keeps_side_branch_column_when_earlier_commit_merged():
+    # main: m0 -> m1 -> m2 (merge earlier d0 from devel)
+    # devel: m0 -> d0 -> d1 -> d2
+    m0 = _make_commit('m0')
+    m1 = _make_commit('m1', parents=[m0])
+    d0 = _make_commit('d0', parents=[m0])
+    d1 = _make_commit('d1', parents=[d0])
+    d2 = _make_commit('d2', parents=[d1])
+    m2 = _make_commit('m2', parents=[m1, d0])
+
+    _run_layout([m0, m1, d0, d1, d2, m2])
+
+    assert len({m0.column, m1.column, m2.column, d0.column, d1.column, d2.column}) == 2
+    assert m0.column == m1.column == m2.column
+    assert d0.column == d1.column == d2.column
+    assert m0.column != d0.column
+    assert m2.row > max(m1.row, d0.row)
+
+
+def test_recompute_grid_keeps_first_parent_column_when_shorter_branch_merges():
+    # devel (d0) has lower generation than main's pre-merge commit (m2)
+    m0 = _make_commit('m0')
+    m1 = _make_commit('m1', parents=[m0])
+    m2 = _make_commit('m2', parents=[m1])
+    d0 = _make_commit('d0', parents=[m0])
+    m3 = _make_commit('m3', parents=[m2, d0])
+
+    _run_layout([m0, m1, m2, d0, m3])
+
+    assert m0.column == m1.column == m2.column == m3.column
+    assert d0.column != m0.column
+    assert m3.row > max(m2.row, d0.row)
+
+
+def test_recompute_grid_handles_merge_when_first_parent_is_not_loaded():
+    missing_main = _make_commit('missing_main', generation=1)
+    d0 = _make_commit('d0', generation=1)
+    merge_commit = _make_commit(
+        'merge_commit', parents=[missing_main, d0], generation=2
+    )
+
+    _run_layout([d0, merge_commit])
+
+    assert d0.column is not None
+    assert merge_commit.column is not None
+    assert merge_commit.row > d0.row
