@@ -15,6 +15,10 @@ Usability, bells and whistles
   (`#1659 <https://github.com/git-cola/git-cola/issues/1659>`_)
   (`#1672 <https://github.com/git-cola/git-cola/pull/1672>`_)
 
+* The ``Diff -> Branches...`` branch comparison tool now displays diffs inline.
+  (`#1677 <https://github.com/git-cola/git-cola/pull/1677>`_)
+  (`#1678 <https://github.com/git-cola/git-cola/pull/1678>`_)
+
 Fixes
 -----
 * Git Cola now prevents windows from opening off-screen. Message boxes could sometimes
