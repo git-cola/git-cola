@@ -340,6 +340,7 @@ Thanks
 * yael levi
 * YAMAMOTO Kenyu
 * Yi EungJun
+* Yunus Emre Topaloğullari
 * Yuki @yuk1-kondo
 * Zauber Paracelsus
 * Zeioth
