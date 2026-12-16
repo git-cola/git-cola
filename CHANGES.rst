@@ -10,6 +10,11 @@ Usability, bells and whistles
   (`#1668 <https://github.com/git-cola/git-cola/issues/1668>`_)
   (`#1669 <https://github.com/git-cola/git-cola/pull/1669>`_)
 
+* The ``--repo=<path>`` option now a file within a repo in addition to a repo path.
+  This makes Windows Explorer integration easier to implement.
+  (`#1659 <https://github.com/git-cola/git-cola/issues/1659>`_)
+  (`#1672 <https://github.com/git-cola/git-cola/pull/1672>`_)
+
 Fixes
 -----
 * Git Cola now prevents windows from opening off-screen. Message boxes could sometimes
