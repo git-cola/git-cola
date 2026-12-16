@@ -39,6 +39,7 @@ Translations
 
 * Updated Italian translation.
   (`#1671 <https://github.com/git-cola/git-cola/pull/1671>`_)
+  (`#1676 <https://github.com/git-cola/git-cola/pull/1676>`_)
 
 
 v4.20.1
