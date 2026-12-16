@@ -2657,6 +2657,14 @@ msgstr ""
 msgid "*** Sandbox ***"
 msgstr ""
 
+#: cola/widgets/compare.py:20
+msgid "All"
+msgstr ""
+
+#: cola/widgets/compare.py:178 cola/widgets/compare.py:209
+msgid "No differences"
+msgstr ""
+
 #: cola/widgets/compare.py:43
 msgid "Branch Diff Viewer"
 msgstr ""

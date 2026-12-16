@@ -2639,6 +2639,14 @@ msgstr "*** 分支點 ***"
 msgid "*** Sandbox ***"
 msgstr "*** 沙盒 ***"
 
+#: cola/widgets/compare.py:20
+msgid "All"
+msgstr ""
+
+#: cola/widgets/compare.py:178 cola/widgets/compare.py:209
+msgid "No differences"
+msgstr ""
+
 #: cola/widgets/compare.py:43
 msgid "Branch Diff Viewer"
 msgstr "分支差異檢視器"
