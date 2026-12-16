@@ -5,6 +5,7 @@ from unittest.mock import Mock
 from unittest.mock import patch
 
 from cola import cmds
+from cola import gitcmds
 from cola import version
 
 from . import helper
@@ -268,6 +269,34 @@ def test_unstage_undo_restores_staged_state(app_context):
     cmd.undo()
     model.update_status()
     assert 'A' in model.staged
+
+
+def test_set_upstream_branch_refreshes_the_model(app_context):
+    """Changing the upstream updates the tracked branch and notifies observers"""
+    helper.commit_files()
+    helper.run_git('remote', 'add', 'origin', '.')
+    helper.run_git('update-ref', 'refs/remotes/origin/old', 'HEAD')
+    helper.run_git('checkout', '-b', 'topic')
+    helper.touch('upstream.txt')
+    helper.run_git('add', 'upstream.txt')
+    helper.run_git('commit', '-m', 'upstream change')
+    helper.run_git('update-ref', 'refs/remotes/origin/new', 'HEAD')
+    helper.run_git('checkout', 'main')
+    helper.run_git('branch', '--set-upstream-to=origin/old')
+
+    model = app_context.model
+    model.update_status()
+    assert gitcmds.tracked_branch(app_context, 'main') == 'origin/old'
+    assert model.upstream_changed == []
+
+    tracked_branches = []
+    model.updated.connect(
+        lambda: tracked_branches.append(gitcmds.tracked_branch(app_context, 'main'))
+    )
+    cmds.SetUpstreamBranch(app_context, 'main', 'origin', 'new').do()
+
+    assert tracked_branches == ['origin/new']
+    assert model.upstream_changed == ['upstream.txt']
 
 
 def test_open_repo_loads_prepared_commit_message(app_context):

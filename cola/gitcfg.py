@@ -323,9 +323,13 @@ class GitConfig(QtCore.QObject):
         if value in (None, ''):
             self.git.config(key, unset=True, _readonly=True)
             self._local.pop(key, None)
+            self._all.pop(key, None)
         else:
             self.git.config(key, python_to_git(value), _readonly=True)
             self._local[key] = value
+            self._all[key] = value
+        self._multi_values.clear()
+
         self.updated.emit()
         self.repo_config_changed.emit(key, value)
 
