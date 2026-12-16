@@ -95,8 +95,8 @@ msgstr "பேட்சைப் பயன்படுத்துவதை ந�
 #: cola/cmds.py:347 cola/cmds.py:365 cola/cmds.py:378 cola/cmds.py:779
 #: cola/cmds.py:819 cola/cmds.py:860 cola/cmds.py:983 cola/cmds.py:1117
 #: cola/cmds.py:1624 cola/cmds.py:1732 cola/cmds.py:2799 cola/cmds.py:3382
-#: cola/cmds.py:3661 cola/cmds.py:3667 cola/cmds.py:3677 cola/cmds.py:3944
-#: cola/cmds.py:3981 cola/cmds.py:4310 cola/gitcmds.py:78 cola/gitcmds.py:96
+#: cola/cmds.py:3662 cola/cmds.py:3668 cola/cmds.py:3678 cola/cmds.py:3945
+#: cola/cmds.py:3982 cola/cmds.py:4311 cola/gitcmds.py:78 cola/gitcmds.py:96
 #: cola/gitcmds.py:150 cola/gitcmds.py:173 cola/gitcmds.py:1351
 #: cola/guicmds.py:174 cola/models/stash.py:94 cola/models/stash.py:118
 #: cola/models/stash.py:143 cola/models/stash.py:174
@@ -550,7 +550,7 @@ msgstr "கிளை \"%s\" ஐ நீக்கவா?"
 msgid "The branch will be no longer available."
 msgstr "கிளை இனி கிடைக்காது."
 
-#: cola/cmds.py:1709 cola/cmds.py:4021
+#: cola/cmds.py:1709 cola/cmds.py:4022
 #, python-format
 msgid "Untracking: %s"
 msgstr "கட்டுப்படுத்தாதது: %s"
@@ -811,15 +811,15 @@ msgstr "திருத்த வெளிப்பாடு காலியா�
 msgid "Running command: %s"
 msgstr "இயங்கும் கட்டளை: %s"
 
-#: cola/cmds.py:3509
+#: cola/cmds.py:3510
 msgid "Sign Off"
 msgstr "பதிவு செய்க"
 
-#: cola/cmds.py:3569
+#: cola/cmds.py:3570
 msgid "Stage conflicts?"
 msgstr "மேடை மோதல்கள்?"
 
-#: cola/cmds.py:3572
+#: cola/cmds.py:3573
 #, python-format
 msgid ""
 "%s appears to contain merge conflicts.\n"
@@ -832,72 +832,72 @@ msgstr ""
 "இந்த கோப்பை நீங்கள் தவிர்க்க வேண்டும். \n"
 "எப்படியும் அதை அரங்கேற்றலாமா?"
 
-#: cola/cmds.py:3578
+#: cola/cmds.py:3579
 msgid "Stage conflicts"
 msgstr "மேடை மோதல்கள்"
 
-#: cola/cmds.py:3579
+#: cola/cmds.py:3580
 msgid "Skip"
 msgstr "தவிர்"
 
-#: cola/cmds.py:3592 cola/widgets/action.py:58 cola/widgets/diff.py:1830
+#: cola/cmds.py:3593 cola/widgets/action.py:58 cola/widgets/diff.py:1830
 msgid "Stage"
 msgstr "மேடை"
 
-#: cola/cmds.py:3610
+#: cola/cmds.py:3611
 #, python-format
 msgid "Staging: %s"
 msgstr "நிலை: %s"
 
-#: cola/cmds.py:3722
+#: cola/cmds.py:3723
 msgid "Stage Modified"
 msgstr "மேடை மாற்றியமைக்கப்பட்டது"
 
-#: cola/cmds.py:3735
+#: cola/cmds.py:3736
 msgid "Stage Unmerged"
 msgstr "மேடை அவிழ்க்கப்படுகிறது"
 
-#: cola/cmds.py:3748
+#: cola/cmds.py:3749
 msgid "Stage Untracked"
 msgstr "மேடை தடையின்றி"
 
-#: cola/cmds.py:3765
+#: cola/cmds.py:3766
 msgid "Stage Modified and Untracked"
 msgstr "மேடை மாற்றியமைக்கப்பட்ட மற்றும் கட்டுப்படுத்தப்படாதது"
 
-#: cola/cmds.py:3778
+#: cola/cmds.py:3779
 msgid "Stage / Unstage All"
 msgstr "மேடை / கட்டம் அனைத்தும்"
 
-#: cola/cmds.py:3799
+#: cola/cmds.py:3800
 msgid "Stage / Unstage"
 msgstr "மேடை / கட்டம்"
 
-#: cola/cmds.py:3846
+#: cola/cmds.py:3847
 msgid "Missing Revision"
 msgstr "காணவில்லை"
 
-#: cola/cmds.py:3846
+#: cola/cmds.py:3847
 msgid "Please specify a revision to tag."
 msgstr "குறிச்சொல்லுக்கு ஒரு திருத்தத்தைக் குறிப்பிடவும்."
 
-#: cola/cmds.py:3852
+#: cola/cmds.py:3853
 msgid "Missing Name"
 msgstr "பெயர் இல்லை"
 
-#: cola/cmds.py:3852
+#: cola/cmds.py:3853
 msgid "Please specify a name for the new tag."
 msgstr "புதிய குறிச்சொல்லுக்கான பெயரைக் குறிப்பிடவும்."
 
-#: cola/cmds.py:3856
+#: cola/cmds.py:3857
 msgid "Missing Tag Message"
 msgstr "குறிச்சொல் செய்தி இல்லை"
 
-#: cola/cmds.py:3857
+#: cola/cmds.py:3858
 msgid "Tag-signing was requested but the tag message is empty."
 msgstr "குறிச்சொல் கையொப்பம் கோரப்பட்டது, ஆனால் குறிச்சொல் செய்தி காலியாக உள்ளது."
 
-#: cola/cmds.py:3859
+#: cola/cmds.py:3860
 msgid ""
 "An unsigned, lightweight tag will be created instead.\n"
 "Create an unsigned tag?"
@@ -905,92 +905,92 @@ msgstr ""
 "கையொப்பமிடப்படாத, இலகுரக குறிச்சொல் அதற்கு பதிலாக உருவாக்கப்படும். \n"
 "கையொப்பமிடாத குறிச்சொல்லை உருவாக்கவா?"
 
-#: cola/cmds.py:3862
+#: cola/cmds.py:3863
 msgid "Create Unsigned Tag"
 msgstr "கையொப்பமிடாத குறிச்சொல்லை உருவாக்கவும்"
 
-#: cola/cmds.py:3895
+#: cola/cmds.py:3896
 #, python-format
 msgid "Error: could not create tag \"%s\""
 msgstr "பிழை: \"%s\" என்ற குறிச்சொல்லை உருவாக்க முடியவில்லை"
 
-#: cola/cmds.py:3902
+#: cola/cmds.py:3903
 msgid "Tag Created"
 msgstr "குறிச்சொல் உருவாக்கப்பட்டது"
 
-#: cola/cmds.py:3903
+#: cola/cmds.py:3904
 #, python-format
 msgid "Created a new tag named \"%s\""
 msgstr "\"%s\" என்ற புதிய குறிச்சொல்லை உருவாக்கியது"
 
-#: cola/cmds.py:3917 cola/widgets/action.py:61 cola/widgets/diff.py:1827
+#: cola/cmds.py:3918 cola/widgets/action.py:61 cola/widgets/diff.py:1827
 #: cola/widgets/main.py:198
 msgid "Unstage"
 msgstr "மேடையில்"
 
-#: cola/cmds.py:3938
+#: cola/cmds.py:3939
 #, python-format
 msgid "Unstaging: %s"
 msgstr "அன்ச்டேசிங்: %s"
 
-#: cola/cmds.py:4146 cola/widgets/main.py:388
+#: cola/cmds.py:4147 cola/widgets/main.py:388
 msgid "Add Submodule..."
 msgstr "சப்மோடூலைச் சேர்க்கவும் ..."
 
-#: cola/cmds.py:4147
+#: cola/cmds.py:4148
 msgid "Add this submodule?"
 msgstr "இந்த சப்மோடூலைச் சேர்க்கவா?"
 
-#: cola/cmds.py:4148
+#: cola/cmds.py:4149
 msgid "The submodule will be added using\n"
 msgstr ""
 
-#: cola/cmds.py:4149 cola/widgets/submodules.py:39
+#: cola/cmds.py:4150 cola/widgets/submodules.py:39
 #: cola/widgets/submodules.py:115
 msgid "Add Submodule"
 msgstr "சப்மோடூலைச் சேர்க்கவும்"
 
-#: cola/cmds.py:4195
+#: cola/cmds.py:4196
 msgid "Update Submodule..."
 msgstr "சப்மோடூலைப் புதுப்பிக்கவும் ..."
 
-#: cola/cmds.py:4196
+#: cola/cmds.py:4197
 msgid "Update this submodule?"
 msgstr "இந்த சப்மோடூலைப் புதுப்பிக்கவா?"
 
-#: cola/cmds.py:4197
+#: cola/cmds.py:4198
 msgid "The submodule will be updated using\n"
 msgstr ""
 
-#: cola/cmds.py:4198
+#: cola/cmds.py:4199
 msgid "Update Submodule"
 msgstr "சப்மோடூலைப் புதுப்பிக்கவும்"
 
-#: cola/cmds.py:4235
+#: cola/cmds.py:4236
 msgid "Update submodules..."
 msgstr "சப்மோடூல்களைப் புதுப்பிக்கவும் ..."
 
-#: cola/cmds.py:4236
+#: cola/cmds.py:4237
 msgid "Update all submodules?"
 msgstr "அனைத்து சப்மோடூல்களையும் புதுப்பிக்கவா?"
 
-#: cola/cmds.py:4237
+#: cola/cmds.py:4238
 msgid "All submodules will be updated using\n"
 msgstr ""
 
-#: cola/cmds.py:4238
+#: cola/cmds.py:4239
 msgid "Update Submodules"
 msgstr "சப்மோடூல்களைப் புதுப்பிக்கவும்"
 
-#: cola/cmds.py:4254
+#: cola/cmds.py:4255
 msgid "Error updating submodules"
 msgstr "சப்மோடூல்களைப் புதுப்பிப்பதில் பிழை"
 
-#: cola/cmds.py:4274
+#: cola/cmds.py:4275
 msgid "Error Launching History Browser"
 msgstr "வரலாறு உலாவியைத் தொடங்குவதில் பிழை"
 
-#: cola/cmds.py:4275
+#: cola/cmds.py:4276
 #, python-format
 msgid "Cannot exec \"%s\": please configure a history browser"
 msgstr "\"%s\" ஐ செயல்படுத்த முடியாது: தயவுசெய்து வரலாற்று உலாவியை உள்ளமைக்கவும்"
@@ -1611,21 +1611,21 @@ msgstr ""
 msgid "invalid worktree: %s"
 msgstr ""
 
-#: cola/models/main.py:711
+#: cola/models/main.py:716
 #, python-format
 msgid "http proxy configured by \"git config http.proxy %(url)s\""
 msgstr ""
 
-#: cola/models/main.py:746
+#: cola/models/main.py:751
 msgid "http proxy configured by the \"http_proxy\" environment variable"
 msgstr ""
 
-#: cola/models/main.py:750 cola/models/main.py:761
+#: cola/models/main.py:755 cola/models/main.py:766
 #, python-format
 msgid "%(scheme)s proxy configured from %(desktop)s settings: %(url)s"
 msgstr ""
 
-#: cola/models/main.py:757
+#: cola/models/main.py:762
 msgid "https proxy configured by the \"https_proxy\" environment variable"
 msgstr ""
 

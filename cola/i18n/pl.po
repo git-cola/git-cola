@@ -107,8 +107,8 @@ msgstr "Przerwij stosowanie łaty"
 #: cola/cmds.py:347 cola/cmds.py:365 cola/cmds.py:378 cola/cmds.py:779
 #: cola/cmds.py:819 cola/cmds.py:860 cola/cmds.py:983 cola/cmds.py:1117
 #: cola/cmds.py:1624 cola/cmds.py:1732 cola/cmds.py:2799 cola/cmds.py:3382
-#: cola/cmds.py:3661 cola/cmds.py:3667 cola/cmds.py:3677 cola/cmds.py:3944
-#: cola/cmds.py:3981 cola/cmds.py:4310 cola/gitcmds.py:78 cola/gitcmds.py:96
+#: cola/cmds.py:3662 cola/cmds.py:3668 cola/cmds.py:3678 cola/cmds.py:3945
+#: cola/cmds.py:3982 cola/cmds.py:4311 cola/gitcmds.py:78 cola/gitcmds.py:96
 #: cola/gitcmds.py:150 cola/gitcmds.py:173 cola/gitcmds.py:1351
 #: cola/guicmds.py:174 cola/models/stash.py:94 cola/models/stash.py:118
 #: cola/models/stash.py:143 cola/models/stash.py:174
@@ -562,7 +562,7 @@ msgstr "Usuń gałąź \"%s\"?"
 msgid "The branch will be no longer available."
 msgstr "Po tym gałąź stanie się niedostępna."
 
-#: cola/cmds.py:1709 cola/cmds.py:4021
+#: cola/cmds.py:1709 cola/cmds.py:4022
 #, python-format
 msgid "Untracking: %s"
 msgstr "Nie zarządzaj: %s"
@@ -823,15 +823,15 @@ msgstr "Wyrażenie wydania nie może być puste."
 msgid "Running command: %s"
 msgstr "Wykonywanie polecenia: %s"
 
-#: cola/cmds.py:3509
+#: cola/cmds.py:3510
 msgid "Sign Off"
 msgstr "Podpisz się"
 
-#: cola/cmds.py:3569
+#: cola/cmds.py:3570
 msgid "Stage conflicts?"
 msgstr "Dobrać sprzeczności?"
 
-#: cola/cmds.py:3572
+#: cola/cmds.py:3573
 #, python-format
 msgid ""
 "%s appears to contain merge conflicts.\n"
@@ -844,72 +844,72 @@ msgstr ""
 "Powinieneś pominąć ten plik.\n"
 "Czy dobrać go mimo tego?"
 
-#: cola/cmds.py:3578
+#: cola/cmds.py:3579
 msgid "Stage conflicts"
 msgstr "Dobrać sprzeczności"
 
-#: cola/cmds.py:3579
+#: cola/cmds.py:3580
 msgid "Skip"
 msgstr "Pomiń"
 
-#: cola/cmds.py:3592 cola/widgets/action.py:58 cola/widgets/diff.py:1830
+#: cola/cmds.py:3593 cola/widgets/action.py:58 cola/widgets/diff.py:1830
 msgid "Stage"
 msgstr "Dobierz"
 
-#: cola/cmds.py:3610
+#: cola/cmds.py:3611
 #, python-format
 msgid "Staging: %s"
 msgstr "Dobieranie: %s"
 
-#: cola/cmds.py:3722
+#: cola/cmds.py:3723
 msgid "Stage Modified"
 msgstr "Dobierz zmienone"
 
-#: cola/cmds.py:3735
+#: cola/cmds.py:3736
 msgid "Stage Unmerged"
 msgstr "Dobierz niescalone"
 
-#: cola/cmds.py:3748
+#: cola/cmds.py:3749
 msgid "Stage Untracked"
 msgstr "Dobierz niezarządzane"
 
-#: cola/cmds.py:3765
+#: cola/cmds.py:3766
 msgid "Stage Modified and Untracked"
 msgstr "Dobierz zmienione i niezarządzane"
 
-#: cola/cmds.py:3778
+#: cola/cmds.py:3779
 msgid "Stage / Unstage All"
 msgstr "Dobierz / odłóż wszystkie"
 
-#: cola/cmds.py:3799
+#: cola/cmds.py:3800
 msgid "Stage / Unstage"
 msgstr "Dobierz / odłóż"
 
-#: cola/cmds.py:3846
+#: cola/cmds.py:3847
 msgid "Missing Revision"
 msgstr "Brak wydania"
 
-#: cola/cmds.py:3846
+#: cola/cmds.py:3847
 msgid "Please specify a revision to tag."
 msgstr "Podaj wydanie do oznaczenia."
 
-#: cola/cmds.py:3852
+#: cola/cmds.py:3853
 msgid "Missing Name"
 msgstr "Brak nazwy"
 
-#: cola/cmds.py:3852
+#: cola/cmds.py:3853
 msgid "Please specify a name for the new tag."
 msgstr "Podać nazwę dla nowego znacznika."
 
-#: cola/cmds.py:3856
+#: cola/cmds.py:3857
 msgid "Missing Tag Message"
 msgstr "Brak opisu znacznika"
 
-#: cola/cmds.py:3857
+#: cola/cmds.py:3858
 msgid "Tag-signing was requested but the tag message is empty."
 msgstr "Zażądano podpisania znacznika, lecz opis znacznika jest pusty."
 
-#: cola/cmds.py:3859
+#: cola/cmds.py:3860
 msgid ""
 "An unsigned, lightweight tag will be created instead.\n"
 "Create an unsigned tag?"
@@ -917,92 +917,92 @@ msgstr ""
 "Zamiast tego zostanie utworzony niepodpisany, lekki znacznik.\n"
 "Czy utworzyć niepodpisany znacznik?"
 
-#: cola/cmds.py:3862
+#: cola/cmds.py:3863
 msgid "Create Unsigned Tag"
 msgstr "Utwórz niepodpisany znacznik"
 
-#: cola/cmds.py:3895
+#: cola/cmds.py:3896
 #, python-format
 msgid "Error: could not create tag \"%s\""
 msgstr "Błąd: nie można utworzyć znacznika \"%s\""
 
-#: cola/cmds.py:3902
+#: cola/cmds.py:3903
 msgid "Tag Created"
 msgstr "Utworzono znacznik"
 
-#: cola/cmds.py:3903
+#: cola/cmds.py:3904
 #, python-format
 msgid "Created a new tag named \"%s\""
 msgstr "Utworzono nowy znacznik o nazwie \"%s\""
 
-#: cola/cmds.py:3917 cola/widgets/action.py:61 cola/widgets/diff.py:1827
+#: cola/cmds.py:3918 cola/widgets/action.py:61 cola/widgets/diff.py:1827
 #: cola/widgets/main.py:198
 msgid "Unstage"
 msgstr "Odłóż"
 
-#: cola/cmds.py:3938
+#: cola/cmds.py:3939
 #, python-format
 msgid "Unstaging: %s"
 msgstr "Odkładanie: %s"
 
-#: cola/cmds.py:4146 cola/widgets/main.py:388
+#: cola/cmds.py:4147 cola/widgets/main.py:388
 msgid "Add Submodule..."
 msgstr "Dodaj podmoduł..."
 
-#: cola/cmds.py:4147
+#: cola/cmds.py:4148
 msgid "Add this submodule?"
 msgstr "Czy dodać ten podmoduł?"
 
-#: cola/cmds.py:4148
+#: cola/cmds.py:4149
 msgid "The submodule will be added using\n"
 msgstr ""
 
-#: cola/cmds.py:4149 cola/widgets/submodules.py:39
+#: cola/cmds.py:4150 cola/widgets/submodules.py:39
 #: cola/widgets/submodules.py:115
 msgid "Add Submodule"
 msgstr "Dodaj podmoduł"
 
-#: cola/cmds.py:4195
+#: cola/cmds.py:4196
 msgid "Update Submodule..."
 msgstr "Uaktualnij podmoduł..."
 
-#: cola/cmds.py:4196
+#: cola/cmds.py:4197
 msgid "Update this submodule?"
 msgstr "Uaktualnić ten podmoduł?"
 
-#: cola/cmds.py:4197
+#: cola/cmds.py:4198
 msgid "The submodule will be updated using\n"
 msgstr ""
 
-#: cola/cmds.py:4198
+#: cola/cmds.py:4199
 msgid "Update Submodule"
 msgstr "Uaktualnij podmoduł"
 
-#: cola/cmds.py:4235
+#: cola/cmds.py:4236
 msgid "Update submodules..."
 msgstr "Uaktualnij podmoduły..."
 
-#: cola/cmds.py:4236
+#: cola/cmds.py:4237
 msgid "Update all submodules?"
 msgstr "Uaktualnić wszystkie podmoduły?"
 
-#: cola/cmds.py:4237
+#: cola/cmds.py:4238
 msgid "All submodules will be updated using\n"
 msgstr ""
 
-#: cola/cmds.py:4238
+#: cola/cmds.py:4239
 msgid "Update Submodules"
 msgstr "Uaktualnij podmoduły"
 
-#: cola/cmds.py:4254
+#: cola/cmds.py:4255
 msgid "Error updating submodules"
 msgstr "Nie udało się uaktualnić podmodułów"
 
-#: cola/cmds.py:4274
+#: cola/cmds.py:4275
 msgid "Error Launching History Browser"
 msgstr "Nie można uruchomić przeglądarki historii"
 
-#: cola/cmds.py:4275
+#: cola/cmds.py:4276
 #, python-format
 msgid "Cannot exec \"%s\": please configure a history browser"
 msgstr "Nie można wykonać \"%s\": najpierw ustaw przeglądarkę historii"
@@ -1623,21 +1623,21 @@ msgstr ""
 msgid "invalid worktree: %s"
 msgstr ""
 
-#: cola/models/main.py:711
+#: cola/models/main.py:716
 #, python-format
 msgid "http proxy configured by \"git config http.proxy %(url)s\""
 msgstr ""
 
-#: cola/models/main.py:746
+#: cola/models/main.py:751
 msgid "http proxy configured by the \"http_proxy\" environment variable"
 msgstr ""
 
-#: cola/models/main.py:750 cola/models/main.py:761
+#: cola/models/main.py:755 cola/models/main.py:766
 #, python-format
 msgid "%(scheme)s proxy configured from %(desktop)s settings: %(url)s"
 msgstr ""
 
-#: cola/models/main.py:757
+#: cola/models/main.py:762
 msgid "https proxy configured by the \"https_proxy\" environment variable"
 msgstr ""
 

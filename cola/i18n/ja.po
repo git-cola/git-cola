@@ -111,8 +111,8 @@ msgstr "パッチの適用を中止"
 #: cola/cmds.py:347 cola/cmds.py:365 cola/cmds.py:378 cola/cmds.py:779
 #: cola/cmds.py:819 cola/cmds.py:860 cola/cmds.py:983 cola/cmds.py:1117
 #: cola/cmds.py:1624 cola/cmds.py:1732 cola/cmds.py:2799 cola/cmds.py:3382
-#: cola/cmds.py:3661 cola/cmds.py:3667 cola/cmds.py:3677 cola/cmds.py:3944
-#: cola/cmds.py:3981 cola/cmds.py:4310 cola/gitcmds.py:78 cola/gitcmds.py:96
+#: cola/cmds.py:3662 cola/cmds.py:3668 cola/cmds.py:3678 cola/cmds.py:3945
+#: cola/cmds.py:3982 cola/cmds.py:4311 cola/gitcmds.py:78 cola/gitcmds.py:96
 #: cola/gitcmds.py:150 cola/gitcmds.py:173 cola/gitcmds.py:1351
 #: cola/guicmds.py:174 cola/models/stash.py:94 cola/models/stash.py:118
 #: cola/models/stash.py:143 cola/models/stash.py:174
@@ -566,7 +566,7 @@ msgstr "ブランチ \"%s\" を削除しますか?"
 msgid "The branch will be no longer available."
 msgstr "このブランチはもう利用できません。"
 
-#: cola/cmds.py:1709 cola/cmds.py:4021
+#: cola/cmds.py:1709 cola/cmds.py:4022
 #, python-format
 msgid "Untracking: %s"
 msgstr "未追跡にしています: %s"
@@ -827,15 +827,15 @@ msgstr "このリビジョン表記を空にできません。"
 msgid "Running command: %s"
 msgstr "コマンド %s を実行中"
 
-#: cola/cmds.py:3509
+#: cola/cmds.py:3510
 msgid "Sign Off"
 msgstr "署名"
 
-#: cola/cmds.py:3569
+#: cola/cmds.py:3570
 msgid "Stage conflicts?"
 msgstr "コンフリクトのステージングしますか？"
 
-#: cola/cmds.py:3572
+#: cola/cmds.py:3573
 #, python-format
 msgid ""
 "%s appears to contain merge conflicts.\n"
@@ -848,72 +848,72 @@ msgstr ""
 "このファイルはおそらくスキップすべきです。\n"
 "これをステージングしますか？"
 
-#: cola/cmds.py:3578
+#: cola/cmds.py:3579
 msgid "Stage conflicts"
 msgstr "コンフリクトのステージング"
 
-#: cola/cmds.py:3579
+#: cola/cmds.py:3580
 msgid "Skip"
 msgstr "スキップ"
 
-#: cola/cmds.py:3592 cola/widgets/action.py:58 cola/widgets/diff.py:1830
+#: cola/cmds.py:3593 cola/widgets/action.py:58 cola/widgets/diff.py:1830
 msgid "Stage"
 msgstr "ステージ"
 
-#: cola/cmds.py:3610
+#: cola/cmds.py:3611
 #, python-format
 msgid "Staging: %s"
 msgstr "%s をステージしています"
 
-#: cola/cmds.py:3722
+#: cola/cmds.py:3723
 msgid "Stage Modified"
 msgstr "修正のステージング"
 
-#: cola/cmds.py:3735
+#: cola/cmds.py:3736
 msgid "Stage Unmerged"
 msgstr "非マージ分のステージング"
 
-#: cola/cmds.py:3748
+#: cola/cmds.py:3749
 msgid "Stage Untracked"
 msgstr "未追跡のステージング"
 
-#: cola/cmds.py:3765
+#: cola/cmds.py:3766
 msgid "Stage Modified and Untracked"
 msgstr "修正と未追跡のステージング"
 
-#: cola/cmds.py:3778
+#: cola/cmds.py:3779
 msgid "Stage / Unstage All"
 msgstr "一括ステージ / 一括ステージ解除"
 
-#: cola/cmds.py:3799
+#: cola/cmds.py:3800
 msgid "Stage / Unstage"
 msgstr "ステージ / ステージ解除"
 
-#: cola/cmds.py:3846
+#: cola/cmds.py:3847
 msgid "Missing Revision"
 msgstr "リビジョンの喪失"
 
-#: cola/cmds.py:3846
+#: cola/cmds.py:3847
 msgid "Please specify a revision to tag."
 msgstr "タグをつけるためのリビジョンを指定してください。"
 
-#: cola/cmds.py:3852
+#: cola/cmds.py:3853
 msgid "Missing Name"
 msgstr "名前の喪失"
 
-#: cola/cmds.py:3852
+#: cola/cmds.py:3853
 msgid "Please specify a name for the new tag."
 msgstr "新しいタグの名前を指定してください。"
 
-#: cola/cmds.py:3856
+#: cola/cmds.py:3857
 msgid "Missing Tag Message"
 msgstr "タグメッセージの喪失"
 
-#: cola/cmds.py:3857
+#: cola/cmds.py:3858
 msgid "Tag-signing was requested but the tag message is empty."
 msgstr "タグの署名が要求されていますが、タグメッセージが空です。"
 
-#: cola/cmds.py:3859
+#: cola/cmds.py:3860
 msgid ""
 "An unsigned, lightweight tag will be created instead.\n"
 "Create an unsigned tag?"
@@ -921,92 +921,92 @@ msgstr ""
 "署名のない、軽量のタグを代わりにに作成します。\n"
 "署名なしタグを作成しますか？"
 
-#: cola/cmds.py:3862
+#: cola/cmds.py:3863
 msgid "Create Unsigned Tag"
 msgstr "書名のないタグの作成"
 
-#: cola/cmds.py:3895
+#: cola/cmds.py:3896
 #, python-format
 msgid "Error: could not create tag \"%s\""
 msgstr "エラー: tag \"%s\" が作成できない"
 
-#: cola/cmds.py:3902
+#: cola/cmds.py:3903
 msgid "Tag Created"
 msgstr "作成されたタグ"
 
-#: cola/cmds.py:3903
+#: cola/cmds.py:3904
 #, python-format
 msgid "Created a new tag named \"%s\""
 msgstr "新しく作成したタグ \"%s\""
 
-#: cola/cmds.py:3917 cola/widgets/action.py:61 cola/widgets/diff.py:1827
+#: cola/cmds.py:3918 cola/widgets/action.py:61 cola/widgets/diff.py:1827
 #: cola/widgets/main.py:198
 msgid "Unstage"
 msgstr "ステージされていない"
 
-#: cola/cmds.py:3938
+#: cola/cmds.py:3939
 #, python-format
 msgid "Unstaging: %s"
 msgstr "ステージ解除: %s"
 
-#: cola/cmds.py:4146 cola/widgets/main.py:388
+#: cola/cmds.py:4147 cola/widgets/main.py:388
 msgid "Add Submodule..."
 msgstr "サブモジュールの追加..."
 
-#: cola/cmds.py:4147
+#: cola/cmds.py:4148
 msgid "Add this submodule?"
 msgstr "このサブモジュールを追加しますか？"
 
-#: cola/cmds.py:4148
+#: cola/cmds.py:4149
 msgid "The submodule will be added using\n"
 msgstr "サブモジュールは以下を使用して追加されます\n"
 
-#: cola/cmds.py:4149 cola/widgets/submodules.py:39
+#: cola/cmds.py:4150 cola/widgets/submodules.py:39
 #: cola/widgets/submodules.py:115
 msgid "Add Submodule"
 msgstr "サブモジュールの追加"
 
-#: cola/cmds.py:4195
+#: cola/cmds.py:4196
 msgid "Update Submodule..."
 msgstr "サブモジュールの更新…"
 
-#: cola/cmds.py:4196
+#: cola/cmds.py:4197
 msgid "Update this submodule?"
 msgstr "このサブモジュールを更新しますか?"
 
-#: cola/cmds.py:4197
+#: cola/cmds.py:4198
 msgid "The submodule will be updated using\n"
 msgstr "サブモジュールは以下を使用して更新されます\n"
 
-#: cola/cmds.py:4198
+#: cola/cmds.py:4199
 msgid "Update Submodule"
 msgstr "サブモジュールを更新しました"
 
-#: cola/cmds.py:4235
+#: cola/cmds.py:4236
 msgid "Update submodules..."
 msgstr "サブモジュールを更新する..."
 
-#: cola/cmds.py:4236
+#: cola/cmds.py:4237
 msgid "Update all submodules?"
 msgstr "サブモジュールを更新しますか?"
 
-#: cola/cmds.py:4237
+#: cola/cmds.py:4238
 msgid "All submodules will be updated using\n"
 msgstr "すべてのサブモジュールは以下を使用して更新されます\n"
 
-#: cola/cmds.py:4238
+#: cola/cmds.py:4239
 msgid "Update Submodules"
 msgstr "サブモジュールを更新"
 
-#: cola/cmds.py:4254
+#: cola/cmds.py:4255
 msgid "Error updating submodules"
 msgstr "サブモジュール更新エラー"
 
-#: cola/cmds.py:4274
+#: cola/cmds.py:4275
 msgid "Error Launching History Browser"
 msgstr "履歴ブラウザ起動エラー"
 
-#: cola/cmds.py:4275
+#: cola/cmds.py:4276
 #, python-format
 msgid "Cannot exec \"%s\": please configure a history browser"
 msgstr "\"%s\"を実行できません。履歴ビューアーを設定してください"
@@ -1627,21 +1627,21 @@ msgstr "ワークツリー: ステージングされていない変更"
 msgid "invalid worktree: %s"
 msgstr ""
 
-#: cola/models/main.py:711
+#: cola/models/main.py:716
 #, python-format
 msgid "http proxy configured by \"git config http.proxy %(url)s\""
 msgstr "\"git config http.proxy %(url)s\"によってHTTP PROXYが設定されています"
 
-#: cola/models/main.py:746
+#: cola/models/main.py:751
 msgid "http proxy configured by the \"http_proxy\" environment variable"
 msgstr "\"http_proxy\"環境変数でHTTP PROXY が設定されています"
 
-#: cola/models/main.py:750 cola/models/main.py:761
+#: cola/models/main.py:755 cola/models/main.py:766
 #, python-format
 msgid "%(scheme)s proxy configured from %(desktop)s settings: %(url)s"
 msgstr "%(desktop)の設定から%(scheme)のプロキシが設定されています: %(url)"
 
-#: cola/models/main.py:757
+#: cola/models/main.py:762
 msgid "https proxy configured by the \"https_proxy\" environment variable"
 msgstr "\"https_proxy\"環境変数でHTTPS PROXYが設定されています"
 

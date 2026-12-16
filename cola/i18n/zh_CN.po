@@ -129,8 +129,8 @@ msgstr ""
 #: cola/cmds.py:347 cola/cmds.py:365 cola/cmds.py:378 cola/cmds.py:779
 #: cola/cmds.py:819 cola/cmds.py:860 cola/cmds.py:983 cola/cmds.py:1117
 #: cola/cmds.py:1624 cola/cmds.py:1732 cola/cmds.py:2799 cola/cmds.py:3382
-#: cola/cmds.py:3661 cola/cmds.py:3667 cola/cmds.py:3677 cola/cmds.py:3944
-#: cola/cmds.py:3981 cola/cmds.py:4310 cola/gitcmds.py:78 cola/gitcmds.py:96
+#: cola/cmds.py:3662 cola/cmds.py:3668 cola/cmds.py:3678 cola/cmds.py:3945
+#: cola/cmds.py:3982 cola/cmds.py:4311 cola/gitcmds.py:78 cola/gitcmds.py:96
 #: cola/gitcmds.py:150 cola/gitcmds.py:173 cola/gitcmds.py:1351
 #: cola/guicmds.py:174 cola/models/stash.py:94 cola/models/stash.py:118
 #: cola/models/stash.py:143 cola/models/stash.py:174
@@ -576,7 +576,7 @@ msgstr ""
 msgid "The branch will be no longer available."
 msgstr "分支已不可用。"
 
-#: cola/cmds.py:1709 cola/cmds.py:4021
+#: cola/cmds.py:1709 cola/cmds.py:4022
 #, python-format
 msgid "Untracking: %s"
 msgstr "跟踪: %s"
@@ -831,15 +831,15 @@ msgstr "版本表达式不能为空."
 msgid "Running command: %s"
 msgstr "正运行命令:%s"
 
-#: cola/cmds.py:3509
+#: cola/cmds.py:3510
 msgid "Sign Off"
 msgstr "签名(Sign Off)"
 
-#: cola/cmds.py:3569
+#: cola/cmds.py:3570
 msgid "Stage conflicts?"
 msgstr "缓存冲突?"
 
-#: cola/cmds.py:3572
+#: cola/cmds.py:3573
 #, python-format
 msgid ""
 "%s appears to contain merge conflicts.\n"
@@ -848,72 +848,72 @@ msgid ""
 "Stage it anyways?"
 msgstr ""
 
-#: cola/cmds.py:3578
+#: cola/cmds.py:3579
 msgid "Stage conflicts"
 msgstr "缓存冲突"
 
-#: cola/cmds.py:3579
+#: cola/cmds.py:3580
 msgid "Skip"
 msgstr "跳过"
 
-#: cola/cmds.py:3592 cola/widgets/action.py:58 cola/widgets/diff.py:1830
+#: cola/cmds.py:3593 cola/widgets/action.py:58 cola/widgets/diff.py:1830
 msgid "Stage"
 msgstr "缓存"
 
-#: cola/cmds.py:3610
+#: cola/cmds.py:3611
 #, python-format
 msgid "Staging: %s"
 msgstr "正在缓存: %s"
 
-#: cola/cmds.py:3722
+#: cola/cmds.py:3723
 msgid "Stage Modified"
 msgstr "缓存已修改的文件"
 
-#: cola/cmds.py:3735
+#: cola/cmds.py:3736
 msgid "Stage Unmerged"
 msgstr "缓存未合并的文件"
 
-#: cola/cmds.py:3748
+#: cola/cmds.py:3749
 msgid "Stage Untracked"
 msgstr "缓存未跟踪的文件"
 
-#: cola/cmds.py:3765
+#: cola/cmds.py:3766
 msgid "Stage Modified and Untracked"
 msgstr ""
 
-#: cola/cmds.py:3778
+#: cola/cmds.py:3779
 msgid "Stage / Unstage All"
 msgstr ""
 
-#: cola/cmds.py:3799
+#: cola/cmds.py:3800
 msgid "Stage / Unstage"
 msgstr "缓存 / 取消缓存"
 
-#: cola/cmds.py:3846
+#: cola/cmds.py:3847
 msgid "Missing Revision"
 msgstr "版本不存在"
 
-#: cola/cmds.py:3846
+#: cola/cmds.py:3847
 msgid "Please specify a revision to tag."
 msgstr "请指定一个版本进行标记."
 
-#: cola/cmds.py:3852
+#: cola/cmds.py:3853
 msgid "Missing Name"
 msgstr "名称不存在"
 
-#: cola/cmds.py:3852
+#: cola/cmds.py:3853
 msgid "Please specify a name for the new tag."
 msgstr "请为新标签指定名称."
 
-#: cola/cmds.py:3856
+#: cola/cmds.py:3857
 msgid "Missing Tag Message"
 msgstr "标签信息不存在"
 
-#: cola/cmds.py:3857
+#: cola/cmds.py:3858
 msgid "Tag-signing was requested but the tag message is empty."
 msgstr "标签需要签名但其内容为空."
 
-#: cola/cmds.py:3859
+#: cola/cmds.py:3860
 msgid ""
 "An unsigned, lightweight tag will be created instead.\n"
 "Create an unsigned tag?"
@@ -921,92 +921,92 @@ msgstr ""
 "一个无签名的轻量标签会取而代之.\n"
 "创建无签名标签吗?"
 
-#: cola/cmds.py:3862
+#: cola/cmds.py:3863
 msgid "Create Unsigned Tag"
 msgstr "创建无签名标签"
 
-#: cola/cmds.py:3895
+#: cola/cmds.py:3896
 #, python-format
 msgid "Error: could not create tag \"%s\""
 msgstr "错误: 无法创建标签 \"%s\""
 
-#: cola/cmds.py:3902
+#: cola/cmds.py:3903
 msgid "Tag Created"
 msgstr "标签已创建"
 
-#: cola/cmds.py:3903
+#: cola/cmds.py:3904
 #, python-format
 msgid "Created a new tag named \"%s\""
 msgstr "创建了名为“%s”的新标签"
 
-#: cola/cmds.py:3917 cola/widgets/action.py:61 cola/widgets/diff.py:1827
+#: cola/cmds.py:3918 cola/widgets/action.py:61 cola/widgets/diff.py:1827
 #: cola/widgets/main.py:198
 msgid "Unstage"
 msgstr "取消缓存"
 
-#: cola/cmds.py:3938
+#: cola/cmds.py:3939
 #, python-format
 msgid "Unstaging: %s"
 msgstr "正取消缓存: %s"
 
-#: cola/cmds.py:4146 cola/widgets/main.py:388
+#: cola/cmds.py:4147 cola/widgets/main.py:388
 msgid "Add Submodule..."
 msgstr ""
 
-#: cola/cmds.py:4147
+#: cola/cmds.py:4148
 msgid "Add this submodule?"
 msgstr ""
 
-#: cola/cmds.py:4148
+#: cola/cmds.py:4149
 msgid "The submodule will be added using\n"
 msgstr ""
 
-#: cola/cmds.py:4149 cola/widgets/submodules.py:39
+#: cola/cmds.py:4150 cola/widgets/submodules.py:39
 #: cola/widgets/submodules.py:115
 msgid "Add Submodule"
 msgstr ""
 
-#: cola/cmds.py:4195
+#: cola/cmds.py:4196
 msgid "Update Submodule..."
 msgstr "更新子模块..."
 
-#: cola/cmds.py:4196
+#: cola/cmds.py:4197
 msgid "Update this submodule?"
 msgstr "更新此子模块?"
 
-#: cola/cmds.py:4197
+#: cola/cmds.py:4198
 msgid "The submodule will be updated using\n"
 msgstr ""
 
-#: cola/cmds.py:4198
+#: cola/cmds.py:4199
 msgid "Update Submodule"
 msgstr "更新子模块"
 
-#: cola/cmds.py:4235
+#: cola/cmds.py:4236
 msgid "Update submodules..."
 msgstr "更新子模块..."
 
-#: cola/cmds.py:4236
+#: cola/cmds.py:4237
 msgid "Update all submodules?"
 msgstr "更新所有子模块?"
 
-#: cola/cmds.py:4237
+#: cola/cmds.py:4238
 msgid "All submodules will be updated using\n"
 msgstr ""
 
-#: cola/cmds.py:4238
+#: cola/cmds.py:4239
 msgid "Update Submodules"
 msgstr "更新子模块"
 
-#: cola/cmds.py:4254
+#: cola/cmds.py:4255
 msgid "Error updating submodules"
 msgstr "更新子模块出错"
 
-#: cola/cmds.py:4274
+#: cola/cmds.py:4275
 msgid "Error Launching History Browser"
 msgstr "启动历史浏览器出错"
 
-#: cola/cmds.py:4275
+#: cola/cmds.py:4276
 #, python-format
 msgid "Cannot exec \"%s\": please configure a history browser"
 msgstr "无法执行 \"%s\": 请配置历史浏览器"
@@ -1584,21 +1584,21 @@ msgstr ""
 msgid "invalid worktree: %s"
 msgstr ""
 
-#: cola/models/main.py:711
+#: cola/models/main.py:716
 #, python-format
 msgid "http proxy configured by \"git config http.proxy %(url)s\""
 msgstr ""
 
-#: cola/models/main.py:746
+#: cola/models/main.py:751
 msgid "http proxy configured by the \"http_proxy\" environment variable"
 msgstr ""
 
-#: cola/models/main.py:750 cola/models/main.py:761
+#: cola/models/main.py:755 cola/models/main.py:766
 #, python-format
 msgid "%(scheme)s proxy configured from %(desktop)s settings: %(url)s"
 msgstr ""
 
-#: cola/models/main.py:757
+#: cola/models/main.py:762
 msgid "https proxy configured by the \"https_proxy\" environment variable"
 msgstr ""
 
