@@ -26,6 +26,11 @@ Fixes
 
 * An exception that occurs when editing preferences has been corrected.
 
+* Changing the upstream branch now correctly updates the ahead/behind
+  counters without needing to trigger a refresh.
+  (`#1673 <https://github.com/git-cola/git-cola/pull/1673>`_)
+  (`#1675 <https://github.com/git-cola/git-cola/pull/1675>`_)
+
 Translations
 ------------
 * Updated Japanese translation now covers all translations.
