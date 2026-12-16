@@ -409,6 +409,7 @@ class Patch:
                     # newline" line as well
                     continue
 
+                prev_skipped = False
                 content_lines.append(line)
 
             if reverse:
