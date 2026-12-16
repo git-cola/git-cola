@@ -28,8 +28,11 @@ msgstr "File precedente"
 
 #: cola/app.py:439
 #, python-format
-msgid "fatal: \"%s\" is not a directory.  Please specify a correct --repo <path>."
-msgstr "errore fatale: «%s» non è una cartella. Specifica un percorso corretto con --repo <percorso>"
+msgid ""
+"fatal: \"%s\" is not a directory.  Please specify a correct --repo <path>."
+msgstr ""
+"errore fatale: «%s» non è una cartella. Specifica un percorso corretto con --"
+"repo <percorso>"
 
 #: cola/app.py:568
 #, python-format
@@ -97,7 +100,8 @@ msgid ""
 "Aborting a patch can cause uncommitted changes to be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
-"L'interruzione di una patch può causare la perdita delle modifiche non registrate nel commit.\n"
+"L'interruzione di una patch può causare la perdita delle modifiche non "
+"registrate nel commit.\n"
 "Non sarà possibile recuperare le modifiche non registrate nel commit."
 
 #: cola/cmds.py:172
@@ -130,7 +134,8 @@ msgid ""
 "Aborting a cherry-pick can cause uncommitted changes to be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
-"L'interruzione del Cherry-Pick può causare la perdita delle modifiche non registrate nel commit.\n"
+"L'interruzione del Cherry-Pick può causare la perdita delle modifiche non "
+"registrate nel commit.\n"
 "Non sarà possibile recuperare le modifiche non registrate nel commit."
 
 #: cola/cmds.py:204
@@ -150,7 +155,8 @@ msgid ""
 "Aborting the current merge will cause *ALL* uncommitted changes to be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
-"L' interruzione del merge corrente causerà la perdita di *TUTTE* le modifiche non registrate nel commit.\n"
+"L' interruzione del merge corrente causerà la perdita di *TUTTE* le "
+"modifiche non registrate nel commit.\n"
 "Non sarà possibile recuperare le modifiche non registrate nel commit."
 
 #: cola/cmds.py:237
@@ -176,37 +182,44 @@ msgstr ""
 #: cola/cmds.py:474 cola/cmds.py:488 cola/cmds.py:559 cola/gitcmds.py:195
 #: cola/gitcmds.py:213 cola/gitcmds.py:228
 msgid "Undo Revert"
-msgstr ""
+msgstr "Annulla il ripristino"
 
 #: cola/cmds.py:475
 msgid "The saved patch does not apply cleanly."
-msgstr ""
+msgstr "La patch salvata non può essere applicata correttamente."
 
 #: cola/cmds.py:477
 msgid ""
 "The files were probably edited by another process after the revert.\n"
-"The snapshot saved before the revert can be restored instead, which overwrites the current contents of the files."
+"The snapshot saved before the revert can be restored instead, which "
+"overwrites the current contents of the files."
 msgstr ""
+"Probabilmente i file sono stati modificati da un altro processo dopo il "
+"ripristino.\n"
+"In alternativa puoi ripristinare lo snapshot salvato prima del ripristino, "
+"sovrascrivendo il contenuto attuale dei file."
 
 #: cola/cmds.py:481
 msgid "Restore Snapshot"
-msgstr ""
+msgstr "Ripristina lo snapshot"
 
 #: cola/cmds.py:489
 msgid "Try applying the saved patch again?"
-msgstr ""
+msgstr "Provare ad applicare nuovamente la patch salvata?"
 
 #: cola/cmds.py:490
 msgid "The snapshot is kept so that the revert can be undone later."
 msgstr ""
+"Lo snapshot viene conservato per consentire di annullare successivamente il "
+"ripristino."
 
 #: cola/cmds.py:491
 msgid "Try Again"
-msgstr ""
+msgstr "Riprova"
 
 #: cola/cmds.py:560
 msgid "The state of the index was not saved for this patch."
-msgstr ""
+msgstr "Lo stato dell'indice non è stato salvato per questa patch."
 
 #: cola/cmds.py:668
 msgid "Patch failed to apply"
@@ -227,7 +240,9 @@ msgstr "Impossibile eseguire il commit e continuare ad applicare le patch"
 
 #: cola/cmds.py:713
 msgid "Failed to continue applying patches after skipping the current patch"
-msgstr "Impossibile continuare nell'applicazione delle patch dopo aver saltato quella corrente"
+msgstr ""
+"Impossibile continuare nell'applicazione delle patch dopo aver saltato "
+"quella corrente"
 
 #: cola/cmds.py:791
 msgid "Checkout files from their branch (MERGE_HEAD)"
@@ -239,11 +254,14 @@ msgstr "Eseguire il checkout dei file dal loro ramo?"
 
 #: cola/cmds.py:797
 msgid ""
-"This operation will replace the selected unmerged files with content from the branch being merged using \"git checkout --theirs\".\n"
+"This operation will replace the selected unmerged files with content from "
+"the branch being merged using \"git checkout --theirs\".\n"
 "*ALL* uncommitted changes will be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
-"Questa operazione sostituirà i file selezionati con conflitti di merge con il contenuto del ramo che si sta integrando, usando «git checkout --theirs».\n"
+"Questa operazione sostituirà i file selezionati con conflitti di merge con "
+"il contenuto del ramo che si sta integrando, usando «git checkout --"
+"theirs».\n"
 "*TUTTE*  le modifiche non registrate nel commit verranno perse.\n"
 "Non sarà possibile recuperare le modifiche non registrate nel commit."
 
@@ -261,11 +279,13 @@ msgstr "Eseguire il checkout dei file dal nostro ramo?"
 
 #: cola/cmds.py:838
 msgid ""
-"This operation will replace the selected unmerged files with content from your current branch using \"git checkout --ours\".\n"
+"This operation will replace the selected unmerged files with content from "
+"your current branch using \"git checkout --ours\".\n"
 "*ALL* uncommitted changes will be lost.\n"
 "Recovering uncommitted changes is not possible."
 msgstr ""
-"Questa operazione sostituirà i file selezionati con conflitti di merge con il contenuto del tuo ramo, usando «git checkout --ours».\n"
+"Questa operazione sostituirà i file selezionati con conflitti di merge con "
+"il contenuto del tuo ramo, usando «git checkout --ours».\n"
 "*TUTTE*  le modifiche non registrate nel commit verranno perse.\n"
 "Non sarà possibile recuperare le modifiche non registrate nel commit."
 
@@ -320,11 +340,15 @@ msgstr "Il repository verrà ripristinato usando «git reset --keep %s»"
 
 #: cola/cmds.py:1025 cola/widgets/main.py:462
 msgid "Restore Worktree and Reset All (Keep Unstaged Changes)"
-msgstr "Ripristina l'albero di lavoro e reimposta tutto (mantieni le modifiche tolte da stage)"
+msgstr ""
+"Ripristina l'albero di lavoro e reimposta tutto (mantieni le modifiche tolte "
+"da stage)"
 
 #: cola/cmds.py:1026
 msgid "Restore worktree, reset, and preserve unstaged edits?"
-msgstr "Ripristinare l'albero di lavoro, reimpostare, e mantenere le modifiche tolte da stage?"
+msgstr ""
+"Ripristinare l'albero di lavoro, reimpostare, e mantenere le modifiche tolte "
+"da stage?"
 
 #: cola/cmds.py:1028 cola/cmds.py:1049 cola/cmds.py:1087 cola/guicmds.py:409
 #: cola/guicmds.py:423 cola/guicmds.py:434
@@ -376,7 +400,9 @@ msgstr "Ripristinare l'albero di lavoro e reimpostare tutto?"
 #: cola/cmds.py:1102
 #, python-format
 msgid "The worktree will be restored using \"git read-tree --reset -u %s\""
-msgstr "L'albero di lavoro verrà ripristinato utilizzando «git read-tree --reset -u %s»"
+msgstr ""
+"L'albero di lavoro verrà ripristinato utilizzando «git read-tree --reset -u "
+"%s»"
 
 #: cola/cmds.py:1123 cola/cmds.py:1126 cola/guicmds.py:444 cola/guicmds.py:445
 #: cola/widgets/dag.py:587 cola/widgets/main.py:486
@@ -675,7 +701,7 @@ msgstr "Apri albero di lavoro"
 #: cola/cmds.py:2700
 #, python-format
 msgid "Could not open %s."
-msgstr ""
+msgstr "Impossibile aprire %s."
 
 #: cola/cmds.py:2910 cola/cmds.py:2917
 msgid "Update stacked branches when rebasing?"
@@ -693,9 +719,11 @@ msgstr ""
 "«git rebase --update-refs» aggiorna automaticamente, anche forzatamente,\n"
 "tutti i rami che puntano ai commit sottoposti a rebase.\n"
 "\n"
-"I rami sui quali è stato eseguito il checkout in un albero di lavoro non vengono aggiornati.\n"
+"I rami sui quali è stato eseguito il checkout in un albero di lavoro non "
+"vengono aggiornati.\n"
 "\n"
-"Questa funzionalità è utile nei flussi di lavoro con rami sovrapposti (\"stacked\")."
+"Questa funzionalità è utile nei flussi di lavoro con rami sovrapposti "
+"(\"stacked\")."
 
 #: cola/cmds.py:2918
 msgid "Update stacked branches"
@@ -711,7 +739,8 @@ msgstr "Impossibile eseguire il rebase"
 
 #: cola/cmds.py:2951
 msgid "You cannot rebase with uncommitted changes."
-msgstr "Impossibile eseguire il rebase con modifiche non registrate nel commit."
+msgstr ""
+"Impossibile eseguire il rebase con modifiche non registrate nel commit."
 
 #: cola/cmds.py:2957
 msgid "Select New Upstream"
@@ -766,6 +795,8 @@ msgid ""
 "This operation removes unstaged edits from selected files.\n"
 "These changes are undoable."
 msgstr ""
+"Questa operazione rimuove le modifiche tolte da stage dai file selezionati.\n"
+"Queste modifiche possono essere annullate."
 
 #: cola/cmds.py:3258
 msgid "Revert the unstaged changes?"
@@ -788,6 +819,9 @@ msgid ""
 "This operation removes uncommitted edits from selected files.\n"
 "These changes are undoable."
 msgstr ""
+"Questa operazione rimuove le modifiche non registrate nel commit dai file "
+"selezionati.\n"
+"Queste modifiche possono essere annullate."
 
 #: cola/cmds.py:3288 cola/widgets/diff.py:1896
 msgid "Revert the uncommitted changes?"
@@ -1006,7 +1040,8 @@ msgstr "Errore all'avvio del visualizzatore della cronologia"
 #: cola/cmds.py:4275
 #, python-format
 msgid "Cannot exec \"%s\": please configure a history browser"
-msgstr "Impossibile eseguire «%s»: configura un visualizzatore della cronologia"
+msgstr ""
+"Impossibile eseguire «%s»: configura un visualizzatore della cronologia"
 
 #: cola/difftool.py:38 cola/sequenceeditor.py:184 cola/sequenceeditor.py:419
 #: cola/widgets/dag.py:526 cola/widgets/filelist.py:33
@@ -1030,20 +1065,35 @@ msgid "Difftool"
 msgstr "Strumento di confronto"
 
 #: cola/editpatch.py:40
-msgid "Edit the following patch, which will then be applied to the worktree to revert the changes:"
-msgstr "Modifica la seguente patch, che verrà poi applicata all'albero di lavoro per annullare le modifiche:"
+msgid ""
+"Edit the following patch, which will then be applied to the worktree to "
+"revert the changes:"
+msgstr ""
+"Modifica la seguente patch, che verrà poi applicata all'albero di lavoro per "
+"annullare le modifiche:"
 
 #: cola/editpatch.py:46
-msgid "Edit the following patch, which will then be applied to the staging area to unstage the changes:"
-msgstr "Modifica la patch seguente, che verrà poi applicata all'area di stage per togliere da stage le modifiche:"
+msgid ""
+"Edit the following patch, which will then be applied to the staging area to "
+"unstage the changes:"
+msgstr ""
+"Modifica la patch seguente, che verrà poi applicata all'area di stage per "
+"togliere da stage le modifiche:"
 
 #: cola/editpatch.py:51
-msgid "Edit the following patch, which will then be applied to the staging area to stage the changes:"
-msgstr "Modifica la seguente patch, che verrà poi applicata all'area di staging per aggiungere le modifiche:"
+msgid ""
+"Edit the following patch, which will then be applied to the staging area to "
+"stage the changes:"
+msgstr ""
+"Modifica la seguente patch, che verrà poi applicata all'area di staging per "
+"aggiungere le modifiche:"
 
 #: cola/editpatch.py:61
-msgid "To avoid applying removal lines ('-'), change them to context lines (' ')."
-msgstr "Per evitare di applicare le righe di rimozione ('-'), trasformale in righe di contesto (' ')."
+msgid ""
+"To avoid applying removal lines ('-'), change them to context lines (' ')."
+msgstr ""
+"Per evitare di applicare le righe di rimozione ('-'), trasformale in righe "
+"di contesto (' ')."
 
 #: cola/editpatch.py:63
 msgid "To avoid applying addition lines ('+'), delete them."
@@ -1051,7 +1101,8 @@ msgstr "Per evitare di applicare le righe di aggiunta ('+'), eliminale."
 
 #: cola/editpatch.py:64
 msgid "To abort applying this patch, remove all lines."
-msgstr "Per interrompere l'applicazione di questa patch rimuovi tutte le righe."
+msgstr ""
+"Per interrompere l'applicazione di questa patch rimuovi tutte le righe."
 
 #: cola/editpatch.py:65
 #, python-format
@@ -1059,13 +1110,18 @@ msgid "Lines starting with '%s' will be ignored."
 msgstr "Le righe che iniziano per «%s» verranno ignorate."
 
 #: cola/editpatch.py:67
-msgid "It is not necessary to update the hunk header lines as they will be regenerated automatically."
-msgstr "Non è necessario aggiornare le righe di intestazione delle sezioni di differenze, poiché verranno rigenerate automaticamente."
+msgid ""
+"It is not necessary to update the hunk header lines as they will be "
+"regenerated automatically."
+msgstr ""
+"Non è necessario aggiornare le righe di intestazione delle sezioni di "
+"differenze, poiché verranno rigenerate automaticamente."
 
 #: cola/editpatch.py:103
 #, python-format
 msgid "Editor returned %s exit code.  Not applying patch."
-msgstr "L'editor ha restituito il codice di uscita %s.  La patch non verrà applicata."
+msgstr ""
+"L'editor ha restituito il codice di uscita %s.  La patch non verrà applicata."
 
 #: cola/fsmonitor.py:166
 msgid "File system change monitoring: enabled.\n"
@@ -1073,33 +1129,53 @@ msgstr "Monitoraggio delle modifiche al file system: abilitato.\n"
 
 #: cola/fsmonitor.py:244
 msgid ""
-"File system change monitoring: disabled because the limit on the total number of inotify watches was reached.  You may be able to increase the limit on the number of watches by running:\n"
+"File system change monitoring: disabled because the limit on the total "
+"number of inotify watches was reached.  You may be able to increase the "
+"limit on the number of watches by running:\n"
 "\n"
-"    echo fs.inotify.max_user_watches=100000 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p\n"
+"    echo fs.inotify.max_user_watches=100000 | sudo tee -a /etc/sysctl.conf "
+"&& sudo sysctl -p\n"
 msgstr ""
-"Monitoraggio delle modifiche al file system: disabilitato perché è stato raggiunto il limite massimo di notifiche inotify. È possibile aumentare il limite di notifiche eseguendo:\n"
+"Monitoraggio delle modifiche al file system: disabilitato perché è stato "
+"raggiunto il limite massimo di notifiche inotify. È possibile aumentare il "
+"limite di notifiche eseguendo:\n"
 "\n"
-"    echo fs.inotify.max_user_watches=100000 | sudo tee -a /etc/sysctl.conf && sudo sysctl -p\n"
+"    echo fs.inotify.max_user_watches=100000 | sudo tee -a /etc/sysctl.conf "
+"&& sudo sysctl -p\n"
 
 #: cola/fsmonitor.py:616
-msgid "File system change monitoring: disabled because \"cola.inotify\" is false.\n"
-msgstr "Monitoraggio delle modifiche al file system: disabilitato perché «cola.inotify» è falso.\n"
+msgid ""
+"File system change monitoring: disabled because \"cola.inotify\" is false.\n"
+msgstr ""
+"Monitoraggio delle modifiche al file system: disabilitato perché "
+"«cola.inotify» è falso.\n"
 
 #: cola/fsmonitor.py:629
-msgid "File system change monitoring: disabled because pywin32 is not installed.\n"
-msgstr "Monitoraggio delle modifiche al file system: disabilitato perché pywin32 non è installato.\n"
+msgid ""
+"File system change monitoring: disabled because pywin32 is not installed.\n"
+msgstr ""
+"Monitoraggio delle modifiche al file system: disabilitato perché pywin32 non "
+"è installato.\n"
 
 #: cola/fsmonitor.py:635
-msgid "File system change monitoring: disabled because libc does not support the inotify system calls.\n"
-msgstr "Monitoraggio delle modifiche al file system: disabilitato perché libc non supporta il sistema di chiamate di inotify.\n"
+msgid ""
+"File system change monitoring: disabled because libc does not support the "
+"inotify system calls.\n"
+msgstr ""
+"Monitoraggio delle modifiche al file system: disabilitato perché libc non "
+"supporta il sistema di chiamate di inotify.\n"
 
 #: cola/gitcmds.py:893
 msgid "Nothing to do"
 msgstr "Nulla da fare"
 
 #: cola/gitcmds.py:1228
-msgid "Hint: The \"Actions > Abort Cherry-Pick\" menu action can be used to cancel the current cherry-pick."
-msgstr "Suggerimento: l'azione nel menu «Azioni -> Interrompi il Cherry-Pick» può essere utilizzata per annullare il cherry-pick corrente."
+msgid ""
+"Hint: The \"Actions > Abort Cherry-Pick\" menu action can be used to cancel "
+"the current cherry-pick."
+msgstr ""
+"Suggerimento: l'azione nel menu «Azioni -> Interrompi il Cherry-Pick» può "
+"essere utilizzata per annullare il cherry-pick corrente."
 
 #: cola/guicmds.py:52 cola/widgets/branch.py:335
 msgid "Delete Remote Branch"
@@ -1472,7 +1548,8 @@ msgstr ""
 "merge = crea un commit di merge\n"
 "update-ref = aggiorna i rami che puntano ai commit\n"
 "\n"
-"Queste righe possono essere riordinate; vengono eseguite dall'alto verso il basso.\n"
+"Queste righe possono essere riordinate; vengono eseguite dall'alto verso il "
+"basso.\n"
 "\n"
 "Se disabiliti una riga, QUEL COMMIT ANDRÀ PERSO.\n"
 "\n"
@@ -1622,7 +1699,7 @@ msgstr "ALBERO DI LAVORO: modifiche tolte da stage"
 #: cola/models/main.py:204
 #, python-format
 msgid "invalid worktree: %s"
-msgstr ""
+msgstr "worktree non valido: %s"
 
 #: cola/models/main.py:711
 #, python-format
@@ -1644,15 +1721,15 @@ msgstr "Proxy https configurato dalla variabile d'ambiente «https_proxy»"
 
 #: cola/models/prefs.py:561
 msgid "Set Git Config Value"
-msgstr ""
+msgstr "Imposta il valore della configurazione di Git"
 
 #: cola/models/prefs.py:586
 msgid "Remove Spelling Dictionary"
-msgstr ""
+msgstr "Rimuovi dizionario ortografico"
 
 #: cola/models/prefs.py:619
 msgid "Add Spelling Dictionary"
-msgstr ""
+msgstr "Aggiungi dizionario ortografico"
 
 #: cola/models/stash.py:180
 msgid "Error Renaming Stash"
@@ -1931,7 +2008,8 @@ msgid ""
 "\n"
 "        <br>\n"
 "        <p>\n"
-"            We invite you to participate in translation by adding or updating\n"
+"            We invite you to participate in translation by adding or "
+"updating\n"
 "            a translation and opening a pull request.\n"
 "        </p>\n"
 "\n"
@@ -1956,7 +2034,8 @@ msgstr ""
 "\n"
 "        <br>\n"
 "        <p>\n"
-"            Vi invitiamo a partecipare alla traduzione, aggiungendo o aggiornando\n"
+"            Vi invitiamo a partecipare alla traduzione, aggiungendo o "
+"aggiornando\n"
 "            una traduzione, e aprendo poi una richiesta di pull.\n"
 "        </p>\n"
 "\n"
@@ -2026,7 +2105,9 @@ msgstr "Stash..."
 
 #: cola/widgets/action.py:88 cola/widgets/main.py:438
 msgid "Temporarily stash away uncommitted changes using \"git stash\""
-msgstr "Accantona temporaneamente le modifiche non registrate nel commit usando «git stash»"
+msgstr ""
+"Accantona temporaneamente le modifiche non registrate nel commit usando «git "
+"stash»"
 
 #: cola/widgets/action.py:91
 msgid "Exit Diff"
@@ -2150,7 +2231,8 @@ msgid ""
 "Toggle between date-based and version-name-based sorting."
 msgstr ""
 "Imposta l'ordinamento dei rami e dei tag.\n"
-"Alterna l'ordinamento in base alla data e quello in base al nome della versione."
+"Alterna l'ordinamento in base alla data e quello in base al nome della "
+"versione."
 
 #: cola/widgets/branch.py:91 cola/widgets/main.py:128
 msgid "Branches"
@@ -2284,7 +2366,8 @@ msgstr "Annulla le modifiche tolte da stage nei percorsi selezionati"
 
 #: cola/widgets/browse.py:191
 msgid "Revert uncommitted changes to selected paths"
-msgstr "Annulla le modifiche non registrate nel commit nei percorsi selezionati"
+msgstr ""
+"Annulla le modifiche non registrate nel commit nei percorsi selezionati"
 
 #: cola/widgets/browse.py:199 cola/widgets/common.py:38
 msgid "Edit selected paths"
@@ -2544,7 +2627,8 @@ msgstr ""
 
 #: cola/widgets/commitmsg.py:576
 msgid "Would you like to stage and commit all modified files?"
-msgstr "Vorresti mettere in stage ed eseguire il commit a tutti i file modificati?"
+msgstr ""
+"Vorresti mettere in stage ed eseguire il commit a tutti i file modificati?"
 
 #: cola/widgets/commitmsg.py:579
 msgid "Stage and commit?"
@@ -2713,7 +2797,9 @@ msgstr "Il ramo esiste"
 #: cola/widgets/createbranch.py:263
 #, python-format
 msgid "Resetting \"%(branch)s\" to \"%(revision)s\" will lose commits."
-msgstr "Reimpostare «%(branch)s» su «%(revision)s» comporterà la perdita di alcuni commit."
+msgstr ""
+"Reimpostare «%(branch)s» su «%(revision)s» comporterà la perdita di alcuni "
+"commit."
 
 #: cola/widgets/createbranch.py:278
 #, python-format
@@ -2813,7 +2899,9 @@ msgstr "Esegui il rebase fino a questo commit"
 
 #: cola/widgets/dag.py:565
 msgid "Restore Worktree and Reset All (Keep Unstaged Edits)"
-msgstr "Ripristinare l'albero di lavoro e reimpostare tutto (tieni le modifiche tolte da stage)"
+msgstr ""
+"Ripristinare l'albero di lavoro e reimpostare tutto (tieni le modifiche "
+"tolte da stage)"
 
 #: cola/widgets/dag.py:591 cola/widgets/filelist.py:39
 msgid "Grab File..."
@@ -2949,7 +3037,8 @@ msgid ""
 msgstr ""
 "Solo all'interno delle righe\n"
 "\n"
-"Disattiva l'evidenziazione all'interno della riga e mostra solo la colorazione delle differenze a livello delle righe."
+"Disattiva l'evidenziazione all'interno della riga e mostra solo la "
+"colorazione delle differenze a livello delle righe."
 
 #: cola/widgets/diff_intraline.py:232
 msgid "Char (Same index)"
@@ -2963,7 +3052,8 @@ msgid ""
 msgstr ""
 "Carattere (stesso indice)\n"
 "\n"
-"Strategia di abbinamento per indice con evidenziazione a livello di carattere."
+"Strategia di abbinamento per indice con evidenziazione a livello di "
+"carattere."
 
 #: cola/widgets/diff_intraline.py:244
 msgid "Word (Same index)"
@@ -2991,7 +3081,8 @@ msgid ""
 msgstr ""
 "Carattere (accoppiamento greedy locale)\n"
 "\n"
-"Strategia di accoppiamento greedy locale con evidenziazione a livello di carattere."
+"Strategia di accoppiamento greedy locale con evidenziazione a livello di "
+"carattere."
 
 #: cola/widgets/diff_intraline.py:268
 msgid "Word (Nearby greedy)"
@@ -3005,7 +3096,8 @@ msgid ""
 msgstr ""
 "Parola (accoppiamento greedy locale)\n"
 "\n"
-"Strategia di accoppiamento greedy locale con evidenziazione a livello di parola."
+"Strategia di accoppiamento greedy locale con evidenziazione a livello di "
+"parola."
 
 #: cola/widgets/diff.py:288
 msgid "Copy Diff"
@@ -3202,6 +3294,8 @@ msgid ""
 "This operation drops uncommitted changes.\n"
 "These changes are undoable."
 msgstr ""
+"Questa operazione elimina le modifiche non registrate nel commit.\n"
+"Queste modifiche possono essere annullate."
 
 #: cola/widgets/diff.py:1954 cola/widgets/main.py:752
 msgid "Patches"
@@ -3258,7 +3352,8 @@ msgid ""
 msgstr ""
 "\n"
 "            <p>\n"
-"                Trascina oppure usa il pulsante <strong>Aggiungi</strong> per\n"
+"                Trascina oppure usa il pulsante <strong>Aggiungi</strong> "
+"per\n"
 "                aggiungere le patch alla lista\n"
 "            </p>\n"
 "            "
@@ -3457,7 +3552,8 @@ msgid ""
 "Queries with spaces will require \"double quotes\"."
 msgstr ""
 "Analizza gli argomenti utilizzando una shell.\n"
-"Le interrogazioni che contengono spazi richiedono l'uso delle “virgolette doppie”."
+"Le interrogazioni che contengono spazi richiedono l'uso delle “virgolette "
+"doppie”."
 
 #: cola/widgets/log.py:32
 msgid "Clear"
@@ -3534,7 +3630,8 @@ msgstr "Salta la patch corrente"
 
 #: cola/widgets/main.py:252
 msgid "Skip applying the current patch and continue applying patches"
-msgstr "Salta l'applicazione della patch corrente e continua ad applicare le patch"
+msgstr ""
+"Salta l'applicazione della patch corrente e continua ad applicare le patch"
 
 #: cola/widgets/main.py:259
 msgid "Export Patches..."
@@ -3767,7 +3864,8 @@ msgid ""
 "This repository has unresolved conflicts after applying a patch.\n"
 "Resolve conflicts and commit changes."
 msgstr ""
-"Il repository ha dei conflitti non risolti dopo l'applicazione di una patch.\n"
+"Il repository ha dei conflitti non risolti dopo l'applicazione di una "
+"patch.\n"
 "Risolvi i conflitti ed esegui il commit delle modifiche."
 
 #: cola/widgets/main.py:1551
@@ -3819,16 +3917,24 @@ msgid "Squash the merged commits into a single commit"
 msgstr "Raggruppa i commit integrati in un unico commit (Squash)"
 
 #: cola/widgets/merge.py:59
-msgid "Always create a merge commit when enabled, even when the merge is a fast-forward update"
-msgstr "Quando l'opzione è abilitata viene creato sempre un commit di merge, anche se l'unione consiste in un aggiornamento fast-forward"
+msgid ""
+"Always create a merge commit when enabled, even when the merge is a fast-"
+"forward update"
+msgstr ""
+"Quando l'opzione è abilitata viene creato sempre un commit di merge, anche "
+"se l'unione consiste in un aggiornamento fast-forward"
 
 #: cola/widgets/merge.py:63
 msgid "No fast forward"
 msgstr "Nessun avanzamento rapido"
 
 #: cola/widgets/merge.py:68
-msgid "Commit the merge if there are no conflicts.  Uncheck to leave the merge uncommitted"
-msgstr "Esegui il commit del merge se non ci sono conflitti. Deseleziona per lasciare il merge senza commit."
+msgid ""
+"Commit the merge if there are no conflicts.  Uncheck to leave the merge "
+"uncommitted"
+msgstr ""
+"Esegui il commit del merge se non ci sono conflitti. Deseleziona per "
+"lasciare il merge senza commit."
 
 #: cola/widgets/merge.py:78
 msgid "GPG-sign the merge commit"
@@ -3916,8 +4022,12 @@ msgstr ""
 "    # ------------------------ >8 ------------------------"
 
 #: cola/widgets/prefs.py:190
-msgid "Enable file system change monitoring using inotify on Linux and win32event on Windows"
-msgstr "Abilita il monitoraggio delle modifiche al file system utilizzando inotify su Linux, e win32event su Windows"
+msgid ""
+"Enable file system change monitoring using inotify on Linux and win32event "
+"on Windows"
+msgstr ""
+"Abilita il monitoraggio delle modifiche al file system utilizzando inotify "
+"su Linux, e win32event su Windows"
 
 #: cola/widgets/prefs.py:197
 msgid ""
@@ -3925,7 +4035,8 @@ msgid ""
 "Hint: 5000 ms is 5 seconds. 60000 ms is one minute. 360000 ms is 1 hour."
 msgstr ""
 "Millisecondi di attesa tra gli eventi di modifica del file system.\n"
-"Suggerimento: 5000 ms corrispondono a 5 secondi. 60000 ms a un minuto. 360000 ms a un'ora."
+"Suggerimento: 5000 ms corrispondono a 5 secondi. 60000 ms a un minuto. "
+"360000 ms a un'ora."
 
 #: cola/widgets/prefs.py:205
 msgid ""
@@ -3937,7 +4048,9 @@ msgstr ""
 
 #: cola/widgets/prefs.py:210
 msgid "Use gravatar.com to lookup icons for author emails"
-msgstr "Utilizza gravatar.com per cercare le icone associate agli indirizzi e-mail degli autori"
+msgstr ""
+"Utilizza gravatar.com per cercare le icone associate agli indirizzi e-mail "
+"degli autori"
 
 #: cola/widgets/prefs.py:213 cola/widgets/prefs.py:254
 msgid "Display desktop notifications using popup dialogs"
@@ -3949,7 +4062,8 @@ msgstr "Abilita il completamento automatico dei percorsi negli strumenti"
 
 #: cola/widgets/prefs.py:219
 msgid "Enable detection and configuration of HTTP proxy settings"
-msgstr "Abilita il rilevamento e la configurazione delle impostazioni del proxy HTTP"
+msgstr ""
+"Abilita il rilevamento e la configurazione delle impostazioni del proxy HTTP"
 
 #: cola/widgets/prefs.py:223
 msgid "Email"
@@ -4041,15 +4155,19 @@ msgstr "Un editor GUI non bloccante che viene avviato in background"
 
 #: cola/widgets/prefs.py:329
 msgid "Override the history browser setting when configured"
-msgstr "Sostituisci l'impostazione del visualizzatore della cronologia, se configurata"
+msgstr ""
+"Sostituisci l'impostazione del visualizzatore della cronologia, se "
+"configurata"
 
 #: cola/widgets/prefs.py:335
 msgid "Override the diff tool setting when configured"
-msgstr "Sostituisci l'impostazione dello strumento per le differenze, se configurata"
+msgstr ""
+"Sostituisci l'impostazione dello strumento per le differenze, se configurata"
 
 #: cola/widgets/prefs.py:340
 msgid "Override the merge tool setting when configured"
-msgstr "Sostituisci l'impostazione dello strumento per il merge, se configurata"
+msgstr ""
+"Sostituisci l'impostazione dello strumento per il merge, se configurata"
 
 #: cola/widgets/prefs.py:348
 msgid "Detect conflict markers in unmerged files"
@@ -4061,7 +4179,9 @@ msgstr "Inserisci le tabulazioni al posto degli spazi"
 
 #: cola/widgets/prefs.py:351
 msgid "Prevent \"Stage\" from staging all files when nothing is selected"
-msgstr "Impedisci a «Metti in stage» di aggiungere tutti i file quando non è selezionato nulla"
+msgstr ""
+"Impedisci a «Metti in stage» di aggiungere tutti i file quando non è "
+"selezionato nulla"
 
 #: cola/widgets/prefs.py:353
 msgid "Check whether a commit has been published when amending"
@@ -4069,7 +4189,9 @@ msgstr "Verifica se un commit è già stato pubblicato prima di modificarlo"
 
 #: cola/widgets/prefs.py:356
 msgid "Refresh repository state whenever the window is focused or un-minimized"
-msgstr "Aggiorna lo stato del repository ogni volta che la finestra riceve il focus o viene ripristinata dalla modalità minimizzata"
+msgstr ""
+"Aggiorna lo stato del repository ogni volta che la finestra riceve il focus "
+"o viene ripristinata dalla modalità minimizzata"
 
 #: cola/widgets/prefs.py:360
 msgid "Emit notifications when commits are pushed."
@@ -4081,11 +4203,14 @@ msgstr "Utilizza «aspell» come fonte del dizionario ortografico"
 
 #: cola/widgets/prefs.py:366
 msgid "Additional spellcheck dictionary files (requires restart)"
-msgstr "File aggiuntivi del dizionario di correzione ortografica (richiede il riavvio)"
+msgstr ""
+"File aggiuntivi del dizionario di correzione ortografica (richiede il "
+"riavvio)"
 
 #: cola/widgets/prefs.py:370
 msgid "Set the verbosity level to 1 or higher to log Git commands"
-msgstr "Imposta il livello di verbosità su 1 o superiore per registrare i comandi Git"
+msgstr ""
+"Imposta il livello di verbosità su 1 o superiore per registrare i comandi Git"
 
 #: cola/widgets/prefs.py:373
 msgid "Text Width"
@@ -4205,15 +4330,21 @@ msgstr "Dizionari ortografici aggiuntivi"
 
 #: cola/widgets/prefs.py:494
 msgid "The font size for the fixed-width diff font"
-msgstr "La dimensione del carattere per il carattere delle differenze a larghezza fissa"
+msgstr ""
+"La dimensione del carattere per il carattere delle differenze a larghezza "
+"fissa"
 
 #: cola/widgets/prefs.py:497
 msgid "The font size for the main UI elements"
-msgstr "La dimensione dei caratteri degli elementi principali dell'interfaccia utente"
+msgstr ""
+"La dimensione dei caratteri degli elementi principali dell'interfaccia utente"
 
 #: cola/widgets/prefs.py:513
-msgid "Display empty sections and their headers in the Status tool when enabled"
+msgid ""
+"Display empty sections and their headers in the Status tool when enabled"
 msgstr ""
+"Visualizza le sezioni vuote e le loro intestazioni nello strumento Stato "
+"quando è abilitato"
 
 #: cola/widgets/prefs.py:518
 msgid "Left"
@@ -4301,7 +4432,7 @@ msgstr "Indenta i percorsi nella scheda Stato"
 
 #: cola/widgets/prefs.py:547
 msgid "Show Empty Status Sections"
-msgstr ""
+msgstr "Mostra le sezioni vuote dello strumento Stato"
 
 #: cola/widgets/prefs.py:548
 msgid "Use a Block Cursor in Diff Editors"
@@ -4309,7 +4440,9 @@ msgstr "Usa un cursore a blocchi negli editor delle differenze"
 
 #: cola/widgets/prefs.py:654
 msgid "Restart the application after changing appearance settings."
-msgstr "Dopo aver modificato le impostazioni relative all'aspetto, riavvia l'applicazione."
+msgstr ""
+"Dopo aver modificato le impostazioni relative all'aspetto, riavvia "
+"l'applicazione."
 
 #: cola/widgets/prefs.py:678 cola/widgets/prefs.py:680
 msgid "Add Dictionary"
@@ -4383,8 +4516,12 @@ msgid "Fast-forward only"
 msgstr "Solo fast-forward"
 
 #: cola/widgets/remote.py:240
-msgid "Refuse to merge unless the current HEAD is already up-to-date or the merge can be resolved as a fast-forward"
-msgstr "Rifiuta il merge, a meno che HEAD non sia già aggiornato o che il merge possa essere risolto con un fast-forward"
+msgid ""
+"Refuse to merge unless the current HEAD is already up-to-date or the merge "
+"can be resolved as a fast-forward"
+msgstr ""
+"Rifiuta il merge, a meno che HEAD non sia già aggiornato o che il merge "
+"possa essere risolto con un fast-forward"
 
 #: cola/widgets/remote.py:248
 msgid "No fast-forward"
@@ -4392,15 +4529,21 @@ msgstr "Nessun fast-forward"
 
 #: cola/widgets/remote.py:250
 msgid "Create a merge commit even when the merge resolves as a fast-forward"
-msgstr "Crea un commit di merge anche quando il merge può essere risolto con un fast-forward"
+msgstr ""
+"Crea un commit di merge anche quando il merge può essere risolto con un fast-"
+"forward"
 
 #: cola/widgets/remote.py:256
 msgid "Force"
 msgstr "Forza"
 
 #: cola/widgets/remote.py:258
-msgid "Allow non-fast-forward updates.  Using \"force\" can cause the remote repository to lose commits; use it with care"
-msgstr "Consenti aggiornamenti non fast-forward. L'uso di «force» può causare la perdita di commit nel repository remoto: usalo con cautela"
+msgid ""
+"Allow non-fast-forward updates.  Using \"force\" can cause the remote "
+"repository to lose commits; use it with care"
+msgstr ""
+"Consenti aggiornamenti non fast-forward. L'uso di «force» può causare la "
+"perdita di commit nel repository remoto: usalo con cautela"
 
 #: cola/widgets/remote.py:267
 msgid "Include tags "
@@ -4633,21 +4776,23 @@ msgstr "Stash"
 
 #: cola/widgets/stash.py:45
 msgid "Filter stashes..."
-msgstr ""
+msgstr "Filtra stash..."
 
 #: cola/widgets/stash.py:46
 msgid ""
 "Filter stashes by title\n"
 "Shortcut: Ctrl+L"
 msgstr ""
+"Filtra gli stash per titolo\n"
+"Scorciatoia: Ctrl+L"
 
 #: cola/widgets/stash.py:48
 msgid "Content"
-msgstr ""
+msgstr "Contenuto"
 
 #: cola/widgets/stash.py:49
 msgid "Also search within stash diff content"
-msgstr ""
+msgstr "Cerca anche nel contenuto delle differenze degli stash"
 
 #: cola/widgets/stash.py:57
 msgid "Rename the selected stash"
@@ -4683,7 +4828,7 @@ msgstr "Ricrea l'indice durante il ripristino degli stash"
 
 #: cola/widgets/stash.py:202
 msgid "Focus Filter"
-msgstr ""
+msgstr "Attiva il filtro"
 
 #: cola/widgets/stash.py:367
 msgid "Enter a new name for the stash"
@@ -4740,6 +4885,19 @@ msgid ""
 "ctrl + s            save stash\n"
 "ctrl + l            focus stash filter\n"
 msgstr ""
+"\n"
+"Scorciatoia da tastiera  Azioni\n"
+"-----------------------  ----------------------------\n"
+"?                        mostra l'aiuto exit\n"
+"ctrl + 1, alt + a        imposta la modalità di salvataggio a «Tutte le "
+"modifiche»\n"
+"ctrl + 2, alt + s        imposta la modalità di salvataggio a «Solo messi in "
+"stage»\n"
+"ctrl + 3, alt + u        imposta la modalità di salvataggio a «Solo tolti da "
+"stage»\n"
+"ctrl + enter             applica stash\n"
+"ctrl + s                 salva stash\n"
+"ctrl + l                 attiva il filtro stash\n"
 
 #: cola/widgets/status.py:64
 msgid "Toggle the paths filter"
@@ -4874,7 +5032,8 @@ msgstr "/percorso/al/submodule"
 
 #: cola/widgets/submodules.py:90
 msgid "Submodule path within the current repository (optional)"
-msgstr "Percorso del submodule all'interno del repository corrente (facoltativo)"
+msgstr ""
+"Percorso del submodule all'interno del repository corrente (facoltativo)"
 
 #: cola/widgets/submodules.py:93
 msgid "Branch name"
@@ -4885,8 +5044,12 @@ msgid "Submodule branch to track (optional)"
 msgstr "Ramo del submodule da monitorare (facoltativo)"
 
 #: cola/widgets/submodules.py:104
-msgid "Create a shallow clone with history truncated to the specified number of revisions.  0 performs a full clone."
-msgstr "Crea un clone superficiale, limitando la cronologia al numero di revisioni specificato. 0 crea un clone completo."
+msgid ""
+"Create a shallow clone with history truncated to the specified number of "
+"revisions.  0 performs a full clone."
+msgstr ""
+"Crea un clone superficiale, limitando la cronologia al numero di revisioni "
+"specificato. 0 crea un clone completo."
 
 #: cola/widgets/submodules.py:109
 msgid "Reference URL"
@@ -4993,14 +5156,16 @@ msgstr "Stile della barra degli strumenti:"
 #~ "This operation removes unstaged edits from selected files.\n"
 #~ "These changes cannot be recovered."
 #~ msgstr ""
-#~ "Questa operazione rimuove le modifiche tolte da stage dai file selezionati.\n"
+#~ "Questa operazione rimuove le modifiche tolte da stage dai file "
+#~ "selezionati.\n"
 #~ "Queste modifiche non possono essere ripristinate."
 
 #~ msgid ""
 #~ "This operation removes uncommitted edits from selected files.\n"
 #~ "These changes cannot be recovered."
 #~ msgstr ""
-#~ "Questa operazione rimuove le modifiche non registrate nel commit dai file selezionati.\n"
+#~ "Questa operazione rimuove le modifiche non registrate nel commit dai file "
+#~ "selezionati.\n"
 #~ "Queste modifiche non possono essere ripristinate."
 
 #~ msgid ""
@@ -5026,9 +5191,12 @@ msgstr "Stile della barra degli strumenti:"
 #~ "Scorciatoia da tastiera  Azioni\n"
 #~ "-----------------------  ----------------------------\n"
 #~ "?                        mostra l'aiuto exit\n"
-#~ "ctrl + 1, alt + a        imposta la modalità di salvataggio a «Tutte le modifiche»\n"
-#~ "ctrl + 2, alt + s        imposta la modalità di salvataggio a «Solo messi in stage»\n"
-#~ "ctrl + 3, alt + u        imposta la modalità di salvataggio a «Solo tolti da stage»\n"
+#~ "ctrl + 1, alt + a        imposta la modalità di salvataggio a «Tutte le "
+#~ "modifiche»\n"
+#~ "ctrl + 2, alt + s        imposta la modalità di salvataggio a «Solo messi "
+#~ "in stage»\n"
+#~ "ctrl + 3, alt + u        imposta la modalità di salvataggio a «Solo tolti "
+#~ "da stage»\n"
 #~ "ctrl + enter             applica stash\n"
 #~ "ctrl + s                 salva stash\n"
 
@@ -5125,7 +5293,9 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgstr "Annotazione completata."
 
 #~ msgid "Any unstaged changes will be permanently lost by the revert."
-#~ msgstr "Tutte le modifiche non preparate per una nuova revisione saranno perse per sempre."
+#~ msgstr ""
+#~ "Tutte le modifiche non preparate per una nuova revisione saranno perse "
+#~ "per sempre."
 
 #~ msgid "Apply/Reverse Hunk"
 #~ msgstr "Applica/Inverti sezione"
@@ -5176,20 +5346,30 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgid ""
 #~ "Cannot amend while merging.\n"
 #~ "\n"
-#~ "You are currently in the middle of a merge that has not been fully completed.  You cannot amend the prior commit unless you first abort the current merge activity.\n"
+#~ "You are currently in the middle of a merge that has not been fully "
+#~ "completed.  You cannot amend the prior commit unless you first abort the "
+#~ "current merge activity.\n"
 #~ msgstr ""
 #~ "Non è possibile effettuare una correzione durante una fusione.\n"
 #~ "\n"
-#~ "In questo momento si sta effettuando una fusione che non è stata del tutto completata. Non puoi correggere la revisione precedente a meno che prima tu non interrompa l'operazione di fusione in corso.\n"
+#~ "In questo momento si sta effettuando una fusione che non è stata del "
+#~ "tutto completata. Non puoi correggere la revisione precedente a meno che "
+#~ "prima tu non interrompa l'operazione di fusione in corso.\n"
 
 #~ msgid "Cannot determine HEAD.  See console output for details."
-#~ msgstr "Impossibile determinare HEAD. Controllare i dettagli forniti dalla console."
+#~ msgstr ""
+#~ "Impossibile determinare HEAD. Controllare i dettagli forniti dalla "
+#~ "console."
 
 #~ msgid "Cannot fetch branches and objects.  See console output for details."
-#~ msgstr "Impossibile recuperare rami e oggetti. Controllare i dettagli forniti dalla console."
+#~ msgstr ""
+#~ "Impossibile recuperare rami e oggetti. Controllare i dettagli forniti "
+#~ "dalla console."
 
 #~ msgid "Cannot fetch tags.  See console output for details."
-#~ msgstr "Impossibile recuperare le etichette. Controllare i dettagli forniti dalla console."
+#~ msgstr ""
+#~ "Impossibile recuperare le etichette. Controllare i dettagli forniti dalla "
+#~ "console."
 
 #~ msgid "Cannot find git in PATH."
 #~ msgstr "Impossibile trovare git nel PATH"
@@ -5201,7 +5381,8 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgstr ""
 #~ "Non posso effettuare fusioni durante una correzione.\n"
 #~ "\n"
-#~ "Bisogna finire di correggere questa revisione prima di iniziare una qualunque fusione.\n"
+#~ "Bisogna finire di correggere questa revisione prima di iniziare una "
+#~ "qualunque fusione.\n"
 
 #~ msgid "Cannot move to top of working directory:"
 #~ msgstr "Impossibile spostarsi sulla directory principale del progetto:"
@@ -5323,7 +5504,8 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgstr "errore"
 
 #~ msgid "Error loading commit data for amend:"
-#~ msgstr "Errore durante il caricamento dei dati della revisione da correggere:"
+#~ msgstr ""
+#~ "Errore durante il caricamento dei dati della revisione da correggere:"
 
 #~ msgid "Error: Command Failed"
 #~ msgstr "Errore: comando non riuscito"
@@ -5353,13 +5535,16 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgid ""
 #~ "Failed to set current branch.\n"
 #~ "\n"
-#~ "This working directory is only partially switched.  We successfully updated your files, but failed to update an internal Git file.\n"
+#~ "This working directory is only partially switched.  We successfully "
+#~ "updated your files, but failed to update an internal Git file.\n"
 #~ "\n"
 #~ "This should not have occurred.  %s will now close and give up."
 #~ msgstr ""
 #~ "Impossibile preparare il ramo attuale.\n"
 #~ "\n"
-#~ "Questa directory di lavoro è stata convertita solo parzialmente. I file sono stati aggiornati correttamente, ma l'aggiornamento di un file di Git ha prodotto degli errori.\n"
+#~ "Questa directory di lavoro è stata convertita solo parzialmente. I file "
+#~ "sono stati aggiornati correttamente, ma l'aggiornamento di un file di Git "
+#~ "ha prodotto degli errori.\n"
 #~ "\n"
 #~ "Questo non sarebbe dovuto succedere.  %s ora terminerà senza altre azioni."
 
@@ -5392,7 +5577,8 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgstr "Famiglia di caratteri"
 
 #~ msgid "Force overwrite existing branch (may discard changes)"
-#~ msgstr "Sovrascrivi ramo esistente (alcune modifiche potrebbero essere perse)"
+#~ msgstr ""
+#~ "Sovrascrivi ramo esistente (alcune modifiche potrebbero essere perse)"
 
 #~ msgid "From Repository"
 #~ msgstr "Da archivio"
@@ -5462,39 +5648,48 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgid ""
 #~ "Last scanned state does not match repository state.\n"
 #~ "\n"
-#~ "Another Git program has modified this repository since the last scan.  A rescan must be performed before a merge can be performed.\n"
+#~ "Another Git program has modified this repository since the last scan.  A "
+#~ "rescan must be performed before a merge can be performed.\n"
 #~ "\n"
 #~ "The rescan will be automatically started now.\n"
 #~ msgstr ""
 #~ "L'ultimo stato analizzato non corrisponde allo stato dell'archivio.\n"
 #~ "\n"
-#~ "Un altro programma Git ha modificato questo archivio dall'ultima analisi.Bisogna effettuare una nuova analisi prima di poter effettuare una fusione.\n"
+#~ "Un altro programma Git ha modificato questo archivio dall'ultima "
+#~ "analisi.Bisogna effettuare una nuova analisi prima di poter effettuare "
+#~ "una fusione.\n"
 #~ "\n"
 #~ "La nuova analisi comincerà ora.\n"
 
 #~ msgid ""
 #~ "Last scanned state does not match repository state.\n"
 #~ "\n"
-#~ "Another Git program has modified this repository since the last scan.  A rescan must be performed before another commit can be created.\n"
+#~ "Another Git program has modified this repository since the last scan.  A "
+#~ "rescan must be performed before another commit can be created.\n"
 #~ "\n"
 #~ "The rescan will be automatically started now.\n"
 #~ msgstr ""
 #~ "L'ultimo stato analizzato non corrisponde allo stato dell'archivio.\n"
 #~ "\n"
-#~ "Un altro programma Git ha modificato questo archivio dall'ultima analisi. Bisogna effettuare una nuova analisi prima di poter creare una nuova revisione.\n"
+#~ "Un altro programma Git ha modificato questo archivio dall'ultima analisi. "
+#~ "Bisogna effettuare una nuova analisi prima di poter creare una nuova "
+#~ "revisione.\n"
 #~ "\n"
 #~ "La nuova analisi comincerà ora.\n"
 
 #~ msgid ""
 #~ "Last scanned state does not match repository state.\n"
 #~ "\n"
-#~ "Another Git program has modified this repository since the last scan.  A rescan must be performed before the current branch can be changed.\n"
+#~ "Another Git program has modified this repository since the last scan.  A "
+#~ "rescan must be performed before the current branch can be changed.\n"
 #~ "\n"
 #~ "The rescan will be automatically started now.\n"
 #~ msgstr ""
 #~ "L'ultimo stato analizzato non corrisponde allo stato dell'archivio.\n"
 #~ "\n"
-#~ "Un altro programma Git ha modificato questo archivio dall'ultima analisi. Bisogna effettuare una nuova analisi prima di poter cambiare il ramo attuale.\n"
+#~ "Un altro programma Git ha modificato questo archivio dall'ultima analisi. "
+#~ "Bisogna effettuare una nuova analisi prima di poter cambiare il ramo "
+#~ "attuale.\n"
 #~ "\n"
 #~ "La nuova analisi comincerà ora.\n"
 
@@ -5573,17 +5768,21 @@ msgstr "Stile della barra degli strumenti:"
 #~ "\n"
 #~ "%s has no changes.\n"
 #~ "\n"
-#~ "The modification date of this file was updated by another application, but the content within the file was not changed.\n"
+#~ "The modification date of this file was updated by another application, "
+#~ "but the content within the file was not changed.\n"
 #~ "\n"
-#~ "A rescan will be automatically started to find other files which may have the same state."
+#~ "A rescan will be automatically started to find other files which may have "
+#~ "the same state."
 #~ msgstr ""
 #~ "Non sono state trovate differenze.\n"
 #~ "\n"
 #~ "%s non ha modifiche.\n"
 #~ "\n"
-#~ "La data di modifica di questo file è stata cambiata da un'altra applicazione, ma il contenuto del file è rimasto invariato.\n"
+#~ "La data di modifica di questo file è stata cambiata da un'altra "
+#~ "applicazione, ma il contenuto del file è rimasto invariato.\n"
 #~ "\n"
-#~ "Si procederà automaticamente ad una nuova analisi per trovare altri file che potrebbero avere lo stesso stato."
+#~ "Si procederà automaticamente ad una nuova analisi per trovare altri file "
+#~ "che potrebbero avere lo stesso stato."
 
 #~ msgid "No working directory"
 #~ msgstr "Nessuna directory di lavoro"
@@ -5597,8 +5796,12 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgid "Number of packs"
 #~ msgstr "Numero di pacchetti"
 
-#~ msgid "One or more of the merge tests failed because you have not fetched the necessary commits.  Try fetching from %s first."
-#~ msgstr "Impossibile verificare una o più fusioni: mancano le revisioni necessarie. Prova prima a recuperarle da %s."
+#~ msgid ""
+#~ "One or more of the merge tests failed because you have not fetched the "
+#~ "necessary commits.  Try fetching from %s first."
+#~ msgstr ""
+#~ "Impossibile verificare una o più fusioni: mancano le revisioni "
+#~ "necessarie. Prova prima a recuperarle da %s."
 
 #~ msgid "Options"
 #~ msgstr "Opzioni"
@@ -5644,10 +5847,12 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgstr "Preferenze..."
 
 #~ msgid "Prune Tracking Branches During Fetch"
-#~ msgstr "Effettua potatura dei duplicati locali di rami remoti durante il recupero"
+#~ msgstr ""
+#~ "Effettua potatura dei duplicati locali di rami remoti durante il recupero"
 
 #~ msgid "Pruning tracking branches deleted from %s"
-#~ msgstr "Effettua potatura dei duplicati locali di rami remoti cancellati da %s"
+#~ msgstr ""
+#~ "Effettua potatura dei duplicati locali di rami remoti cancellati da %s"
 
 #~ msgid "Push Branches"
 #~ msgstr "Propaga rami"
@@ -5741,7 +5946,8 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgstr ""
 #~ "Ripristinare la revisione corrente e annullare le modifiche?\n"
 #~ "\n"
-#~ "L'annullamento delle modifiche causerà la perdita di *TUTTE* le modifiche non ancora presenti nell'archivio.\n"
+#~ "L'annullamento delle modifiche causerà la perdita di *TUTTE* le modifiche "
+#~ "non ancora presenti nell'archivio.\n"
 #~ "\n"
 #~ "Continuare con l'annullamento delle modifiche attuali?"
 
@@ -5823,7 +6029,8 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgstr "Analisi in corso %s..."
 
 #~ msgid "Staging area (index) is already locked."
-#~ msgstr "L'area di preparazione per una nuova revisione (indice) è già bloccata."
+#~ msgstr ""
+#~ "L'area di preparazione per una nuova revisione (indice) è già bloccata."
 
 #~ msgid "Standard (Fast, Semi-Redundant, Hardlinks)"
 #~ msgstr "Standard (veloce, semi-ridondante, con hardlink)"
@@ -5858,11 +6065,13 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgid ""
 #~ "There is nothing to amend.\n"
 #~ "\n"
-#~ "You are about to create the initial commit.  There is no commit before this to amend.\n"
+#~ "You are about to create the initial commit.  There is no commit before "
+#~ "this to amend.\n"
 #~ msgstr ""
 #~ "Non c'è niente da correggere.\n"
 #~ "\n"
-#~ "Stai per creare la revisione iniziale. Non esiste una revisione precedente da correggere.\n"
+#~ "Stai per creare la revisione iniziale. Non esiste una revisione "
+#~ "precedente da correggere.\n"
 
 #~ msgid "This Detached Checkout"
 #~ msgstr "Questa revisione attiva staccata"
@@ -5877,18 +6086,21 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgid ""
 #~ "This repository currently has approximately %i loose objects.\n"
 #~ "\n"
-#~ "To maintain optimal performance it is strongly recommended that you compress the database when more than %i loose objects exist.\n"
+#~ "To maintain optimal performance it is strongly recommended that you "
+#~ "compress the database when more than %i loose objects exist.\n"
 #~ "\n"
 #~ "Compress the database now?"
 #~ msgstr ""
 #~ "Questo archivio attualmente ha circa %i oggetti slegati.\n"
 #~ "\n"
-#~ "Per mantenere buone prestazioni si raccomanda di comprimere l'archivio quando sono presenti più di %i oggetti slegati.\n"
+#~ "Per mantenere buone prestazioni si raccomanda di comprimere l'archivio "
+#~ "quando sono presenti più di %i oggetti slegati.\n"
 #~ "\n"
 #~ "Comprimere l'archivio ora?"
 
 #~ msgid "Tracking branch %s is not a branch in the remote repository."
-#~ msgstr "Il duplicato locale del ramo remoto %s non è un ramo nell'archivio remoto."
+#~ msgstr ""
+#~ "Il duplicato locale del ramo remoto %s non è un ramo nell'archivio remoto."
 
 #~ msgid "Transfer Options"
 #~ msgstr "Opzioni di trasferimento"
@@ -5938,11 +6150,13 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgid ""
 #~ "Unmerged files cannot be committed.\n"
 #~ "\n"
-#~ "File %s has merge conflicts.  You must resolve them and stage the file before committing.\n"
+#~ "File %s has merge conflicts.  You must resolve them and stage the file "
+#~ "before committing.\n"
 #~ msgstr ""
 #~ "Non è possibile creare una revisione con file non sottoposti a fusione.\n"
 #~ "\n"
-#~ "Il file %s presenta dei conflitti. Devi risolverli e preparare il file per creare una nuova revisione prima di effettuare questa azione.\n"
+#~ "Il file %s presenta dei conflitti. Devi risolverli e preparare il file "
+#~ "per creare una nuova revisione prima di effettuare questa azione.\n"
 
 #~ msgid "Unrecognized spell checker"
 #~ msgstr "Correttore ortografico sconosciuto"
@@ -5953,8 +6167,12 @@ msgstr "Stile della barra degli strumenti:"
 #~ msgid "Unsupported spell checker"
 #~ msgstr "Correttore ortografico non supportato"
 
-#~ msgid "Updating the Git index failed.  A rescan will be automatically started to resynchronize git-gui."
-#~ msgstr "Impossibile aggiornare l'indice. Ora sarà avviata una nuova analisi che aggiornerà git-gui."
+#~ msgid ""
+#~ "Updating the Git index failed.  A rescan will be automatically started to "
+#~ "resynchronize git-gui."
+#~ msgstr ""
+#~ "Impossibile aggiornare l'indice. Ora sarà avviata una nuova analisi che "
+#~ "aggiornerà git-gui."
 
 #~ msgid "Updating working directory to '%s'..."
 #~ msgstr "Aggiornamento della directory di lavoro a '%s' in corso..."
@@ -5983,38 +6201,48 @@ msgstr "Stile della barra degli strumenti:"
 #~ "\n"
 #~ "File %s is modified.\n"
 #~ "\n"
-#~ "You should complete the current commit before starting a merge.  Doing so will help you abort a failed merge, should the need arise.\n"
+#~ "You should complete the current commit before starting a merge.  Doing so "
+#~ "will help you abort a failed merge, should the need arise.\n"
 #~ msgstr ""
 #~ "Sei nel mezzo di una modifica.\n"
 #~ "\n"
 #~ "Il file %s è stato modificato.\n"
 #~ "\n"
-#~ "Bisogna completare la creazione della revisione attuale prima di iniziare una fusione. In questo modo sarà più facile interrompere una fusione non riuscita, nel caso ce ne fosse bisogno.\n"
+#~ "Bisogna completare la creazione della revisione attuale prima di iniziare "
+#~ "una fusione. In questo modo sarà più facile interrompere una fusione non "
+#~ "riuscita, nel caso ce ne fosse bisogno.\n"
 
 #~ msgid ""
 #~ "You are in the middle of a conflicted merge.\n"
 #~ "\n"
 #~ "File %s has merge conflicts.\n"
 #~ "\n"
-#~ "You must resolve them, stage the file, and commit to complete the current merge.  Only then can you begin another merge.\n"
+#~ "You must resolve them, stage the file, and commit to complete the current "
+#~ "merge.  Only then can you begin another merge.\n"
 #~ msgstr ""
 #~ "Sei nel mezzo di una fusione con conflitti.\n"
 #~ "\n"
 #~ "Il file %s ha dei conflitti.\n"
 #~ "\n"
-#~ "Bisogna risolvere i conflitti, preparare il file per una nuova revisione ed infine crearla per completare la fusione attuale. Solo a questo punto potrai iniziare un'altra fusione.\n"
+#~ "Bisogna risolvere i conflitti, preparare il file per una nuova revisione "
+#~ "ed infine crearla per completare la fusione attuale. Solo a questo punto "
+#~ "potrai iniziare un'altra fusione.\n"
 
 #~ msgid ""
 #~ "You are no longer on a local branch.\n"
 #~ "\n"
-#~ "If you wanted to be on a branch, create one now starting from 'This Detached Checkout'."
+#~ "If you wanted to be on a branch, create one now starting from 'This "
+#~ "Detached Checkout'."
 #~ msgstr ""
 #~ "Non si è più su un ramo locale\n"
 #~ "\n"
-#~ "Se si vuole rimanere su un ramo, crearne uno ora a partire da 'Questa revisione attiva staccata'."
+#~ "Se si vuole rimanere su un ramo, crearne uno ora a partire da 'Questa "
+#~ "revisione attiva staccata'."
 
 #~ msgid "You must correct the above errors before committing."
-#~ msgstr "Bisogna correggere gli errori suddetti prima di creare una nuova revisione."
+#~ msgstr ""
+#~ "Bisogna correggere gli errori suddetti prima di creare una nuova "
+#~ "revisione."
 
 #~ msgid "[Up To Parent]"
 #~ msgstr "[Directory superiore]"
