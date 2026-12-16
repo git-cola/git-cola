@@ -185,6 +185,7 @@ trees:
       davvid: "${gh-ssh}:davvid/git-cola.git"
       dschwoerer: "${gh-https}/dschwoerer/git-cola.git"
       farhanmallik05: "${gh-https}/farhanmallik05/git-cola.git"
+      flaviomartil: "${gh-https}/flaviomartil/git-cola.git"
       florisla: "${gh-https}/florisla/git-cola.git"
       fu7mu4: "${gh-https}/fu7mu4/git-cola.git"
       gdebure: "${gh-https}/gdebure/git-cola.git"
