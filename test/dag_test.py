@@ -202,3 +202,35 @@ def test_prepare_labels_two_groups_with_locals():
         ('remotes/origin/main', 'origin/main', 'origin/\u2026'),
         ('heads/main', 'main', None),
     ]
+
+
+@pytest.fixture(scope='module')
+def qapp():
+    """Provide a QApplication instance for widget tests"""
+    from qtpy import QtWidgets
+
+    instance = QtWidgets.QApplication.instance()
+    if instance is None:
+        instance = QtWidgets.QApplication(['git-cola-test'])
+    yield instance
+
+
+@patch('cola.models.dag.core')
+def test_commit_tree_keeps_restored_column_widths(core, dag_context, qapp):
+    """Saved column widths must survive the initial graph load"""
+    from cola.widgets.dag import CommitTreeWidget
+
+    core.run_command.return_value = (0, LOG_TEXT, '')
+    commits = list(dag_context.reader.get())
+
+    widget = CommitTreeWidget(dag_context.context, None)
+    widget.resize(800, 400)
+    widget.apply_state({'column_widths': [123, 77, 50]})
+    widget.show()
+    qapp.processEvents()
+    widget.add_commits(commits)
+    qapp.processEvents()
+
+    assert widget.columnWidth(0) == 123
+    assert widget.columnWidth(1) == 77
+    widget.close()
