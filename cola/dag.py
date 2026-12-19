@@ -4,6 +4,7 @@ import sys
 from typing import Any
 
 from . import app
+from . import core
 from .widgets.dag import git_dag
 
 
@@ -41,6 +42,10 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     args, rest = parser.parse_known_args(args=argv)
     if rest:
+        if core.IS_WIN32:
+            rest = [
+                value.replace('\\', '/') for value in rest if not value.startswith('-')
+            ]
         # splice unknown arguments to the beginning ~
         # these are forwarded to git-log(1).
         args.args[:0] = rest
