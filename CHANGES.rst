@@ -56,6 +56,9 @@ Translations
 * Updated French translation.
   (`#1682 <https://github.com/git-cola/git-cola/pull/1682>`_)
 
+* Updated Spanish translation.
+  (`#1683 <https://github.com/git-cola/git-cola/pull/1683>`_)
+
 
 v4.20.1
 =======
