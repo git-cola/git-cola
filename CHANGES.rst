@@ -43,6 +43,9 @@ Fixes
 * The "No newline" markers are now correctly kept after an earlier skipped line.
   (`#1679 <https://github.com/git-cola/git-cola/pull/1679>`_)
 
+* Git DAG column widths are now correctly restored.
+  (`#1681 <https://github.com/git-cola/git-cola/pull/1681>`_)
+
 Translations
 ------------
 * Updated Japanese translation now covers all translations.

@@ -1205,7 +1205,7 @@ class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
             # We only care about the first two columns. This allows the final
             # column to stretch and shrink.
             self.set_column_widths(column_widths[:2])
-            self._column_init_state = ColumnInitState.SHOW_EVENT
+            self._column_init_state = ColumnInitState.COMPLETE
         return True
 
     # Qt overrides
