@@ -1119,19 +1119,23 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
             self.set_hover(None, -1)
 
 
-class CommitTreeWidgetItem(QtWidgets.QTreeWidgetItem):
-    """Custom TreeWidgetItem used in to build the commit tree widget"""
+class CommitTreeColumns:
+    """The columns displayed in the CommitTreeWidget"""
 
     SUMMARY = 0
     AUTHOR = 1
     DATE = 2
 
+
+class CommitTreeWidgetItem(QtWidgets.QTreeWidgetItem):
+    """Custom TreeWidgetItem used in to build the commit tree widget"""
+
     def __init__(self, commit, parent=None):
         QtWidgets.QTreeWidgetItem.__init__(self, parent)
         self.commit = commit
-        self.setText(self.SUMMARY, commit.summary)
-        self.setText(self.AUTHOR, commit.author)
-        self.setText(self.DATE, commit.authdate)
+        self.setText(CommitTreeColumns.SUMMARY, commit.summary)
+        self.setText(CommitTreeColumns.AUTHOR, commit.author)
+        self.setText(CommitTreeColumns.DATE, commit.authdate)
 
 
 class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
@@ -1154,7 +1158,7 @@ class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
         self.setUniformRowHeights(True)
         self.setHeaderLabels([N_('Summary'), N_('Author'), N_('Date, Time')])
         self.header().setSectionResizeMode(
-            CommitTreeWidgetItem.DATE, QtWidgets.QHeaderView.Stretch
+            CommitTreeColumns.DATE, QtWidgets.QHeaderView.Stretch
         )
 
         self.graph_delegate = GraphDelegate(self)
@@ -1216,8 +1220,8 @@ class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
             one_half = width // 2
             one_quarter = width // 4
             # Set initial SUMMARY column width; it will be adjusted when graph loads.
-            self.setColumnWidth(CommitTreeWidgetItem.SUMMARY, one_half)
-            self.setColumnWidth(CommitTreeWidgetItem.AUTHOR, one_quarter)
+            self.setColumnWidth(CommitTreeColumns.SUMMARY, one_half)
+            self.setColumnWidth(CommitTreeColumns.AUTHOR, one_quarter)
 
     def display_inline_graph(self, enabled):
         """Enable and disable the display of inline graph in the commit list"""
@@ -1225,7 +1229,7 @@ class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
             delegate = self.graph_delegate
         else:
             delegate = None
-        self.setItemDelegateForColumn(CommitTreeWidgetItem.SUMMARY, delegate)
+        self.setItemDelegateForColumn(CommitTreeColumns.SUMMARY, delegate)
 
     # ViewerMixin
     def go_up(self):
@@ -1333,18 +1337,18 @@ class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
             row_idx = oid_to_index.get(item.commit.oid)
             if row_idx is None:
                 continue
-            item.setData(CommitTreeWidgetItem.SUMMARY, GRAPH_ROW_ROLE, rows[row_idx])
-            item.setData(CommitTreeWidgetItem.SUMMARY, COMMIT_ROLE, item.commit)
+            item.setData(CommitTreeColumns.SUMMARY, GRAPH_ROW_ROLE, rows[row_idx])
+            item.setData(CommitTreeColumns.SUMMARY, COMMIT_ROLE, item.commit)
             if row_idx > 0:
                 item.setData(
-                    CommitTreeWidgetItem.SUMMARY,
+                    CommitTreeColumns.SUMMARY,
                     GRAPH_PREV_ROW_ROLE,
                     rows[row_idx - 1],
                 )
         # Resize column to fit content after graph data is loaded.
         if self._column_init_state < ColumnInitState.GRAPH:
             self._column_init_state = ColumnInitState.GRAPH
-            self.resizeColumnToContents(CommitTreeWidgetItem.SUMMARY)
+            self.resizeColumnToContents(CommitTreeColumns.SUMMARY)
 
     def create_patch(self):
         """Export a patch from the selected items"""
@@ -1378,7 +1382,7 @@ class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
         item = self.itemAt(pos)
         rect = self.visualItemRect(item) if item is not None else QtCore.QRectF()
         index = (
-            self.indexFromItem(item, CommitTreeWidgetItem.SUMMARY)
+            self.indexFromItem(item, CommitTreeColumns.SUMMARY)
             if item is not None
             else -1
         )
