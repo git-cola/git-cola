@@ -762,47 +762,51 @@ msgstr "刷新"
 
 #: cola/cmds.py:3245
 msgid "Revert Unstaged Edits..."
-msgstr "恢复未缓存修订..."
+msgstr "丢弃未缓存的改动..."
 
 #: cola/cmds.py:3253
 msgid "Revert Unstaged Changes?"
-msgstr "恢复未缓存的改动?"
+msgstr "丢弃未缓存的改动?"
 
 #: cola/cmds.py:3255
 msgid ""
 "This operation removes unstaged edits from selected files.\n"
 "These changes are undoable."
 msgstr ""
+"此操作将丢弃所选文件中未缓存的改动, 已缓存的改动会被保留.\n"
+"这些改动可以撤销."
 
 #: cola/cmds.py:3258
 msgid "Revert the unstaged changes?"
-msgstr "恢复这个未缓存的改动?"
+msgstr "丢弃这些未缓存的改动吗?"
 
 #: cola/cmds.py:3259
 msgid "Revert Unstaged Changes"
-msgstr "恢复未缓存的改动"
+msgstr "丢弃未缓存的改动"
 
 #: cola/cmds.py:3276
 msgid "Revert Uncommitted Edits..."
-msgstr "撤销未缓存修订..."
+msgstr "丢弃未提交的改动..."
 
 #: cola/cmds.py:3283
 msgid "Revert Uncommitted Changes?"
-msgstr "撤销未提交的修改吗?"
+msgstr "丢弃未提交的改动吗?"
 
 #: cola/cmds.py:3285
 msgid ""
 "This operation removes uncommitted edits from selected files.\n"
 "These changes are undoable."
 msgstr ""
+"此操作将丢弃所选文件中所有未提交的改动 (包括已缓存的改动).\n"
+"这些改动可以撤销."
 
 #: cola/cmds.py:3288 cola/widgets/diff.py:1896
 msgid "Revert the uncommitted changes?"
-msgstr "撤销未提交的修改吗?"
+msgstr "丢弃这些未提交的改动吗?"
 
 #: cola/cmds.py:3289
 msgid "Revert Uncommitted Changes"
-msgstr "撤销未提交的修改"
+msgstr "丢弃未提交的改动"
 
 #: cola/cmds.py:3329
 #, python-format
