@@ -11,6 +11,12 @@ from functools import partial
 from typing import TYPE_CHECKING
 from typing import Any
 
+from . import winruntime
+
+# Must run before Qt is imported. Otherwise the native file dialogs can crash.
+if sys.platform == 'win32':
+    winruntime.preload_msvc_runtime()
+
 try:
     from qtpy import QtCore
 except ImportError as error:
