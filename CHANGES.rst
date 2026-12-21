@@ -62,6 +62,11 @@ Translations
 * Updated Spanish translation.
   (`#1683 <https://github.com/git-cola/git-cola/pull/1683>`_)
 
+* Updated Simplified Chinese translation.
+  (`#1686 <https://github.com/git-cola/git-cola/issues/1686>`_)
+  (`#1687 <https://github.com/git-cola/git-cola/pull/1687>`_)
+  (`#1688 <https://github.com/git-cola/git-cola/pull/1688>`_)
+
 
 v4.20.1
 =======
