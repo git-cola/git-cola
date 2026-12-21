@@ -110,6 +110,12 @@ def test_color_int(app_context):
     assert_color(app_context, (0x10, 0x20, 0x30), '#102030')
 
 
+def test_color_invalid_uses_default(app_context):
+    """Invalid colors fall back to the default value"""
+    for value in ('red', 'blue', '#abc', '#aabbccdd'):
+        assert_color(app_context, (0x10, 0x20, 0x30), value, default='102030')
+
+
 def test_guitool_opts(app_context):
     helper.run_git('config', 'guitool.hello world.cmd', 'hello world')
     opts = app_context.cfg.get_guitool_opts('hello world')
