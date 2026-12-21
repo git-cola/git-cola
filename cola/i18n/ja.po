@@ -750,7 +750,7 @@ msgid "Save"
 msgstr "保存"
 
 #: cola/cmds.py:3083 cola/qtutils.py:1069 cola/widgets/action.py:63
-#: cola/widgets/dag.py:1555 cola/widgets/editremotes.py:83
+#: cola/widgets/dag.py:1559 cola/widgets/editremotes.py:83
 #: cola/widgets/grep.py:103 cola/widgets/recent.py:113
 #: cola/widgets/submodules.py:42
 msgid "Refresh"
@@ -1158,7 +1158,7 @@ msgstr "パッチのエクスポート"
 msgid "Diff Against Commit"
 msgstr "コミットに対する差分"
 
-#: cola/guicmds.py:202 cola/widgets/dag.py:1516 cola/widgets/diff.py:1311
+#: cola/guicmds.py:202 cola/widgets/dag.py:1520 cola/widgets/diff.py:1311
 #: cola/widgets/main.py:167 cola/widgets/main.py:902
 msgid "Diff"
 msgstr "差分"
@@ -1362,11 +1362,11 @@ msgstr "コミット"
 msgid "Remarks"
 msgstr "再マーク"
 
-#: cola/sequenceeditor.py:407 cola/widgets/dag.py:1155
+#: cola/sequenceeditor.py:407 cola/widgets/dag.py:1159
 msgid "Summary"
 msgstr "要約"
 
-#: cola/sequenceeditor.py:415 cola/widgets/dag.py:613 cola/widgets/dag.py:1483
+#: cola/sequenceeditor.py:415 cola/widgets/dag.py:613 cola/widgets/dag.py:1487
 #: cola/widgets/diff.py:2088 cola/widgets/main.py:832
 msgid "Copy Commit"
 msgstr "Commit をコピー"
@@ -1569,7 +1569,7 @@ msgstr "ステータス"
 msgid "Message"
 msgstr "メッセージ"
 
-#: cola/models/browse.py:33 cola/models/browse.py:71 cola/widgets/dag.py:1155
+#: cola/models/browse.py:33 cola/models/browse.py:71 cola/widgets/dag.py:1159
 msgid "Author"
 msgstr "著者"
 
@@ -2867,89 +2867,89 @@ msgstr "マージコミットを無視"
 msgid "Filter commits by line range"
 msgstr "行の範囲でコミットをフィルタ"
 
-#: cola/widgets/dag.py:1155
+#: cola/widgets/dag.py:1159
 msgid "Date, Time"
 msgstr "日時"
 
-#: cola/widgets/dag.py:1168
+#: cola/widgets/dag.py:1172
 msgid "Go Up"
 msgstr "上に移動"
 
-#: cola/widgets/dag.py:1172
+#: cola/widgets/dag.py:1176
 msgid "Go Down"
 msgstr "下に移動"
 
-#: cola/widgets/dag.py:1176 cola/widgets/dag.py:1435 cola/widgets/dag.py:2471
+#: cola/widgets/dag.py:1180 cola/widgets/dag.py:1439 cola/widgets/dag.py:2475
 #: cola/widgets/diff.py:1315
 msgid "Zoom to Fit"
 msgstr "表示幅に合わせてズーム"
 
-#: cola/widgets/dag.py:1427 cola/widgets/dag.py:2469
+#: cola/widgets/dag.py:1431 cola/widgets/dag.py:2473
 msgid "Zoom Out"
 msgstr "ズームアウト"
 
-#: cola/widgets/dag.py:1431 cola/widgets/dag.py:2463
+#: cola/widgets/dag.py:1435 cola/widgets/dag.py:2467
 msgid "Zoom In"
 msgstr "ズームイン"
 
-#: cola/widgets/dag.py:1499
+#: cola/widgets/dag.py:1503
 msgid "Log"
 msgstr "ログ"
 
-#: cola/widgets/dag.py:1506
+#: cola/widgets/dag.py:1510
 msgid "Files"
 msgstr "ファイル"
 
-#: cola/widgets/dag.py:1535
+#: cola/widgets/dag.py:1539
 msgid "Graph"
 msgstr "グラフ"
 
-#: cola/widgets/dag.py:1543
+#: cola/widgets/dag.py:1547
 msgid "Display Inline Graph"
 msgstr "インライングラフを表示"
 
-#: cola/widgets/dag.py:1548
+#: cola/widgets/dag.py:1552
 msgid "Display Worktree Status"
 msgstr "ワークツリーの状態を表示"
 
-#: cola/widgets/dag.py:1551 cola/widgets/main.py:700
+#: cola/widgets/dag.py:1555 cola/widgets/main.py:700
 msgid "Lock Layout"
 msgstr "レイアウトのロック"
 
-#: cola/widgets/dag.py:1563 cola/widgets/main.py:950 cola/widgets/main.py:1121
+#: cola/widgets/dag.py:1567 cola/widgets/main.py:950 cola/widgets/main.py:1121
 msgid "View"
 msgstr "ビュー"
 
-#: cola/widgets/dag.py:1674
+#: cola/widgets/dag.py:1678
 #, python-format
 msgid "%(project)s: %(ref)s - DAG"
 msgstr "%(project)s: %(ref)s - DAG"
 
-#: cola/widgets/dag.py:1681
+#: cola/widgets/dag.py:1685
 msgid " - DAG"
 msgstr " - DAG"
 
-#: cola/widgets/dag.py:1882
+#: cola/widgets/dag.py:1886
 msgid "Trace Evolution of Line Range"
 msgstr "行範囲の履歴を追跡"
 
-#: cola/widgets/dag.py:1883
+#: cola/widgets/dag.py:1887
 msgid "Select Line Range"
 msgstr "行の範囲を選択"
 
-#: cola/widgets/dag.py:2474
+#: cola/widgets/dag.py:2478
 msgid "Select Parent"
 msgstr "親を選択"
 
-#: cola/widgets/dag.py:2479
+#: cola/widgets/dag.py:2483
 msgid "Select Oldest Parent"
 msgstr "最古の親を選択"
 
-#: cola/widgets/dag.py:2485
+#: cola/widgets/dag.py:2489
 msgid "Select Child"
 msgstr "子を選択"
 
-#: cola/widgets/dag.py:2489
+#: cola/widgets/dag.py:2493
 msgid "Select Newest Child"
 msgstr "最新の子を選択"
 

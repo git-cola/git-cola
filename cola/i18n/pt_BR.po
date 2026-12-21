@@ -728,7 +728,7 @@ msgid "Save"
 msgstr "Salvar"
 
 #: cola/cmds.py:3083 cola/qtutils.py:1069 cola/widgets/action.py:63
-#: cola/widgets/dag.py:1555 cola/widgets/editremotes.py:83
+#: cola/widgets/dag.py:1559 cola/widgets/editremotes.py:83
 #: cola/widgets/grep.py:103 cola/widgets/recent.py:113
 #: cola/widgets/submodules.py:42
 msgid "Refresh"
@@ -1146,7 +1146,7 @@ msgstr "Exportar Patches"
 msgid "Diff Against Commit"
 msgstr ""
 
-#: cola/guicmds.py:202 cola/widgets/dag.py:1516 cola/widgets/diff.py:1311
+#: cola/guicmds.py:202 cola/widgets/dag.py:1520 cola/widgets/diff.py:1311
 #: cola/widgets/main.py:167 cola/widgets/main.py:902
 msgid "Diff"
 msgstr "Compare"
@@ -1352,11 +1352,11 @@ msgstr "Commit"
 msgid "Remarks"
 msgstr ""
 
-#: cola/sequenceeditor.py:407 cola/widgets/dag.py:1155
+#: cola/sequenceeditor.py:407 cola/widgets/dag.py:1159
 msgid "Summary"
 msgstr "Sumário"
 
-#: cola/sequenceeditor.py:415 cola/widgets/dag.py:613 cola/widgets/dag.py:1483
+#: cola/sequenceeditor.py:415 cola/widgets/dag.py:613 cola/widgets/dag.py:1487
 #: cola/widgets/diff.py:2088 cola/widgets/main.py:832
 msgid "Copy Commit"
 msgstr "Copiar Commit"
@@ -1518,7 +1518,7 @@ msgstr ""
 msgid "Message"
 msgstr "Mensagem"
 
-#: cola/models/browse.py:33 cola/models/browse.py:71 cola/widgets/dag.py:1155
+#: cola/models/browse.py:33 cola/models/browse.py:71 cola/widgets/dag.py:1159
 msgid "Author"
 msgstr "Autor"
 
@@ -2819,89 +2819,89 @@ msgstr ""
 msgid "Filter commits by line range"
 msgstr ""
 
-#: cola/widgets/dag.py:1155
+#: cola/widgets/dag.py:1159
 msgid "Date, Time"
 msgstr "Data, Tempo"
 
-#: cola/widgets/dag.py:1168
+#: cola/widgets/dag.py:1172
 msgid "Go Up"
 msgstr "Subir"
 
-#: cola/widgets/dag.py:1172
+#: cola/widgets/dag.py:1176
 msgid "Go Down"
 msgstr "Descer"
 
-#: cola/widgets/dag.py:1176 cola/widgets/dag.py:1435 cola/widgets/dag.py:2471
+#: cola/widgets/dag.py:1180 cola/widgets/dag.py:1439 cola/widgets/dag.py:2475
 #: cola/widgets/diff.py:1315
 msgid "Zoom to Fit"
 msgstr "Zoom para Ajustar"
 
-#: cola/widgets/dag.py:1427 cola/widgets/dag.py:2469
+#: cola/widgets/dag.py:1431 cola/widgets/dag.py:2473
 msgid "Zoom Out"
 msgstr "Reduzir o Zoom"
 
-#: cola/widgets/dag.py:1431 cola/widgets/dag.py:2463
+#: cola/widgets/dag.py:1435 cola/widgets/dag.py:2467
 msgid "Zoom In"
 msgstr "Aumentar o Zoom"
 
-#: cola/widgets/dag.py:1499
+#: cola/widgets/dag.py:1503
 msgid "Log"
 msgstr ""
 
-#: cola/widgets/dag.py:1506
+#: cola/widgets/dag.py:1510
 msgid "Files"
 msgstr "Arquivos"
 
-#: cola/widgets/dag.py:1535
+#: cola/widgets/dag.py:1539
 msgid "Graph"
 msgstr "Gráfico"
 
-#: cola/widgets/dag.py:1543
+#: cola/widgets/dag.py:1547
 msgid "Display Inline Graph"
 msgstr ""
 
-#: cola/widgets/dag.py:1548
+#: cola/widgets/dag.py:1552
 msgid "Display Worktree Status"
 msgstr ""
 
-#: cola/widgets/dag.py:1551 cola/widgets/main.py:700
+#: cola/widgets/dag.py:1555 cola/widgets/main.py:700
 msgid "Lock Layout"
 msgstr "Trancar Layout"
 
-#: cola/widgets/dag.py:1563 cola/widgets/main.py:950 cola/widgets/main.py:1121
+#: cola/widgets/dag.py:1567 cola/widgets/main.py:950 cola/widgets/main.py:1121
 msgid "View"
 msgstr "Ver"
 
-#: cola/widgets/dag.py:1674
+#: cola/widgets/dag.py:1678
 #, python-format
 msgid "%(project)s: %(ref)s - DAG"
 msgstr "%(project)s: %(ref)s - DAG"
 
-#: cola/widgets/dag.py:1681
+#: cola/widgets/dag.py:1685
 msgid " - DAG"
 msgstr "Visualizar o Histórico"
 
-#: cola/widgets/dag.py:1882
+#: cola/widgets/dag.py:1886
 msgid "Trace Evolution of Line Range"
 msgstr ""
 
-#: cola/widgets/dag.py:1883
+#: cola/widgets/dag.py:1887
 msgid "Select Line Range"
 msgstr ""
 
-#: cola/widgets/dag.py:2474
+#: cola/widgets/dag.py:2478
 msgid "Select Parent"
 msgstr "Selecionar Pai"
 
-#: cola/widgets/dag.py:2479
+#: cola/widgets/dag.py:2483
 msgid "Select Oldest Parent"
 msgstr "Selecionar Pai mais velho"
 
-#: cola/widgets/dag.py:2485
+#: cola/widgets/dag.py:2489
 msgid "Select Child"
 msgstr "Selecionar Filho"
 
-#: cola/widgets/dag.py:2489
+#: cola/widgets/dag.py:2493
 msgid "Select Newest Child"
 msgstr "Selecionar Filho mais novo"
 
