@@ -88,6 +88,7 @@ Thanks
 * Dorian Marchal
 * Doug Hoskisson
 * Drugoy
+* Dylan Duan
 * Efimov Vasily
 * Eric Drechsel
 * Eric Wild
@@ -251,6 +252,7 @@ Thanks
 * Pavel Borecki
 * Pavel Rehak
 * Peer Sommerlund
+* Peng Miao (缪鹏)
 * Peter Dave Hello
 * Peter Jensen
 * Peter Justin
