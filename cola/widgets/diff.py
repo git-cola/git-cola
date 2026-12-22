@@ -98,13 +98,31 @@ class DiffSyntaxHighlighter(QtGui.QSyntaxHighlighter):
             foreground=self.color_header, bold=True
         )
 
+        # Optional overrides. Unset keys keep the colors derived from
+        # cola.color.text, cola.color.add and cola.color.remove.
+        def span_override(key):
+            value = cfg.optional_color(key)
+            return None if value is None else qtutils.rgb_triple(value)
+
+        def override(key, default):
+            color = span_override(key)
+            return default if color is None else color
+
+        # The whole-line colors only affect the base added and removed line formats.
+        # Intra-line spans keep cola.color.text and the colors derived from
+        # cola.color.add and cola.color.remove.
+        wholeline_text = override('wholelinetext', self.color_text)
         self.diff_add_fmt = qtutils.make_format(
-            foreground=self.color_text, background=self.color_add
+            foreground=wholeline_text,
+            background=override('addline', self.color_add),
         )
         self.diff_remove_fmt = qtutils.make_format(
-            foreground=self.color_text, background=self.color_remove
+            foreground=wholeline_text,
+            background=override('removeline', self.color_remove),
         )
-        self.bad_whitespace_fmt = qtutils.make_format(background=Qt.red)
+        self.bad_whitespace_fmt = qtutils.make_format(
+            background=override('trailingwhitespace', QtGui.QColor(Qt.red))
+        )
 
         # for intra-line diff style
         self.intraline_styles: diff_intraline.IntralineStyleSet = (
@@ -112,6 +130,12 @@ class DiffSyntaxHighlighter(QtGui.QSyntaxHighlighter):
                 text_foreground=self.color_text,
                 added_line_background=self.color_add,
                 removed_line_background=self.color_remove,
+                inserted_background=span_override('addspan'),
+                deleted_background=span_override('removespan'),
+                added_unchanged_background=span_override('preservednewspan'),
+                removed_unchanged_background=span_override('preservedoldspan'),
+                added_replaced_background=span_override('replacednewspan'),
+                removed_replaced_background=span_override('replacedoldspan'),
             )
         )
 

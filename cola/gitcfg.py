@@ -488,6 +488,19 @@ class GitConfig(QtCore.QObject):
             red, green, blue = struct.unpack(struct_layout, unhex(default))
         return (red, green, blue)
 
+    def optional_color(self, key: str) -> tuple[int, int, int] | None:
+        """Return the cola.color.<key> color, or None when it is unset or invalid"""
+        value = self.get(f'cola.color.{key}')
+        # The config reader turns "true", "yes", etc. into booleans.
+        if value is None or isinstance(value, bool):
+            return None
+        struct_layout = core.encode('BBB')
+        try:
+            red, green, blue = struct.unpack(struct_layout, unhex(value))
+        except (struct.error, TypeError, ValueError):
+            return None
+        return (red, green, blue)
+
     def hooks(self) -> str:
         """Return the path to the git hooks directory"""
         gitdir_hooks = self.git.git_path('hooks')

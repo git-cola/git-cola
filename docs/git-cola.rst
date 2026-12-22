@@ -860,6 +860,11 @@ You may also want to customize the diff colors when using a dark theme::
     git config --global cola.color.add 86c19f
     git config --global cola.color.remove c07067
 
+The line, word and character highlight colors can also be set separately.
+See ``cola.color.addline`` and the related ``cola.color.*`` settings below.
+Values must use the #RRGGBB notation. Values that are not colors, such as
+``true``, are ignored and the default color is used instead.
+
 Please see `#760 <https://github.com/git-cola/git-cola/issues/760>`_ for more details.
 
 Custom Themes
@@ -1403,6 +1408,92 @@ The default diff "remove" background color, in hexadecimal #RRGGBB notation.
 Defaults to "#fee0e4"::
 
     git config cola.color.remove '#fee0e4'
+
+cola.color.addline
+------------------
+
+The background color for added lines. Defaults to the ``cola.color.add`` color.
+In word and character highlighting, the unchanged text on an edited line uses
+``cola.color.preservednewspan`` instead, so this color shows on lines without
+intra-line changes.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.addline '#d2ffe4'
+
+cola.color.removeline
+---------------------
+
+The background color for removed lines. Defaults to the ``cola.color.remove`` color.
+In word and character highlighting, the unchanged text on an edited line uses
+``cola.color.preservedoldspan`` instead, so this color shows on lines without
+intra-line changes.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.removeline '#fee0e4'
+
+cola.color.wholelinetext
+------------------------
+
+The text color for added and removed lines. Text inside word and character highlights keeps using ``cola.color.text``, so light text on dark line backgrounds can be combined with dark text on lighter highlights. Defaults to the ``cola.color.text`` color.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.wholelinetext '#f0f0f0'
+
+cola.color.addspan
+------------------
+
+The background color for text inserted within an edited line, in word and character highlighting. Defaults to a stronger shade of ``cola.color.add``.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.addspan '#a4e8b8'
+
+cola.color.removespan
+---------------------
+
+The background color for text deleted within an edited line, in word and character highlighting. Defaults to a stronger shade of ``cola.color.remove``.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.removespan '#f4b0b8'
+
+cola.color.preservednewspan
+---------------------------
+
+The background color for unchanged text on the new side of an edited line. Defaults to a softer shade of ``cola.color.add``.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.preservednewspan '#e0f0e6'
+
+cola.color.preservedoldspan
+---------------------------
+
+The background color for unchanged text on the old side of an edited line. Defaults to a softer shade of ``cola.color.remove``.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.preservedoldspan '#f4e8ea'
+
+cola.color.replacednewspan
+--------------------------
+
+The background color for replacement text on the new side of an edited line. Defaults to a yellow shade derived from ``cola.color.add``.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.replacednewspan '#e8f0a0'
+
+cola.color.replacedoldspan
+--------------------------
+
+The background color for replaced text on the old side of an edited line. Defaults to a yellow shade derived from ``cola.color.remove``. Set it to the same color as ``cola.color.replacednewspan`` to give both sides one color.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.replacedoldspan '#f0e0a0'
+
+cola.color.trailingwhitespace
+-----------------------------
+
+The warning background color for trailing whitespace on added lines. It is drawn on top of word and character highlights. Defaults to red.
+Use hexadecimal #RRGGBB notation, for example::
+
+    git config cola.color.trailingwhitespace '#ff0000'
 
 cola.color.header
 -----------------
