@@ -201,8 +201,8 @@ class DiffSyntaxHighlighter(QtGui.QSyntaxHighlighter):
 
         Format order:
         - base diff background
-        - bad whitespace highlight
         - intra-line highlight spans
+        - bad whitespace highlight, last so that it stays visible
         """
         formats: list[tuple[int, int, QtGui.QTextCharFormat]] = []
 
@@ -225,14 +225,6 @@ class DiffSyntaxHighlighter(QtGui.QSyntaxHighlighter):
 
         elif text.startswith('+'):
             formats.append((0, len_qt, self.diff_add_fmt))
-            if self.whitespace:
-                match = self.BAD_WHITESPACE_RGX.search(text)
-                if match is not None:
-                    start = match.start()
-                    start_qt = qtutils.qt_index_from_codepoint(text, start)
-                    formats.append(
-                        (start_qt, len_qt - start_qt, self.bad_whitespace_fmt)
-                    )
 
         # Apply intra-line highlights after the base add/remove backgrounds.
         block_number = self.currentBlock().blockNumber()
@@ -243,6 +235,14 @@ class DiffSyntaxHighlighter(QtGui.QSyntaxHighlighter):
             self.intraline_styles,
             self._intraline_spans.get(block_number),
         )
+
+        # Apply the trailing whitespace warning last so that an intra-line
+        # highlight cannot cover it.
+        if self.whitespace and text.startswith('+'):
+            match = self.BAD_WHITESPACE_RGX.search(text)
+            if match is not None:
+                start_qt = qtutils.qt_index_from_codepoint(text, match.start())
+                formats.append((start_qt, len_qt - start_qt, self.bad_whitespace_fmt))
 
         return state, formats
 
