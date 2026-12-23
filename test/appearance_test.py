@@ -41,6 +41,7 @@ def _hex_to_rgb(value: str) -> tuple[int, int, int]:
 def _make_context():
     context = MagicMock()
     context.cfg.color.side_effect = lambda _key, default: _hex_to_rgb(default)
+    context.cfg.optional_color.return_value = None
     return context
 
 

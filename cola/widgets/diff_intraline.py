@@ -43,6 +43,12 @@ class IntralineStyleSet:
         added_line_background: ColorLike,
         removed_line_background: ColorLike,
         replacement_background_seed: ColorLike | None = None,
+        inserted_background: ColorLike | None = None,
+        deleted_background: ColorLike | None = None,
+        added_unchanged_background: ColorLike | None = None,
+        removed_unchanged_background: ColorLike | None = None,
+        added_replaced_background: ColorLike | None = None,
+        removed_replaced_background: ColorLike | None = None,
     ) -> None:
         self.text_foreground = rgba_qcolor(text_foreground)
         self.added_line_background = rgba_qcolor(added_line_background)
@@ -97,6 +103,28 @@ class IntralineStyleSet:
             hue_r=+0.05,
         )
 
+        # Explicit overrides (cola.color.addspan, etc.) replace the derived colors.
+        # The replaced colors are derived from the default inserted and deleted
+        # colors, not from an overridden addspan or removespan.
+        stronger_added_background = _color_or(
+            inserted_background, stronger_added_background
+        )
+        stronger_removed_background = _color_or(
+            deleted_background, stronger_removed_background
+        )
+        unchanged_added_background = _color_or(
+            added_unchanged_background, unchanged_added_background
+        )
+        unchanged_removed_background = _color_or(
+            removed_unchanged_background, unchanged_removed_background
+        )
+        replaced_added_background = _color_or(
+            added_replaced_background, replaced_added_background
+        )
+        replaced_removed_background = _color_or(
+            removed_replaced_background, replaced_removed_background
+        )
+
         self.added_inserted_format = qtutils.make_format(
             foreground=self.text_foreground,
             background=stronger_added_background,
@@ -128,13 +156,35 @@ class IntralineStyleSet:
         text_foreground: ColorLike,
         added_line_background: ColorLike,
         removed_line_background: ColorLike,
+        inserted_background: ColorLike | None = None,
+        deleted_background: ColorLike | None = None,
+        added_unchanged_background: ColorLike | None = None,
+        removed_unchanged_background: ColorLike | None = None,
+        added_replaced_background: ColorLike | None = None,
+        removed_replaced_background: ColorLike | None = None,
     ) -> IntralineStyleSet:
-        """Build intra-line styles from already-resolved diff base colors."""
+        """Build intra-line styles from already-resolved diff base colors.
+
+        Each optional background overrides the matching derived span color.
+        """
         return cls(
             text_foreground=text_foreground,
             added_line_background=added_line_background,
             removed_line_background=removed_line_background,
+            inserted_background=inserted_background,
+            deleted_background=deleted_background,
+            added_unchanged_background=added_unchanged_background,
+            removed_unchanged_background=removed_unchanged_background,
+            added_replaced_background=added_replaced_background,
+            removed_replaced_background=removed_replaced_background,
         )
+
+
+def _color_or(override: ColorLike | None, default: QtGui.QColor) -> QtGui.QColor:
+    """Return the override as a QColor, or the default when it is None."""
+    if override is None:
+        return default
+    return rgba_qcolor(override)
 
 
 #### Intraline highlight helpers ####
