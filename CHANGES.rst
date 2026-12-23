@@ -50,6 +50,10 @@ Fixes
   versions of Microsoft's C++ runtime.
   (`#1689 <https://github.com/git-cola/git-cola/pull/1689>`_)
 
+* The text entry fields used by ``Branch -> Checkout`` and other actions now
+  avoid rendering text with the same color as its background.
+  (`#1690 <https://github.com/git-cola/git-cola/pull/1690>`_)
+
 Translations
 ------------
 * Updated Japanese translation now covers all translations.
