@@ -46,6 +46,10 @@ Fixes
 * Git DAG column widths are now correctly restored.
   (`#1681 <https://github.com/git-cola/git-cola/pull/1681>`_)
 
+* Native file browsers used by Qt no longer crash when running on Windows with newer
+  versions of Microsoft's C++ runtime.
+  (`#1689 <https://github.com/git-cola/git-cola/pull/1689>`_)
+
 Translations
 ------------
 * Updated Japanese translation now covers all translations.
