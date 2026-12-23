@@ -260,6 +260,7 @@ Thanks
 * Peter Ped Helcmanovsky
 * Petr Gladkikh
 * Philip Stark
+* Philipp Allgeuer
 * Pilar Molina Lopez
 * Pius Raeder
 * pkzc
