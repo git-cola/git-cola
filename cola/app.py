@@ -467,9 +467,14 @@ def set_path_filter(args: argparse.Namespace, path: TextType) -> None:
         args.status_filter = path
 
     # The DAG commands use "args" as their git-log arguments.
-    log_args = getattr(args, 'args', None)
-    if hasattr(args, 'count') and isinstance(log_args, list):
-        log_args.insert(0, path)
+    if hasattr(args, 'args') and isinstance(args.args, list):
+        if core.IS_WIN32:
+            args.args = [
+                value.replace('\\', '/')
+                for value in args.args
+                if not value.startswith('-')
+            ]
+        args.args.insert(0, path)
 
 
 def restore_session(ops: operations.IOperations, args: argparse.Namespace) -> None:
