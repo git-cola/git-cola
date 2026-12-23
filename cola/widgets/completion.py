@@ -401,6 +401,10 @@ class HighlightDelegate(QtWidgets.QStyledItemDelegate):
                 QtGui.QPalette.Active, QtGui.QPalette.HighlightedText
             )
             ctx.palette.setColor(QtGui.QPalette.Text, color)
+            bg_color = params.palette.color(
+                QtGui.QPalette.Active, QtGui.QPalette.Highlight
+            )
+            ctx.palette.setColor(QtGui.QPalette.Base, bg_color)
 
         # translate the painter to where the text is drawn
         item_text = QtWidgets.QStyle.SE_ItemViewItemText
