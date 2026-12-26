@@ -484,7 +484,7 @@ class GitConfig(QtCore.QObject):
         struct_layout = core.encode('BBB')
         try:
             red, green, blue = struct.unpack(struct_layout, unhex(value))
-        except (struct.error, TypeError):
+        except (struct.error, TypeError, ValueError):
             red, green, blue = struct.unpack(struct_layout, unhex(default))
         return (red, green, blue)
 
