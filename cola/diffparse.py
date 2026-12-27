@@ -363,6 +363,30 @@ class Patch:
         new_content_lines.extend(pending_additions)
         return new_content_lines
 
+    @staticmethod
+    def _fix_no_newline_markers(content_lines: list[str]) -> list[str]:
+        # When only a part of a hunk is selected then the last line of the old file
+        # can end up in the middle of the new file. That line needs a newline,
+        # otherwise "git apply" joins it with the line that comes after it.
+        new_content_lines: list[str] = []
+        for idx, line in enumerate(content_lines):
+            if line[:1] == DIFF_NO_NEWLINE and any(
+                next_line[:1] in (DIFF_CONTEXT, DIFF_ADDITION)
+                for next_line in content_lines[idx + 1 :]
+            ):
+                prev_line = content_lines[idx - 1]
+                prev_line_type = prev_line[:1]
+                if prev_line_type == DIFF_ADDITION:
+                    continue
+                if prev_line_type == DIFF_CONTEXT:
+                    # Replace the line with itself in order to add the newline.
+                    new_content_lines[-1] = DIFF_DELETION + prev_line[1:]
+                    new_content_lines.append(line)
+                    new_content_lines.append(DIFF_ADDITION + prev_line[1:])
+                    continue
+            new_content_lines.append(line)
+        return new_content_lines
+
     def extract_subset(
         self, first_line_idx: int, last_line_idx: int, *, reverse: bool = False
     ) -> Patch:
@@ -417,6 +441,7 @@ class Patch:
                 content_lines = self._reverse_content_lines(content_lines)
             else:
                 old_start = hunk.old_start
+            content_lines = self._fix_no_newline_markers(content_lines)
             new_hunk = _DiffHunk(
                 old_start=old_start,
                 start_offset=start_offset,

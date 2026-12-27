@@ -440,3 +440,50 @@ def test_extract_subset_reverse_keeps_no_newline_after_earlier_skip():
 \\ No newline at end of file
 """
     assert patch.extract_subset(4, 5, reverse=True).as_text() == expect
+
+
+def test_extract_subset_adds_newline_to_unselected_last_line():
+    """Additions after the old last line must not be joined with that line"""
+    diff_text = """\
+@@ -1,2 +1,3 @@
+ line1
+-line2
+\\ No newline at end of file
++line2
++line3
+"""
+    patch = diffparse.Patch.parse('foo.txt', diff_text)
+    expect = """\
+--- a/foo.txt
++++ b/foo.txt
+@@ -1,2 +1,3 @@
+ line1
+-line2
+\\ No newline at end of file
++line2
++line3
+"""
+    actual = patch.extract_subset(5, 5).as_text()
+    assert expect == actual
+
+
+def test_extract_subset_reverse_drops_no_newline_before_context():
+    """A restored line needs a newline when other lines come after it"""
+    diff_text = """\
+@@ -1,2 +1,2 @@
+ line1
+-old_end
+\\ No newline at end of file
++new_end
+"""
+    patch = diffparse.Patch.parse('foo.txt', diff_text)
+    expect = """\
+--- a/foo.txt
++++ b/foo.txt
+@@ -1,2 +1,3 @@
+ line1
++old_end
+ new_end
+"""
+    actual = patch.extract_subset(2, 2, reverse=True).as_text()
+    assert expect == actual
