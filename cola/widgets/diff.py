@@ -58,7 +58,7 @@ class DiffSyntaxHighlighter(QtGui.QSyntaxHighlighter):
     SUBMODULE_STATE = 4
     END_STATE = 5
 
-    DIFF_FILE_HEADER_START_RGX = re.compile(r'diff --git a/.* b/.*')
+    DIFF_FILE_HEADER_START_RGX = re.compile(r'^diff --git .+ .+')
     DIFF_HUNK_HEADER_RGX = re.compile(
         r'(?:@@ -[0-9,]+ \+[0-9,]+ @@)|(?:@@@ (?:-[0-9,]+ ){2}\+[0-9,]+ @@@)'
     )

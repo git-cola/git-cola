@@ -60,6 +60,9 @@ Fixes
   avoid rendering text with the same color as its background.
   (`#1690 <https://github.com/git-cola/git-cola/pull/1690>`_)
 
+* The diff viewer now correctly highlights diffstats when ``diff.noprefix`` is enabled.
+  (`#1661 <https://github.com/git-cola/git-cola/issues/1661>`_)
+
 Translations
 ------------
 * Updated Japanese translation now covers all translations.
