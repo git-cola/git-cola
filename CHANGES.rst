@@ -19,7 +19,7 @@ Usability, bells and whistles
   (`#1677 <https://github.com/git-cola/git-cola/pull/1677>`_)
   (`#1678 <https://github.com/git-cola/git-cola/pull/1678>`_)
 
-* The diff editor now supports ``cola.color.*`` configuration values for line and
+* The diff viewer now supports ``cola.color.*`` configuration values for line and
   intra-line diff colors.
   (`#1684 <https://github.com/git-cola/git-cola/issues/1684>`_)
   (`#1691 <https://github.com/git-cola/git-cola/pull/1691>`_)
@@ -62,6 +62,10 @@ Fixes
 
 * The diff viewer now correctly highlights diffstats when ``diff.noprefix`` is enabled.
   (`#1661 <https://github.com/git-cola/git-cola/issues/1661>`_)
+
+* The diff editor now correctly handles staging lines adjacent to
+  ``No newline at end of file`` indicators.
+  (`#1693 <https://github.com/git-cola/git-cola/pull/1693>`_)
 
 Translations
 ------------
