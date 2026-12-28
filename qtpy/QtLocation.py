@@ -22,4 +22,7 @@ elif PYQT6:
 elif PYSIDE2:
     from PySide2.QtLocation import *
 elif PYSIDE6:
-    raise QtBindingMissingModuleError(name="QtLocation")
+    try:
+        from PySide6.QtLocation import *  # Only available on PyPI for 6.5+
+    except ModuleNotFoundError as error:
+        raise QtBindingMissingModuleError(name="QtLocation") from error

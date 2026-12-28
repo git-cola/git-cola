@@ -18,8 +18,14 @@ from . import (
 if PYQT5:
     from PyQt5.QtTextToSpeech import *
 elif PYQT6:
-    raise QtBindingMissingModuleError(name="QtTextToSpeech")
+    try:
+        from PyQt6.QtTextToSpeech import *  # Only available on PyPI for 6.5+
+    except ModuleNotFoundError as error:
+        raise QtBindingMissingModuleError(name="QtTextToSpeech") from error
 elif PYSIDE2:
     from PySide2.QtTextToSpeech import *
 elif PYSIDE6:
-    raise QtBindingMissingModuleError(name="QtTextToSpeech")
+    try:
+        from PySide6.QtTextToSpeech import *  # Only available on PyPI for 6.5+
+    except ModuleNotFoundError as error:
+        raise QtBindingMissingModuleError(name="QtTextToSpeech") from error

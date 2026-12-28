@@ -1,4 +1,4 @@
-from . import PYQT5, PYQT6, PYSIDE2, PYSIDE6
+from . import PYQT5, PYQT6, PYSIDE2, PYSIDE6, PythonQtError
 
 if PYQT6:
     from PyQt6.uic import *
@@ -76,29 +76,9 @@ else:
         from PySide6.QtUiTools import QUiLoader, loadUiType
     elif PYSIDE2:
         from PySide2.QtCore import QMetaObject
-        from PySide2.QtUiTools import QUiLoader
 
-        try:
-            from xml.etree.ElementTree import Element
-
-            from pyside2uic import compileUi
-
-            # Patch UIParser as xml.etree.Elementree.Element.getiterator
-            # was deprecated since Python 3.2 and removed in Python 3.9
-            # https://docs.python.org/3.9/whatsnew/3.9.html#removed
-            from pyside2uic.uiparser import UIParser
-
-            class ElemPatched(Element):
-                def getiterator(self, *args, **kwargs):
-                    return self.iter(*args, **kwargs)
-
-            def readResources(self, elem):
-                return self._readResources(ElemPatched(elem))
-
-            UIParser._readResources = UIParser.readResources
-            UIParser.readResources = readResources
-        except ImportError:
-            pass
+        # PySide2 >=5.14 should have a `loadUiType` implementation available
+        from PySide2.QtUiTools import QUiLoader, loadUiType
 
     class UiLoader(QUiLoader):
         """
@@ -167,7 +147,7 @@ else:
                 try:
                     widget = self.customWidgets[class_name](parent)
                 except KeyError as error:
-                    raise NoCustomWidget(
+                    raise PythonQtError(
                         f"No custom widget {class_name} "
                         "found in customWidgets",
                     ) from error
@@ -223,7 +203,8 @@ else:
         subclass thereof. In other words, if you've created a ``QMainWindow``
         interface in the designer, ``baseinstance`` must be a ``QMainWindow``
         or a subclass thereof, too. You cannot load a ``QMainWindow`` UI file
-        with a plain :class:`~PySide.QtGui.QWidget` as ``baseinstance``.
+        with a plain :class:`~PySide.QtGui.QWidget` as ``baseinstance``. With
+        PySide6 ``baseinstance`` needs to be ```None`` to prevent segfaults.
 
         :method:`~PySide.QtCore.QMetaObject.connectSlotsByName()` is called on
         the created user interface, so you can implemented your slots according
@@ -236,6 +217,13 @@ else:
         # We parse the UI file and import any required custom widgets
         customWidgets = _get_custom_widgets(uifile)
 
+        if PYSIDE6 and baseinstance:
+            # See spyder-ide/qtpy#513
+            raise PythonQtError(
+                "Passing something different from `None` as `baseinstance` "
+                "will cause a segmentation fault with PySide6",
+            )
+
         loader = UiLoader(baseinstance, customWidgets)
 
         if workingDirectory is not None:
@@ -244,44 +232,3 @@ else:
         widget = loader.load(uifile)
         QMetaObject.connectSlotsByName(widget)
         return widget
-
-    if PYSIDE2:
-
-        def loadUiType(uifile, from_imports=False):
-            """Load a .ui file and return the generated form class and
-            the Qt base class.
-
-            The "loadUiType" command convert the ui file to py code
-            in-memory first and then execute it in a special frame to
-            retrieve the form_class.
-
-            Credit: https://stackoverflow.com/a/14195313/15954282
-            """
-
-            import sys
-            from io import StringIO
-            from xml.etree.ElementTree import ElementTree
-
-            from . import QtWidgets
-
-            # Parse the UI file
-            etree = ElementTree()
-            ui = etree.parse(uifile)
-
-            widget_class = ui.find("widget").get("class")
-            form_class = ui.find("class").text
-
-            with open(uifile, encoding="utf-8") as fd:
-                code_stream = StringIO()
-                frame = {}
-
-                compileUi(fd, code_stream, indent=0, from_imports=from_imports)
-                pyc = compile(code_stream.getvalue(), "<string>", "exec")
-                exec(pyc, frame)
-
-                # Fetch the base_class and form class based on their type in the
-                # xml from designer
-                form_class = frame["Ui_%s" % form_class]
-                base_class = getattr(QtWidgets, widget_class)
-
-            return form_class, base_class
