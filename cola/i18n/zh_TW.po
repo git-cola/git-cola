@@ -30,43 +30,43 @@ msgstr "下個檔案"
 msgid "Previous File"
 msgstr "上個檔案"
 
-#: cola/app.py:441
+#: cola/app.py:447
 #, python-format
 msgid "fatal: \"%s\" is not a directory.  Please specify a correct --repo <path>."
 msgstr "致命錯誤：「%s」並不是個目錄。請指定一個正確的 --repo 〈路徑〉。"
 
-#: cola/app.py:589
+#: cola/app.py:600
 #, python-format
 msgid "%(app_name)s is already running"
 msgstr ""
 
-#: cola/app.py:590
+#: cola/app.py:601
 #, python-format
 msgid "%(app_name)s is already running in %(dirname)s (--single-instance)."
 msgstr ""
 
-#: cola/app.py:740 cola/cmds.py:2699
+#: cola/app.py:751 cola/cmds.py:2699
 msgid "Error Opening Repository"
 msgstr ""
 
-#: cola/app.py:748 cola/widgets/startup.py:266
+#: cola/app.py:759 cola/widgets/startup.py:266
 msgid "Repository Not Found"
 msgstr "找不到版控庫"
 
-#: cola/app.py:749 cola/widgets/bookmarks.py:484
+#: cola/app.py:760 cola/widgets/bookmarks.py:484
 #, python-format
 msgid "%s is not a Git repository."
 msgstr "%s 不是一個 Git 版控庫。"
 
-#: cola/app.py:750
+#: cola/app.py:761
 msgid "Create a new repository at that location?"
 msgstr ""
 
-#: cola/app.py:751
+#: cola/app.py:762
 msgid "Create"
 msgstr ""
 
-#: cola/app.py:753 cola/guicmds.py:118
+#: cola/app.py:764 cola/guicmds.py:118
 msgid "Error Creating Repository"
 msgstr "無法建立新的版控庫"
 
@@ -515,7 +515,7 @@ msgstr "要將「%s」版控庫從最近使用的版控庫清單中移除嗎？"
 msgid "%s will be removed from your recent repositories."
 msgstr "「%s」版控庫將從您最近使用的版控庫中移除。"
 
-#: cola/cmds.py:1584 cola/widgets/diff.py:2514 cola/widgets/diff.py:2529
+#: cola/cmds.py:1584 cola/widgets/diff.py:2538 cola/widgets/diff.py:2553
 #: cola/widgets/prefs.py:684 cola/widgets/startup.py:55
 #: cola/widgets/startup.py:269 cola/widgets/startup.py:382
 #: cola/widgets/status.py:1465
@@ -778,7 +778,7 @@ msgid ""
 "These changes are undoable."
 msgstr ""
 
-#: cola/cmds.py:3288 cola/widgets/diff.py:1896
+#: cola/cmds.py:3288 cola/widgets/diff.py:1920
 msgid "Revert the uncommitted changes?"
 msgstr "要撤銷尚未提交至版控庫的內容變更嗎？"
 
@@ -842,7 +842,7 @@ msgstr "將合併衝突移入新修訂版準備區域"
 msgid "Skip"
 msgstr "跳過"
 
-#: cola/cmds.py:3593 cola/widgets/action.py:58 cola/widgets/diff.py:1830
+#: cola/cmds.py:3593 cola/widgets/action.py:58 cola/widgets/diff.py:1854
 msgid "Stage"
 msgstr "移動到新修訂版準備區域"
 
@@ -925,7 +925,7 @@ msgstr "標籤已建立"
 msgid "Created a new tag named \"%s\""
 msgstr "建立了一個名為「%s」的新標籤"
 
-#: cola/cmds.py:3918 cola/widgets/action.py:61 cola/widgets/diff.py:1827
+#: cola/cmds.py:3918 cola/widgets/action.py:61 cola/widgets/diff.py:1851
 #: cola/widgets/main.py:198
 msgid "Unstage"
 msgstr "移出新修訂版準備區域"
@@ -1149,7 +1149,7 @@ msgstr "匯出修正檔"
 msgid "Diff Against Commit"
 msgstr ""
 
-#: cola/guicmds.py:202 cola/widgets/dag.py:1520 cola/widgets/diff.py:1311
+#: cola/guicmds.py:202 cola/widgets/dag.py:1520 cola/widgets/diff.py:1335
 #: cola/widgets/main.py:167 cola/widgets/main.py:902
 msgid "Diff"
 msgstr "內容差異"
@@ -1360,7 +1360,7 @@ msgid "Summary"
 msgstr "總結"
 
 #: cola/sequenceeditor.py:415 cola/widgets/dag.py:613 cola/widgets/dag.py:1487
-#: cola/widgets/diff.py:2088 cola/widgets/main.py:832
+#: cola/widgets/diff.py:2112 cola/widgets/main.py:832
 msgid "Copy Commit"
 msgstr "複製 Commit 雜湊"
 
@@ -2072,8 +2072,8 @@ msgstr "要覆寫「%s」嗎？"
 msgid "Overwrite"
 msgstr "覆寫"
 
-#: cola/widgets/bookmarks.py:73 cola/widgets/diff.py:2510
-#: cola/widgets/diff.py:2524 cola/widgets/gitignore.py:63
+#: cola/widgets/bookmarks.py:73 cola/widgets/diff.py:2534
+#: cola/widgets/diff.py:2548 cola/widgets/gitignore.py:63
 #: cola/widgets/prefs.py:678 cola/widgets/status.py:1464
 msgid "Add"
 msgstr "新增"
@@ -2656,7 +2656,7 @@ msgstr "檔案變化"
 msgid "No differences"
 msgstr ""
 
-#: cola/widgets/compare.py:181 cola/widgets/diff.py:796
+#: cola/widgets/compare.py:181 cola/widgets/diff.py:820
 msgid "Loading..."
 msgstr "正在載入……"
 
@@ -2835,7 +2835,7 @@ msgstr ""
 msgid "Trace Evolution of Line Range..."
 msgstr ""
 
-#: cola/widgets/dag.py:622 cola/widgets/diff.py:2081
+#: cola/widgets/dag.py:622 cola/widgets/diff.py:2105
 msgid "Copy Commit (Short)"
 msgstr ""
 
@@ -2872,7 +2872,7 @@ msgid "Go Down"
 msgstr "往下移動"
 
 #: cola/widgets/dag.py:1180 cola/widgets/dag.py:1439 cola/widgets/dag.py:2475
-#: cola/widgets/diff.py:1315
+#: cola/widgets/diff.py:1339
 msgid "Zoom to Fit"
 msgstr "縮放以符合視窗大小"
 
@@ -2945,298 +2945,298 @@ msgstr "選擇子節點"
 msgid "Select Newest Child"
 msgstr "選取最新的子節點"
 
-#: cola/widgets/diff_intraline.py:220
+#: cola/widgets/diff_intraline.py:270
 msgid "Off (Line-level only)"
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:223
+#: cola/widgets/diff_intraline.py:273
 msgid ""
 "Line-level only\n"
 "\n"
 "Disable intra-line highlighting and show line-level diff coloring only."
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:232
+#: cola/widgets/diff_intraline.py:282
 msgid "Char (Same index)"
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:235
+#: cola/widgets/diff_intraline.py:285
 msgid ""
 "Character (Same index)\n"
 "\n"
 "Same-index pairing strategy with character-level highlighting."
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:244
+#: cola/widgets/diff_intraline.py:294
 msgid "Word (Same index)"
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:247
+#: cola/widgets/diff_intraline.py:297
 msgid ""
 "Word (Same index)\n"
 "\n"
 "Same-index pairing strategy with word-level highlighting."
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:256
+#: cola/widgets/diff_intraline.py:306
 msgid "Char (Nearby greedy)"
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:259
+#: cola/widgets/diff_intraline.py:309
 msgid ""
 "Character (Nearby greedy)\n"
 "\n"
 "Nearby greedy pairing strategy with character-level highlighting."
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:268
+#: cola/widgets/diff_intraline.py:318
 msgid "Word (Nearby greedy)"
 msgstr ""
 
-#: cola/widgets/diff_intraline.py:271
+#: cola/widgets/diff_intraline.py:321
 msgid ""
 "Word (Nearby greedy)\n"
 "\n"
 "Nearby greedy pairing strategy with word-level highlighting."
 msgstr ""
 
-#: cola/widgets/diff.py:288
+#: cola/widgets/diff.py:312
 msgid "Copy Diff"
 msgstr ""
 
-#: cola/widgets/diff.py:788 cola/widgets/diff.py:2388
+#: cola/widgets/diff.py:812 cola/widgets/diff.py:2412
 msgid "Search in Diff"
 msgstr "在內容差異中搜尋"
 
-#: cola/widgets/diff.py:1254
+#: cola/widgets/diff.py:1278
 msgid "Ignore changes in whitespace at EOL"
 msgstr "忽略行結尾處空白的變更"
 
-#: cola/widgets/diff.py:1257
+#: cola/widgets/diff.py:1281
 msgid "Ignore changes in amount of whitespace"
 msgstr "忽略空白數量的變更"
 
-#: cola/widgets/diff.py:1259
+#: cola/widgets/diff.py:1283
 msgid "Ignore all whitespace"
 msgstr "忽略所有的空白"
 
-#: cola/widgets/diff.py:1261
+#: cola/widgets/diff.py:1285
 msgid "Show whole surrounding functions of changes"
 msgstr "秀出整個包含變更的函式內容"
 
-#: cola/widgets/diff.py:1264
+#: cola/widgets/diff.py:1288
 msgid "Show line numbers"
 msgstr "顯示行號"
 
-#: cola/widgets/diff.py:1266
+#: cola/widgets/diff.py:1290
 msgid "Show filenames"
 msgstr "顯示檔案名稱"
 
-#: cola/widgets/diff.py:1268
+#: cola/widgets/diff.py:1292
 msgid "Enable word wrapping"
 msgstr ""
 
-#: cola/widgets/diff.py:1271
+#: cola/widgets/diff.py:1295
 msgid "Maximum diff size in megabytes (MB)"
 msgstr ""
 
-#: cola/widgets/diff.py:1278
+#: cola/widgets/diff.py:1302
 msgid "The maximum diff size in megabytes (MB)"
 msgstr ""
 
-#: cola/widgets/diff.py:1281
+#: cola/widgets/diff.py:1305
 msgid "Unlimited"
 msgstr ""
 
-#: cola/widgets/diff.py:1302 cola/widgets/diff.py:1385
+#: cola/widgets/diff.py:1326 cola/widgets/diff.py:1409
 msgid "Diff Options"
 msgstr "內容差異選項"
 
-#: cola/widgets/diff.py:1306
+#: cola/widgets/diff.py:1330
 msgid "Toggle image diff"
 msgstr ""
 
-#: cola/widgets/diff.py:1311
+#: cola/widgets/diff.py:1335
 msgid "Side by side"
 msgstr "並列檢視"
 
-#: cola/widgets/diff.py:1311
+#: cola/widgets/diff.py:1335
 msgid "XOR"
 msgstr "互斥或(XOR)"
 
-#: cola/widgets/diff.py:1311
+#: cola/widgets/diff.py:1335
 msgid "Pixel XOR"
 msgstr "像素互斥或(XOR)"
 
-#: cola/widgets/diff.py:1316
+#: cola/widgets/diff.py:1340
 msgid "25%"
 msgstr "25%"
 
-#: cola/widgets/diff.py:1317
+#: cola/widgets/diff.py:1341
 msgid "50%"
 msgstr "50%"
 
-#: cola/widgets/diff.py:1318
+#: cola/widgets/diff.py:1342
 msgid "100%"
 msgstr "100%"
 
-#: cola/widgets/diff.py:1319
+#: cola/widgets/diff.py:1343
 msgid "200%"
 msgstr "200%"
 
-#: cola/widgets/diff.py:1320
+#: cola/widgets/diff.py:1344
 msgid "400%"
 msgstr "400%"
 
-#: cola/widgets/diff.py:1321
+#: cola/widgets/diff.py:1345
 msgid "800%"
 msgstr "800%"
 
-#: cola/widgets/diff.py:1331
+#: cola/widgets/diff.py:1355
 msgid "Intra-line diff mode"
 msgstr ""
 
-#: cola/widgets/diff.py:1377
+#: cola/widgets/diff.py:1401
 msgid "Enable intra-line diff timing log"
 msgstr ""
 
-#: cola/widgets/diff.py:1519
+#: cola/widgets/diff.py:1543
 msgid "Select a file to view its diff"
 msgstr ""
 
-#: cola/widgets/diff.py:1529 cola/widgets/diff.py:2519 cola/widgets/stash.py:62
+#: cola/widgets/diff.py:1553 cola/widgets/diff.py:2543 cola/widgets/stash.py:62
 #: cola/widgets/stash.py:161 cola/widgets/toolbar.py:333
 msgid "Apply"
 msgstr "套用"
 
-#: cola/widgets/diff.py:1538 cola/widgets/diff.py:1885
+#: cola/widgets/diff.py:1562 cola/widgets/diff.py:1909
 msgid "Revert Selected Lines"
 msgstr "撤銷選取行的內容變更"
 
-#: cola/widgets/diff.py:1558
+#: cola/widgets/diff.py:1582
 msgid "Edit and Apply"
 msgstr ""
 
-#: cola/widgets/diff.py:1565
+#: cola/widgets/diff.py:1589
 msgid "Edit and Revert"
 msgstr ""
 
-#: cola/widgets/diff.py:1671
+#: cola/widgets/diff.py:1695
 msgid "Unstage Selected Lines"
 msgstr "將被選取的行移出新修訂版準備區域"
 
-#: cola/widgets/diff.py:1673
+#: cola/widgets/diff.py:1697
 msgid "Unstage Diff Hunk"
 msgstr "將此內容差異區塊移出新修訂版準備區域"
 
-#: cola/widgets/diff.py:1702 cola/widgets/diff.py:1764
+#: cola/widgets/diff.py:1726 cola/widgets/diff.py:1788
 #: cola/widgets/status.py:893 cola/widgets/status.py:996
 msgid "Launch git-cola"
 msgstr "啟動 git-cola"
 
-#: cola/widgets/diff.py:1708
+#: cola/widgets/diff.py:1732
 msgid "Stage Selected Lines"
 msgstr "將選取的行移入新修訂版準備區域(&S)"
 
-#: cola/widgets/diff.py:1709
+#: cola/widgets/diff.py:1733
 msgid "Edit Selected Lines to Stage..."
 msgstr ""
 
-#: cola/widgets/diff.py:1710
+#: cola/widgets/diff.py:1734
 msgid "Revert Selected Lines..."
 msgstr "撤銷選取行的內容變更……"
 
-#: cola/widgets/diff.py:1711
+#: cola/widgets/diff.py:1735
 msgid "Edit Selected Lines to Revert..."
 msgstr ""
 
-#: cola/widgets/diff.py:1713
+#: cola/widgets/diff.py:1737
 msgid "Stage Diff Hunk"
 msgstr "將此內容差異區塊移入新修訂版準備區域"
 
-#: cola/widgets/diff.py:1714
+#: cola/widgets/diff.py:1738
 msgid "Edit Diff Hunk to Stage..."
 msgstr ""
 
-#: cola/widgets/diff.py:1715
+#: cola/widgets/diff.py:1739
 msgid "Revert Diff Hunk..."
 msgstr "撤銷此內容差異區塊的內容變更……"
 
-#: cola/widgets/diff.py:1716
+#: cola/widgets/diff.py:1740
 msgid "Edit Diff Hunk to Revert..."
 msgstr ""
 
-#: cola/widgets/diff.py:1780
+#: cola/widgets/diff.py:1804
 msgid "Edit Selected Lines to Unstage..."
 msgstr ""
 
-#: cola/widgets/diff.py:1782
+#: cola/widgets/diff.py:1806
 msgid "Edit Diff Hunk to Unstage..."
 msgstr ""
 
-#: cola/widgets/diff.py:1884
+#: cola/widgets/diff.py:1908
 msgid "Revert Selected Lines?"
 msgstr "要撤銷選取行的內容變更嗎？"
 
-#: cola/widgets/diff.py:1887
+#: cola/widgets/diff.py:1911
 msgid "Revert Diff Hunk?"
 msgstr "要撤銷選取內容差異區塊的內容變更嗎？"
 
-#: cola/widgets/diff.py:1888
+#: cola/widgets/diff.py:1912
 msgid "Revert Diff Hunk"
 msgstr "撤銷選取內容差異區塊的內容變更"
 
-#: cola/widgets/diff.py:1893
+#: cola/widgets/diff.py:1917
 msgid ""
 "This operation drops uncommitted changes.\n"
 "These changes are undoable."
 msgstr ""
 
-#: cola/widgets/diff.py:1954 cola/widgets/main.py:752
+#: cola/widgets/diff.py:1978 cola/widgets/main.py:752
 msgid "Patches"
 msgstr "修正檔"
 
-#: cola/widgets/diff.py:1958
+#: cola/widgets/diff.py:1982
 msgid "Export Patch"
 msgstr "匯出修正檔"
 
-#: cola/widgets/diff.py:1965
+#: cola/widgets/diff.py:1989
 msgid "Append Patch"
 msgstr ""
 
-#: cola/widgets/diff.py:1982
+#: cola/widgets/diff.py:2006
 msgid "Choose Patch..."
 msgstr ""
 
-#: cola/widgets/diff.py:2034
+#: cola/widgets/diff.py:2058
 msgid "Append Patch..."
 msgstr ""
 
-#: cola/widgets/diff.py:2063
+#: cola/widgets/diff.py:2087
 msgid "Error writing patch"
 msgstr ""
 
-#: cola/widgets/diff.py:2077
+#: cola/widgets/diff.py:2101
 msgid "Click to Copy"
 msgstr ""
 
-#: cola/widgets/diff.py:2133 cola/widgets/stash.py:173
+#: cola/widgets/diff.py:2157 cola/widgets/stash.py:173
 msgid "Copy Name"
 msgstr ""
 
-#: cola/widgets/diff.py:2139
+#: cola/widgets/diff.py:2163
 msgid "Copy Email"
 msgstr ""
 
-#: cola/widgets/diff.py:2144
+#: cola/widgets/diff.py:2168
 msgid "Send Email"
 msgstr ""
 
-#: cola/widgets/diff.py:2483
+#: cola/widgets/diff.py:2507
 msgid "Apply Patches"
 msgstr "套用修正"
 
-#: cola/widgets/diff.py:2494
+#: cola/widgets/diff.py:2518
 msgid ""
 "\n"
 "            <p>\n"
@@ -3252,15 +3252,15 @@ msgstr ""
 "            </p>\n"
 "            "
 
-#: cola/widgets/diff.py:2510
+#: cola/widgets/diff.py:2534
 msgid "Add patches (+)"
 msgstr "加入修正檔 (+)"
 
-#: cola/widgets/diff.py:2516 cola/widgets/prefs.py:686
+#: cola/widgets/diff.py:2540 cola/widgets/prefs.py:686
 msgid "Remove selected (Delete)"
 msgstr "移除被選取的項目（刪除）"
 
-#: cola/widgets/diff.py:2582
+#: cola/widgets/diff.py:2606
 msgid "Select patch file(s)..."
 msgstr "選擇修正檔……"
 

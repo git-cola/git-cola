@@ -26,43 +26,43 @@ msgstr "File successivo"
 msgid "Previous File"
 msgstr "File precedente"
 
-#: cola/app.py:441
+#: cola/app.py:447
 #, python-format
 msgid "fatal: \"%s\" is not a directory.  Please specify a correct --repo <path>."
 msgstr "errore fatale: «%s» non è una cartella. Specifica un percorso corretto con --repo <percorso>"
 
-#: cola/app.py:589
+#: cola/app.py:600
 #, python-format
 msgid "%(app_name)s is already running"
 msgstr "%(app_name)s è già in esecuzione"
 
-#: cola/app.py:590
+#: cola/app.py:601
 #, python-format
 msgid "%(app_name)s is already running in %(dirname)s (--single-instance)."
 msgstr "%(app_name)s è già in esecuzione in %(dirname)s (--single-instance)."
 
-#: cola/app.py:740 cola/cmds.py:2699
+#: cola/app.py:751 cola/cmds.py:2699
 msgid "Error Opening Repository"
 msgstr "Errore nell'apertura del repository"
 
-#: cola/app.py:748 cola/widgets/startup.py:266
+#: cola/app.py:759 cola/widgets/startup.py:266
 msgid "Repository Not Found"
 msgstr "Repository non trovato"
 
-#: cola/app.py:749 cola/widgets/bookmarks.py:484
+#: cola/app.py:760 cola/widgets/bookmarks.py:484
 #, python-format
 msgid "%s is not a Git repository."
 msgstr "%s non è un repository Git."
 
-#: cola/app.py:750
+#: cola/app.py:761
 msgid "Create a new repository at that location?"
 msgstr "Creare un nuovo repository in questa posizione?"
 
-#: cola/app.py:751
+#: cola/app.py:762
 msgid "Create"
 msgstr "Crea"
 
-#: cola/app.py:753 cola/guicmds.py:118
+#: cola/app.py:764 cola/guicmds.py:118
 msgid "Error Creating Repository"
 msgstr "Errore nella creazione del repository"
 
@@ -522,7 +522,7 @@ msgstr "Rimuovere %s dall'elenco dei recenti?"
 msgid "%s will be removed from your recent repositories."
 msgstr "%s verrà rimosso dai repository recenti."
 
-#: cola/cmds.py:1584 cola/widgets/diff.py:2514 cola/widgets/diff.py:2529
+#: cola/cmds.py:1584 cola/widgets/diff.py:2538 cola/widgets/diff.py:2553
 #: cola/widgets/prefs.py:684 cola/widgets/startup.py:55
 #: cola/widgets/startup.py:269 cola/widgets/startup.py:382
 #: cola/widgets/status.py:1465
@@ -795,7 +795,7 @@ msgstr ""
 "Questa operazione rimuove le modifiche non registrate nel commit dai file selezionati.\n"
 "Queste modifiche possono essere annullate."
 
-#: cola/cmds.py:3288 cola/widgets/diff.py:1896
+#: cola/cmds.py:3288 cola/widgets/diff.py:1920
 msgid "Revert the uncommitted changes?"
 msgstr "Annullare le modifiche non registrate nel commit?"
 
@@ -859,7 +859,7 @@ msgstr "Metti i conflitti in stage"
 msgid "Skip"
 msgstr "Salta"
 
-#: cola/cmds.py:3593 cola/widgets/action.py:58 cola/widgets/diff.py:1830
+#: cola/cmds.py:3593 cola/widgets/action.py:58 cola/widgets/diff.py:1854
 msgid "Stage"
 msgstr "Metti in stage"
 
@@ -942,7 +942,7 @@ msgstr "Tag creato"
 msgid "Created a new tag named \"%s\""
 msgstr "È stato creato un nuovo ramo chiamato «%s»"
 
-#: cola/cmds.py:3918 cola/widgets/action.py:61 cola/widgets/diff.py:1827
+#: cola/cmds.py:3918 cola/widgets/action.py:61 cola/widgets/diff.py:1851
 #: cola/widgets/main.py:198
 msgid "Unstage"
 msgstr "Togli da stage"
@@ -1161,7 +1161,7 @@ msgstr "Esporta patch"
 msgid "Diff Against Commit"
 msgstr "Confronta con un commit"
 
-#: cola/guicmds.py:202 cola/widgets/dag.py:1520 cola/widgets/diff.py:1311
+#: cola/guicmds.py:202 cola/widgets/dag.py:1520 cola/widgets/diff.py:1335
 #: cola/widgets/main.py:167 cola/widgets/main.py:902
 msgid "Diff"
 msgstr "Differenze"
@@ -1370,7 +1370,7 @@ msgid "Summary"
 msgstr "Riepilogo"
 
 #: cola/sequenceeditor.py:415 cola/widgets/dag.py:613 cola/widgets/dag.py:1487
-#: cola/widgets/diff.py:2088 cola/widgets/main.py:832
+#: cola/widgets/diff.py:2112 cola/widgets/main.py:832
 msgid "Copy Commit"
 msgstr "Copia commit"
 
@@ -2082,8 +2082,8 @@ msgstr "Sovrascrivere «%s»?"
 msgid "Overwrite"
 msgstr "Sovrascrivi"
 
-#: cola/widgets/bookmarks.py:73 cola/widgets/diff.py:2510
-#: cola/widgets/diff.py:2524 cola/widgets/gitignore.py:63
+#: cola/widgets/bookmarks.py:73 cola/widgets/diff.py:2534
+#: cola/widgets/diff.py:2548 cola/widgets/gitignore.py:63
 #: cola/widgets/prefs.py:678 cola/widgets/status.py:1464
 msgid "Add"
 msgstr "Aggiungi"
@@ -2667,7 +2667,7 @@ msgstr "Differenze tra i file"
 msgid "No differences"
 msgstr ""
 
-#: cola/widgets/compare.py:181 cola/widgets/diff.py:796
+#: cola/widgets/compare.py:181 cola/widgets/diff.py:820
 msgid "Loading..."
 msgstr "Caricamento..."
 
@@ -2846,7 +2846,7 @@ msgstr "Recupera il file dal commit genitore..."
 msgid "Trace Evolution of Line Range..."
 msgstr "Traccia l'evoluzione dell'intervallo di righe..."
 
-#: cola/widgets/dag.py:622 cola/widgets/diff.py:2081
+#: cola/widgets/dag.py:622 cola/widgets/diff.py:2105
 msgid "Copy Commit (Short)"
 msgstr "Copia commit (formato breve)"
 
@@ -2883,7 +2883,7 @@ msgid "Go Down"
 msgstr "Vai giù"
 
 #: cola/widgets/dag.py:1180 cola/widgets/dag.py:1439 cola/widgets/dag.py:2475
-#: cola/widgets/diff.py:1315
+#: cola/widgets/diff.py:1339
 msgid "Zoom to Fit"
 msgstr "Ingrandimento adattativo"
 
@@ -2956,11 +2956,11 @@ msgstr "Seleziona il figlio"
 msgid "Select Newest Child"
 msgstr "Seleziona il figlio più vicino"
 
-#: cola/widgets/diff_intraline.py:220
+#: cola/widgets/diff_intraline.py:270
 msgid "Off (Line-level only)"
 msgstr "Disattivo (solo all'interno delle righe)"
 
-#: cola/widgets/diff_intraline.py:223
+#: cola/widgets/diff_intraline.py:273
 msgid ""
 "Line-level only\n"
 "\n"
@@ -2970,11 +2970,11 @@ msgstr ""
 "\n"
 "Disattiva l'evidenziazione all'interno della riga e mostra solo la colorazione delle differenze a livello delle righe."
 
-#: cola/widgets/diff_intraline.py:232
+#: cola/widgets/diff_intraline.py:282
 msgid "Char (Same index)"
 msgstr "Carattere (stesso indice)"
 
-#: cola/widgets/diff_intraline.py:235
+#: cola/widgets/diff_intraline.py:285
 msgid ""
 "Character (Same index)\n"
 "\n"
@@ -2984,11 +2984,11 @@ msgstr ""
 "\n"
 "Strategia di abbinamento per indice con evidenziazione a livello di carattere."
 
-#: cola/widgets/diff_intraline.py:244
+#: cola/widgets/diff_intraline.py:294
 msgid "Word (Same index)"
 msgstr "Parola (stesso indice)"
 
-#: cola/widgets/diff_intraline.py:247
+#: cola/widgets/diff_intraline.py:297
 msgid ""
 "Word (Same index)\n"
 "\n"
@@ -2998,11 +2998,11 @@ msgstr ""
 "\n"
 "Strategia di abbinamento per indice con evidenziazione a livello di parola."
 
-#: cola/widgets/diff_intraline.py:256
+#: cola/widgets/diff_intraline.py:306
 msgid "Char (Nearby greedy)"
 msgstr "Carattere (accoppiamento greedy locale)"
 
-#: cola/widgets/diff_intraline.py:259
+#: cola/widgets/diff_intraline.py:309
 msgid ""
 "Character (Nearby greedy)\n"
 "\n"
@@ -3012,11 +3012,11 @@ msgstr ""
 "\n"
 "Strategia di accoppiamento greedy locale con evidenziazione a livello di carattere."
 
-#: cola/widgets/diff_intraline.py:268
+#: cola/widgets/diff_intraline.py:318
 msgid "Word (Nearby greedy)"
 msgstr "Parola (accoppiamento greedy locale)"
 
-#: cola/widgets/diff_intraline.py:271
+#: cola/widgets/diff_intraline.py:321
 msgid ""
 "Word (Nearby greedy)\n"
 "\n"
@@ -3026,193 +3026,193 @@ msgstr ""
 "\n"
 "Strategia di accoppiamento greedy locale con evidenziazione a livello di parola."
 
-#: cola/widgets/diff.py:288
+#: cola/widgets/diff.py:312
 msgid "Copy Diff"
 msgstr "Copia differenza"
 
-#: cola/widgets/diff.py:788 cola/widgets/diff.py:2388
+#: cola/widgets/diff.py:812 cola/widgets/diff.py:2412
 msgid "Search in Diff"
 msgstr "Cerca nelle differenze"
 
-#: cola/widgets/diff.py:1254
+#: cola/widgets/diff.py:1278
 msgid "Ignore changes in whitespace at EOL"
 msgstr "Ignora le modifiche agli spazi bianchi alla fine della riga"
 
-#: cola/widgets/diff.py:1257
+#: cola/widgets/diff.py:1281
 msgid "Ignore changes in amount of whitespace"
 msgstr "Ignora le modifiche alla quantità di spazi bianchi"
 
-#: cola/widgets/diff.py:1259
+#: cola/widgets/diff.py:1283
 msgid "Ignore all whitespace"
 msgstr "Ignora tutti gli spazi bianchi"
 
-#: cola/widgets/diff.py:1261
+#: cola/widgets/diff.py:1285
 msgid "Show whole surrounding functions of changes"
 msgstr "Mostra le funzioni complete che contengono le modifiche"
 
-#: cola/widgets/diff.py:1264
+#: cola/widgets/diff.py:1288
 msgid "Show line numbers"
 msgstr "Mostra i numeri di riga"
 
-#: cola/widgets/diff.py:1266
+#: cola/widgets/diff.py:1290
 msgid "Show filenames"
 msgstr "Mostra i nomi dei file"
 
-#: cola/widgets/diff.py:1268
+#: cola/widgets/diff.py:1292
 msgid "Enable word wrapping"
 msgstr "Abilita il ritorno a capo automatico"
 
-#: cola/widgets/diff.py:1271
+#: cola/widgets/diff.py:1295
 msgid "Maximum diff size in megabytes (MB)"
 msgstr "Dimensione massima della differenza (MB)"
 
-#: cola/widgets/diff.py:1278
+#: cola/widgets/diff.py:1302
 msgid "The maximum diff size in megabytes (MB)"
 msgstr "La dimensione massima della differenza in megabyte (MB)"
 
-#: cola/widgets/diff.py:1281
+#: cola/widgets/diff.py:1305
 msgid "Unlimited"
 msgstr "Senza limite"
 
-#: cola/widgets/diff.py:1302 cola/widgets/diff.py:1385
+#: cola/widgets/diff.py:1326 cola/widgets/diff.py:1409
 msgid "Diff Options"
 msgstr "Opzioni di confronto"
 
-#: cola/widgets/diff.py:1306
+#: cola/widgets/diff.py:1330
 msgid "Toggle image diff"
 msgstr "Attiva/disattiva il confronto delle immagini"
 
-#: cola/widgets/diff.py:1311
+#: cola/widgets/diff.py:1335
 msgid "Side by side"
 msgstr "Fianco a fianco"
 
-#: cola/widgets/diff.py:1311
+#: cola/widgets/diff.py:1335
 msgid "XOR"
 msgstr "XOR"
 
-#: cola/widgets/diff.py:1311
+#: cola/widgets/diff.py:1335
 msgid "Pixel XOR"
 msgstr "XOR dei pixel"
 
-#: cola/widgets/diff.py:1316
+#: cola/widgets/diff.py:1340
 msgid "25%"
 msgstr "25%"
 
-#: cola/widgets/diff.py:1317
+#: cola/widgets/diff.py:1341
 msgid "50%"
 msgstr "50%"
 
-#: cola/widgets/diff.py:1318
+#: cola/widgets/diff.py:1342
 msgid "100%"
 msgstr "100%"
 
-#: cola/widgets/diff.py:1319
+#: cola/widgets/diff.py:1343
 msgid "200%"
 msgstr "200%"
 
-#: cola/widgets/diff.py:1320
+#: cola/widgets/diff.py:1344
 msgid "400%"
 msgstr "400%"
 
-#: cola/widgets/diff.py:1321
+#: cola/widgets/diff.py:1345
 msgid "800%"
 msgstr "800%"
 
-#: cola/widgets/diff.py:1331
+#: cola/widgets/diff.py:1355
 msgid "Intra-line diff mode"
 msgstr "Modalità differenze all'interno delle righe"
 
-#: cola/widgets/diff.py:1377
+#: cola/widgets/diff.py:1401
 msgid "Enable intra-line diff timing log"
 msgstr "Abilita il log dei tempi del confronto all'interno delle righe"
 
-#: cola/widgets/diff.py:1519
+#: cola/widgets/diff.py:1543
 msgid "Select a file to view its diff"
 msgstr "Seleziona un file per vedere le sue differenze"
 
-#: cola/widgets/diff.py:1529 cola/widgets/diff.py:2519 cola/widgets/stash.py:62
+#: cola/widgets/diff.py:1553 cola/widgets/diff.py:2543 cola/widgets/stash.py:62
 #: cola/widgets/stash.py:161 cola/widgets/toolbar.py:333
 msgid "Apply"
 msgstr "Applica"
 
-#: cola/widgets/diff.py:1538 cola/widgets/diff.py:1885
+#: cola/widgets/diff.py:1562 cola/widgets/diff.py:1909
 msgid "Revert Selected Lines"
 msgstr "Annulla le righe selezionate"
 
-#: cola/widgets/diff.py:1558
+#: cola/widgets/diff.py:1582
 msgid "Edit and Apply"
 msgstr "Modifica e applica"
 
-#: cola/widgets/diff.py:1565
+#: cola/widgets/diff.py:1589
 msgid "Edit and Revert"
 msgstr "Modifica e annulla"
 
-#: cola/widgets/diff.py:1671
+#: cola/widgets/diff.py:1695
 msgid "Unstage Selected Lines"
 msgstr "Togli da stage le righe selezionate"
 
-#: cola/widgets/diff.py:1673
+#: cola/widgets/diff.py:1697
 msgid "Unstage Diff Hunk"
 msgstr "Togli da stage la sezione di differenze"
 
-#: cola/widgets/diff.py:1702 cola/widgets/diff.py:1764
+#: cola/widgets/diff.py:1726 cola/widgets/diff.py:1788
 #: cola/widgets/status.py:893 cola/widgets/status.py:996
 msgid "Launch git-cola"
 msgstr "Avvia git-cola"
 
-#: cola/widgets/diff.py:1708
+#: cola/widgets/diff.py:1732
 msgid "Stage Selected Lines"
 msgstr "Metti in stage le righe selezionate"
 
-#: cola/widgets/diff.py:1709
+#: cola/widgets/diff.py:1733
 msgid "Edit Selected Lines to Stage..."
 msgstr "Modifica le righe selezionate da mettere in stage..."
 
-#: cola/widgets/diff.py:1710
+#: cola/widgets/diff.py:1734
 msgid "Revert Selected Lines..."
 msgstr "Annulla le righe selezionate..."
 
-#: cola/widgets/diff.py:1711
+#: cola/widgets/diff.py:1735
 msgid "Edit Selected Lines to Revert..."
 msgstr "Modifica le righe selezionate da annullare..."
 
-#: cola/widgets/diff.py:1713
+#: cola/widgets/diff.py:1737
 msgid "Stage Diff Hunk"
 msgstr "Metti in stage questa sezione delle differenze"
 
-#: cola/widgets/diff.py:1714
+#: cola/widgets/diff.py:1738
 msgid "Edit Diff Hunk to Stage..."
 msgstr "Modifica la sezione di differenze per metterlo in stage..."
 
-#: cola/widgets/diff.py:1715
+#: cola/widgets/diff.py:1739
 msgid "Revert Diff Hunk..."
 msgstr "Annulla questa sezione delle differenze..."
 
-#: cola/widgets/diff.py:1716
+#: cola/widgets/diff.py:1740
 msgid "Edit Diff Hunk to Revert..."
 msgstr "Modifica la sezione di differenze da annullare..."
 
-#: cola/widgets/diff.py:1780
+#: cola/widgets/diff.py:1804
 msgid "Edit Selected Lines to Unstage..."
 msgstr "Modifica le righe selezionate per toglierle da stage..."
 
-#: cola/widgets/diff.py:1782
+#: cola/widgets/diff.py:1806
 msgid "Edit Diff Hunk to Unstage..."
 msgstr "Modifica la sezione di differenze per toglierla da stage..."
 
-#: cola/widgets/diff.py:1884
+#: cola/widgets/diff.py:1908
 msgid "Revert Selected Lines?"
 msgstr "Annullare le righe selezionate?"
 
-#: cola/widgets/diff.py:1887
+#: cola/widgets/diff.py:1911
 msgid "Revert Diff Hunk?"
 msgstr "Annullare questa sezione delle differenze?"
 
-#: cola/widgets/diff.py:1888
+#: cola/widgets/diff.py:1912
 msgid "Revert Diff Hunk"
 msgstr "Annulla questa sezione delle differenze"
 
-#: cola/widgets/diff.py:1893
+#: cola/widgets/diff.py:1917
 msgid ""
 "This operation drops uncommitted changes.\n"
 "These changes are undoable."
@@ -3220,51 +3220,51 @@ msgstr ""
 "Questa operazione elimina le modifiche non registrate nel commit.\n"
 "Queste modifiche possono essere annullate."
 
-#: cola/widgets/diff.py:1954 cola/widgets/main.py:752
+#: cola/widgets/diff.py:1978 cola/widgets/main.py:752
 msgid "Patches"
 msgstr "Patch"
 
-#: cola/widgets/diff.py:1958
+#: cola/widgets/diff.py:1982
 msgid "Export Patch"
 msgstr "Esporta patch"
 
-#: cola/widgets/diff.py:1965
+#: cola/widgets/diff.py:1989
 msgid "Append Patch"
 msgstr "Aggiungi patch"
 
-#: cola/widgets/diff.py:1982
+#: cola/widgets/diff.py:2006
 msgid "Choose Patch..."
 msgstr "Scegli patch..."
 
-#: cola/widgets/diff.py:2034
+#: cola/widgets/diff.py:2058
 msgid "Append Patch..."
 msgstr "Aggiungi patch..."
 
-#: cola/widgets/diff.py:2063
+#: cola/widgets/diff.py:2087
 msgid "Error writing patch"
 msgstr "Errore nella scrittura della patch"
 
-#: cola/widgets/diff.py:2077
+#: cola/widgets/diff.py:2101
 msgid "Click to Copy"
 msgstr "Fai clic per copiare"
 
-#: cola/widgets/diff.py:2133 cola/widgets/stash.py:173
+#: cola/widgets/diff.py:2157 cola/widgets/stash.py:173
 msgid "Copy Name"
 msgstr "Copia nome"
 
-#: cola/widgets/diff.py:2139
+#: cola/widgets/diff.py:2163
 msgid "Copy Email"
 msgstr "Copia email"
 
-#: cola/widgets/diff.py:2144
+#: cola/widgets/diff.py:2168
 msgid "Send Email"
 msgstr "Invia email"
 
-#: cola/widgets/diff.py:2483
+#: cola/widgets/diff.py:2507
 msgid "Apply Patches"
 msgstr "Applica patch"
 
-#: cola/widgets/diff.py:2494
+#: cola/widgets/diff.py:2518
 msgid ""
 "\n"
 "            <p>\n"
@@ -3280,15 +3280,15 @@ msgstr ""
 "            </p>\n"
 "            "
 
-#: cola/widgets/diff.py:2510
+#: cola/widgets/diff.py:2534
 msgid "Add patches (+)"
 msgstr "Aggiungi patch (+)"
 
-#: cola/widgets/diff.py:2516 cola/widgets/prefs.py:686
+#: cola/widgets/diff.py:2540 cola/widgets/prefs.py:686
 msgid "Remove selected (Delete)"
 msgstr "Rimuovi selezionato (elimina)"
 
-#: cola/widgets/diff.py:2582
+#: cola/widgets/diff.py:2606
 msgid "Select patch file(s)..."
 msgstr "Seleziona i file di patch..."
 
