@@ -40,6 +40,69 @@ def digits(number: int) -> int:
     return result
 
 
+def _reverse_content_lines(content_lines: list[str]) -> list[str]:
+    """Reverse diff content so that it can be reverse-applied.
+
+    Normally in a diff, deletions come before additions.  In order to preserve
+    this property in reverse patches, when this function encounters a deletion
+    line and switches it to addition, it appends the line to the pending_additions
+    list, while additions that get switched to deletions are appended directly to
+    the content_lines list.  Each time a context line is encountered, any pending
+    additions are then appended to the content_lines list immediately before the
+    context line and the pending_additions list is cleared.
+    """
+    new_content_lines: list[str] = []
+    pending_additions: list[str] = []
+    line_type: str | None = None
+    for line in content_lines:
+        prev_line_type = line_type
+        line_type: str | None = line[:1]
+        if line_type == DIFF_ADDITION:
+            new_content_lines.append(DIFF_DELETION + line[1:])
+        elif line_type == DIFF_DELETION:
+            pending_additions.append(DIFF_ADDITION + line[1:])
+        elif line_type == DIFF_NO_NEWLINE:
+            if prev_line_type == DIFF_DELETION:
+                # Previous line was a deletion that was switched to an
+                # addition, so the "No newline" line goes with it.
+                pending_additions.append(line)
+            else:
+                new_content_lines.append(line)
+        else:
+            new_content_lines.extend(pending_additions)
+            new_content_lines.append(line)
+            pending_additions = []
+    new_content_lines.extend(pending_additions)
+    return new_content_lines
+
+
+def _fix_no_newline_markers(content_lines: list[str]) -> list[str]:
+    """Adjust diffs subsets that area adjacent to "No newline at end of file" markers
+
+    When only a part of a hunk is selected then the last line of the old file
+    can end up in the middle of the new file. That line needs a newline,
+    otherwise "git apply" joins it with the line that comes after it.
+    """
+    new_content_lines: list[str] = []
+    for idx, line in enumerate(content_lines):
+        if line[:1] == DIFF_NO_NEWLINE and any(
+            next_line[:1] in (DIFF_CONTEXT, DIFF_ADDITION)
+            for next_line in content_lines[idx + 1 :]
+        ):
+            prev_line = content_lines[idx - 1]
+            prev_line_type = prev_line[:1]
+            if prev_line_type == DIFF_ADDITION:
+                continue
+            if prev_line_type == DIFF_CONTEXT:
+                # Replace the line with itself in order to add the newline.
+                new_content_lines[-1] = DIFF_DELETION + prev_line[1:]
+                new_content_lines.append(line)
+                new_content_lines.append(DIFF_ADDITION + prev_line[1:])
+                continue
+        new_content_lines.append(line)
+    return new_content_lines
+
+
 class LineCounter:
     """Keep track of a diff range's values"""
 
@@ -330,63 +393,6 @@ class Patch:
             hunk_last_line_idx += len(hunk.lines)
             yield hunk_first_line_idx, hunk_last_line_idx, hunk
 
-    @staticmethod
-    def _reverse_content_lines(content_lines: list[str]) -> list[str]:
-        # Normally in a diff, deletions come before additions.  In order to preserve
-        # this property in reverse patches, when this function encounters a deletion
-        # line and switches it to addition, it appends the line to the pending_additions
-        # list, while additions that get switched to deletions are appended directly to
-        # the content_lines list.  Each time a context line is encountered, any pending
-        # additions are then appended to the content_lines list immediately before the
-        # context line and the pending_additions list is cleared.
-        new_content_lines: list[str] = []
-        pending_additions: list[str] = []
-        line_type: str | None = None
-        for line in content_lines:
-            prev_line_type = line_type
-            line_type: str | None = line[:1]
-            if line_type == DIFF_ADDITION:
-                new_content_lines.append(DIFF_DELETION + line[1:])
-            elif line_type == DIFF_DELETION:
-                pending_additions.append(DIFF_ADDITION + line[1:])
-            elif line_type == DIFF_NO_NEWLINE:
-                if prev_line_type == DIFF_DELETION:
-                    # Previous line was a deletion that was switched to an
-                    # addition, so the "No newline" line goes with it.
-                    pending_additions.append(line)
-                else:
-                    new_content_lines.append(line)
-            else:
-                new_content_lines.extend(pending_additions)
-                new_content_lines.append(line)
-                pending_additions = []
-        new_content_lines.extend(pending_additions)
-        return new_content_lines
-
-    @staticmethod
-    def _fix_no_newline_markers(content_lines: list[str]) -> list[str]:
-        # When only a part of a hunk is selected then the last line of the old file
-        # can end up in the middle of the new file. That line needs a newline,
-        # otherwise "git apply" joins it with the line that comes after it.
-        new_content_lines: list[str] = []
-        for idx, line in enumerate(content_lines):
-            if line[:1] == DIFF_NO_NEWLINE and any(
-                next_line[:1] in (DIFF_CONTEXT, DIFF_ADDITION)
-                for next_line in content_lines[idx + 1 :]
-            ):
-                prev_line = content_lines[idx - 1]
-                prev_line_type = prev_line[:1]
-                if prev_line_type == DIFF_ADDITION:
-                    continue
-                if prev_line_type == DIFF_CONTEXT:
-                    # Replace the line with itself in order to add the newline.
-                    new_content_lines[-1] = DIFF_DELETION + prev_line[1:]
-                    new_content_lines.append(line)
-                    new_content_lines.append(DIFF_ADDITION + prev_line[1:])
-                    continue
-            new_content_lines.append(line)
-        return new_content_lines
-
     def extract_subset(
         self, first_line_idx: int, last_line_idx: int, *, reverse: bool = False
     ) -> Patch:
@@ -438,10 +444,10 @@ class Patch:
 
             if reverse:
                 old_start = hunk.new_start
-                content_lines = self._reverse_content_lines(content_lines)
+                content_lines = _reverse_content_lines(content_lines)
             else:
                 old_start = hunk.old_start
-            content_lines = self._fix_no_newline_markers(content_lines)
+            content_lines = _fix_no_newline_markers(content_lines)
             new_hunk = _DiffHunk(
                 old_start=old_start,
                 start_offset=start_offset,
@@ -461,7 +467,7 @@ class Patch:
             if line_idx <= hunk_last_line_idx:
                 if reverse:
                     old_start = hunk.new_start
-                    content_lines = self._reverse_content_lines(hunk.content_lines)
+                    content_lines = _reverse_content_lines(hunk.content_lines)
                 else:
                     old_start = hunk.old_start
                     content_lines = hunk.content_lines
