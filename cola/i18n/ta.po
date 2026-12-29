@@ -567,7 +567,7 @@ msgstr "தொலை கிளை நீக்கப்பட்டது"
 #: cola/cmds.py:1773
 #, python-format
 msgid "\"%(branch)s\" has been deleted from \"%(remote)s\"."
-msgstr "\"%(branch)s\" \"%(ரிமோட்)\" இலிருந்து நீக்கப்பட்டது."
+msgstr "\"%(branch)s\" \"%(remote)s\" இலிருந்து நீக்கப்பட்டது."
 
 #: cola/cmds.py:1781
 msgid "Error Deleting Remote Branch"
@@ -2289,7 +2289,7 @@ msgstr "கோப்பைச் சேமிப்பதில் பிழை"
 #: cola/widgets/browse.py:603
 #, python-format
 msgid "Saved \"%(filename)s\" from \"%(ref)s\" to \"%(destination)s\""
-msgstr "சேமிக்கப்பட்டது \"%(கோப்பு பெயர்\" \"%(refs\" இலிருந்து \"%(இலக்குகள்\""
+msgstr "சேமிக்கப்பட்டது \"%(filename)s\" \"%(ref)s\" இலிருந்து \"%(destination)s\""
 
 #: cola/widgets/browse.py:623
 #, python-format
@@ -4322,7 +4322,7 @@ msgstr "அனைத்தையும் சரக்கு"
 #: cola/widgets/remote.py:123
 #, python-format
 msgid "Pushed %(count)s / %(total)s remotes"
-msgstr "தள்ளப்பட்ட %(count)s / %(மொத்தம்) ரிமோட்கள்"
+msgstr "தள்ளப்பட்ட %(count)s / %(total)s ரிமோட்கள்"
 
 #: cola/widgets/remote.py:125
 #, python-format
@@ -4421,7 +4421,7 @@ msgid ""
 "Branch \"%(branch)s\" does not exist in \"%(remote)s\".\n"
 "A new remote branch will be published."
 msgstr ""
-"கிளை \"%(branch)s\" \"%(ரிமோட்)\" இல் இல்லை. \n"
+"கிளை \"%(branch)s\" \"%(remote)s\" இல் இல்லை. \n"
 "ஒரு புதிய தொலை கிளை வெளியிடப்படும்."
 
 #: cola/widgets/remote.py:821
@@ -4595,7 +4595,7 @@ msgstr "பட்டியல்"
 #: cola/widgets/startup.py:267
 #, python-format
 msgid "%s could not be opened. Remove from bookmarks?"
-msgstr "%களை திறக்க முடியவில்லை. புக்மார்க்குகளிலிருந்து நீக்கவா?"
+msgstr "%s ஐ திறக்க முடியவில்லை. புக்மார்க்குகளிலிருந்து நீக்கவா?"
 
 #: cola/widgets/stash.py:40
 msgid "Stash"
@@ -4802,9 +4802,9 @@ msgstr ""
 "%(abspath)s = முழுமையான கோப்பு பாதை \n"
 "%(dirname)s = உறவினர் அடைவு பாதை \n"
 "%(absdirname)s = முழுமையான அடைவு பாதை \n"
-"%(கோப்பு பெயர்) s = கோப்பு அடிப்படை பெயர் \n"
-"நீட்டிப்பு இல்லாமல் %(அடிப்படை பெயர்) s = கோப்பு அடிப்படை பெயர் \n"
-"%(filename)s = கோப்பு நீட்டிப்பு\n"
+"%(filename)s = கோப்பு அடிப்படை பெயர் \n"
+"நீட்டிப்பு இல்லாமல் %(basename)s = கோப்பு அடிப்படை பெயர் \n"
+"%(ext)s = கோப்பு நீட்டிப்பு\n"
 
 #: cola/widgets/status.py:1406
 msgid "Help - Custom Copy Actions"
