@@ -170,6 +170,7 @@ trees:
       achernet: "${gh-https}/achernet/git-cola.git"
       afradox: "${gh-https}/AFRADOX/git-cola.git"
       ahrirg: "${gh-https}/Ahrirg/git-cola.git"
+      ahugais: "${gh-https}/ahugais/git-cola.git"
       akhilsayshi: "${gh-https}/akhilsayshi/git-cola.git"
       andreasvonvogt: "${gh-https}/andreasvonvogt/git-cola.git"
       ardazeybek-dev: "${gh-https}/ardazeybek-dev/git-cola.git"
