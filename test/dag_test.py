@@ -4,6 +4,7 @@ from unittest.mock import patch
 import pytest
 
 from cola.models import dag
+from cola.widgets.dag import GraphView
 from cola.widgets.dag import _prepare_labels
 
 from .helper import app_context
@@ -202,3 +203,173 @@ def test_prepare_labels_two_groups_with_locals():
         ('remotes/origin/main', 'origin/main', 'origin/\u2026'),
         ('heads/main', 'main', None),
     ]
+
+
+def _make_commit(oid, parents=None, generation=None):
+    """Create a Commit node with linked parents and children for layout tests."""
+    commit = dag.Commit(None, oid=oid)
+    commit.parents = list(parents or [])
+    for parent in commit.parents:
+        parent.children.append(commit)
+    if generation is None:
+        if commit.parents:
+            commit.generation = max(p.generation for p in commit.parents) + 1
+        else:
+            commit.generation = 1
+    else:
+        commit.generation = generation
+    return commit
+
+
+def _run_layout(commits):
+    """Run GraphView.recompute_grid without constructing a QWidget."""
+    view = GraphView.__new__(GraphView)
+    view.commits = list(commits)
+    view.x_off = GraphView.x_off
+    view.recompute_grid()
+    return view
+
+
+def test_recompute_grid_keeps_side_branch_column_when_earlier_commit_merged():
+    # main: m0 -> m1 -> m2 (merge earlier d0 from devel)
+    # devel: m0 -> d0 -> d1 -> d2
+    m0 = _make_commit('m0')
+    m1 = _make_commit('m1', parents=[m0])
+    d0 = _make_commit('d0', parents=[m0])
+    d1 = _make_commit('d1', parents=[d0])
+    d2 = _make_commit('d2', parents=[d1])
+    m2 = _make_commit('m2', parents=[m1, d0])
+
+    _run_layout([m0, d0, m1, d1, d2, m2])
+
+    assert len({m0.column, m1.column, m2.column, d0.column, d1.column, d2.column}) == 2
+    assert m1.column == m2.column
+    assert d0.column == d1.column == d2.column
+    assert m1.column != d0.column
+    assert m0.column in (m1.column, d0.column)
+    assert m2.row > max(m1.row, d0.row)
+
+
+def test_recompute_grid_keeps_first_parent_column_when_shorter_branch_merges():
+    # devel (d0) has lower generation than main's pre-merge commit (m2)
+    m0 = _make_commit('m0')
+    m1 = _make_commit('m1', parents=[m0])
+    m2 = _make_commit('m2', parents=[m1])
+    d0 = _make_commit('d0', parents=[m0])
+    m3 = _make_commit('m3', parents=[m2, d0])
+
+    _run_layout([m0, m1, m2, d0, m3])
+
+    assert m0.column == m1.column == m2.column == m3.column == 0
+    assert d0.column != m0.column
+    assert m3.row > max(m2.row, d0.row)
+
+
+def test_recompute_grid_handles_merge_when_first_parent_is_not_loaded():
+    missing_main = _make_commit('missing_main', generation=1)
+    d0 = _make_commit('d0', generation=1)
+    merge_commit = _make_commit(
+        'merge_commit', parents=[missing_main, d0], generation=2
+    )
+
+    _run_layout([d0, merge_commit])
+
+    assert d0.column is not None
+    assert merge_commit.column is not None
+    assert merge_commit.row > d0.row
+
+
+def test_recompute_grid_grows_branches_to_the_right_only():
+    root = _make_commit('root')
+    m1 = _make_commit('m1', parents=[root])
+    b1 = _make_commit('b1', parents=[root])
+    b2 = _make_commit('b2', parents=[root])
+    b3 = _make_commit('b3', parents=[root])
+    commits = [root, m1, b1, b2, b3]
+
+    view = _run_layout(commits)
+
+    # With GraphView.x_off < 0, rightward scene X corresponds to column <= 0.
+    assert all(c.column * view.x_off >= 0 for c in commits)
+    assert len({m1.column, b1.column, b2.column, b3.column}) == 4
+
+
+def test_recompute_grid_keeps_spine_and_fans_long_branches_to_right_perimeter():
+    # Multiple branches fork from m0 and merge back at different times.
+    # The first-parent spine must stay on column 0 while the longer-lived
+    # branch stays outside the shorter-lived branch on the right perimeter.
+    m0 = _make_commit('m0')
+    m1 = _make_commit('m1', parents=[m0])
+    short_b = _make_commit('short_b', parents=[m0])
+    long_b = _make_commit('long_b', parents=[m0])
+    m2 = _make_commit('m2', parents=[m1, short_b])
+    m3 = _make_commit('m3', parents=[m2])
+    m4 = _make_commit('m4', parents=[m3, long_b])
+    commits = [m0, long_b, short_b, m1, m2, m3, m4]
+
+    view = _run_layout(commits)
+
+    assert m0.column == m1.column == m2.column == m3.column == m4.column == 0
+    assert short_b.column * view.x_off > 0
+    assert long_b.column * view.x_off > short_b.column * view.x_off
+
+
+def test_recompute_grid_reserves_column_until_merge_lands():
+    # b0 branches off m0 and merges into m3; c0 branches off m1 before the merge.
+    # b0's column must stay reserved until m3 is placed so c0 cannot reuse it
+    # and collapse the edge from b0 to m3.
+    m0 = _make_commit('m0')
+    m1 = _make_commit('m1', parents=[m0])
+    b0 = _make_commit('b0', parents=[m0])
+    m2 = _make_commit('m2', parents=[m1])
+    c0 = _make_commit('c0', parents=[m1])
+    m3 = _make_commit('m3', parents=[m2, b0])
+    commits = [m0, m1, b0, m2, c0, m3]
+
+    view = _run_layout(commits)
+
+    assert m0.column == m1.column == m2.column == m3.column == 0
+    assert b0.column * view.x_off > 0
+    assert c0.column * view.x_off > 0
+    assert c0.column != b0.column
+
+
+def test_alloc_cell_avoids_overlapping_branch_labels():
+    m0 = _make_commit('m0')
+    m1 = _make_commit('m1', parents=[m0])
+    m1.tags = ['refs/heads/main']
+    b0 = _make_commit('b0', parents=[m0])
+
+    view = _run_layout([m0, m1, b0])
+
+    assert m1.column * view.x_off < b0.column * view.x_off
+    assert b0.row != m1.row
+
+
+def test_edge_recompute_path_keeps_merge_line_on_branch_column():
+    from cola.widgets.dag import Edge
+
+    class _Point:
+        def __init__(self, x, y):
+            self._x = x
+            self._y = y
+
+        def x(self):
+            return self._x
+
+        def y(self):
+            return self._y
+
+    edge = Edge.__new__(Edge)
+    # Right-hand branch (x=60, y=-40) merging back into spine (x=24, y=-200)
+    edge.source = _Point(60.0, -40.0)
+    edge.dest = _Point(24.0, -200.0)
+    edge.path = None
+    edge.path_valid = False
+    edge.recompute_path()
+
+    # Midpoint along the vertical rise (y=-120) must stay near source.x (60),
+    # not collapse onto dest.x (24).
+    mid = edge.path.pointAtPercent(0.5)
+    assert mid.x() == 60.0
+    assert edge.path_valid is True
