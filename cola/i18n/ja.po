@@ -72,7 +72,7 @@ msgstr "リポジトリ作成エラー"
 #: cola/cmd.py:279
 #, python-brace-format
 msgid "Undo \"{}\""
-msgstr "元に戻す \\"
+msgstr "元に戻す \"{}\""
 
 #: cola/cmd.py:281 cola/qtutils.py:875
 msgid "Undo"
@@ -81,7 +81,7 @@ msgstr "元に戻す"
 #: cola/cmd.py:290
 #, python-brace-format
 msgid "Redo \"{}\""
-msgstr "やり直し \\"
+msgstr "やり直し \"{}\""
 
 #: cola/cmd.py:292 cola/qtutils.py:894
 msgid "Redo"
@@ -1252,7 +1252,7 @@ msgstr "ライトテーマ"
 #: cola/interaction.py:57
 #, python-format
 msgid "\"%(command)s\" returned exit status %(status)d"
-msgstr "\"%(command)s\" は終了ステータスとして %(status) を返しました"
+msgstr "\"%(command)s\" は終了ステータスとして %(status)d を返しました"
 
 #: cola/interaction.py:145 cola/widgets/main.py:657
 msgid "Continue"
@@ -1640,7 +1640,7 @@ msgstr "\"http_proxy\"環境変数でHTTP PROXY が設定されています"
 #: cola/models/main.py:755 cola/models/main.py:766
 #, python-format
 msgid "%(scheme)s proxy configured from %(desktop)s settings: %(url)s"
-msgstr "%(desktop)の設定から%(scheme)のプロキシが設定されています: %(url)"
+msgstr "%(desktop)sの設定から%(scheme)sのプロキシが設定されています: %(url)s"
 
 #: cola/models/main.py:762
 msgid "https proxy configured by the \"https_proxy\" environment variable"
@@ -2756,7 +2756,7 @@ msgstr "ブランチ作成エラー"
 #: cola/widgets/createbranch.py:313
 #, python-format
 msgid "\"%(command)s\" returned exit status \"%(status)d\""
-msgstr "\"%(command)s\" は終了ステータスとして \"%(status)\" を返しました"
+msgstr "\"%(command)s\" は終了ステータスとして \"%(status)d\" を返しました"
 
 #: cola/widgets/createtag.py:53 cola/widgets/createtag.py:89
 #: cola/widgets/dag.py:508
