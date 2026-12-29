@@ -1,3 +1,12 @@
+v4.21.1
+=======
+
+Translations
+------------
+* Updated Japanese translation.
+  (`#1694 <https://github.com/git-cola/git-cola/pull/1694>`_)
+
+
 v4.21.0
 =======
 
