@@ -49,9 +49,8 @@ msgid "Repository Not Found"
 msgstr ""
 
 #: cola/app.py:760 cola/widgets/bookmarks.py:484
-#, fuzzy, python-format
 msgid "%s is not a Git repository."
-msgstr "Gitarkiv"
+msgstr "%s är inte ett Gitarkiv"
 
 #: cola/app.py:761
 msgid "Create a new repository at that location?"
@@ -431,9 +430,9 @@ msgid "Delete remote?"
 msgstr "Ta bort fjärrgren"
 
 #: cola/cmds.py:1368
-#, fuzzy, python-format
+#, python-format
 msgid "Delete remote \"%s\""
-msgstr "Ta bort fjärrgren"
+msgstr "Ta bort fjärrarkivet \"%s\""
 
 #: cola/cmds.py:1369 cola/guicmds.py:43 cola/guicmds.py:52
 #: cola/widgets/bookmarks.py:77 cola/widgets/bookmarks.py:245
@@ -573,9 +572,9 @@ msgid "Untracking: %s"
 msgstr ""
 
 #: cola/cmds.py:1721
-#, fuzzy, python-format
+#, python-format
 msgid "Rename \"%s\""
-msgstr "Byt namn"
+msgstr "Byt namn på \"%s\""
 
 #: cola/cmds.py:1772
 #, fuzzy
@@ -708,9 +707,8 @@ msgid "Do not update stacked branches"
 msgstr ""
 
 #: cola/cmds.py:2950
-#, fuzzy
 msgid "Unable to rebase"
-msgstr "Kunde inte städa upp %s"
+msgstr "Kunde inte städa upp"
 
 #: cola/cmds.py:2951
 #, fuzzy
@@ -727,9 +725,9 @@ msgid "Interactive Rebase"
 msgstr ""
 
 #: cola/cmds.py:2978
-#, fuzzy, python-format
+#, python-format
 msgid "Rebase onto %s"
-msgstr "Återställ"
+msgstr "Rebasera på %s"
 
 #: cola/cmds.py:2979 cola/cmds.py:3026 cola/cmds.py:3027 cola/cmds.py:3045
 #: cola/cmds.py:3046 cola/sequenceeditor.py:177 cola/sequenceeditor.py:219
@@ -829,7 +827,7 @@ msgstr ""
 #: cola/cmds.py:3352
 #, fuzzy
 msgid "Invalid Revision"
-msgstr "Ogiltig revision: %s"
+msgstr "Ogiltig Revision"
 
 #: cola/cmds.py:3353
 #, fuzzy
@@ -1120,9 +1118,8 @@ msgid "File system change monitoring: disabled because libc does not support the
 msgstr ""
 
 #: cola/gitcmds.py:893
-#, fuzzy
 msgid "Nothing to do"
-msgstr "Ingenting att klona från %s."
+msgstr "Inget att göra"
 
 #: cola/gitcmds.py:1228
 msgid "Hint: The \"Actions > Abort Cherry-Pick\" menu action can be used to cancel the current cherry-pick."
@@ -1692,18 +1689,16 @@ msgid "Unstaged only"
 msgstr ""
 
 #: cola/models/stash.py:293
-#, fuzzy
 msgid "Stash unstaged changes only, keeping staged changes"
-msgstr "Återställ ändringarna i filen %s?"
+msgstr "Placera endast oindexerade ändringar i vänteläge, och behåll indexerade ändringar"
 
 #: cola/widgets/about.py:65
 msgid "About git-cola"
 msgstr ""
 
 #: cola/widgets/about.py:85 cola/widgets/main.py:546
-#, fuzzy
 msgid "About"
-msgstr "Om %s"
+msgstr "Om"
 
 #: cola/widgets/about.py:86
 #, fuzzy
@@ -2209,14 +2204,14 @@ msgid "Remote Branch"
 msgstr "Byt namn på gren"
 
 #: cola/widgets/browse.py:88 cola/widgets/main.py:1531
-#, fuzzy, python-format
+#, python-format
 msgid "Repository: %s"
-msgstr "Arkiv:"
+msgstr "Arkiv: %s"
 
 #: cola/widgets/browse.py:90 cola/widgets/main.py:1533
-#, fuzzy, python-format
+#, python-format
 msgid "Branch: %s"
-msgstr "Gren:"
+msgstr "Gren: %s"
 
 #: cola/widgets/browse.py:97
 #, python-format
@@ -2232,9 +2227,8 @@ msgid "View History..."
 msgstr ""
 
 #: cola/widgets/browse.py:139
-#, fuzzy
 msgid "View history for selected paths"
-msgstr "Återställ ändringarna i filen %s?"
+msgstr "Visa historik för valda sökvägar"
 
 #: cola/widgets/browse.py:147
 #, fuzzy
@@ -2267,14 +2261,12 @@ msgid "Launch git-difftool against previous versions"
 msgstr ""
 
 #: cola/widgets/browse.py:182
-#, fuzzy
 msgid "Revert unstaged changes to selected paths"
-msgstr "Återställ ändringarna i filen %s?"
+msgstr "Återställ oindexerade ändringar för valda sökvägar"
 
 #: cola/widgets/browse.py:191
-#, fuzzy
 msgid "Revert uncommitted changes to selected paths"
-msgstr "Återställ ändringarna i filen %s?"
+msgstr "Förkasta osparade ändringar för valda sökvägar"
 
 #: cola/widgets/browse.py:199 cola/widgets/common.py:38
 msgid "Edit selected paths"
@@ -2356,9 +2348,9 @@ msgid "Clone Repository"
 msgstr "Klona befintligt arkiv"
 
 #: cola/widgets/clone.py:60
-#, fuzzy, python-format
+#, python-format
 msgid "Cloning repository at %s"
-msgstr "Klona befintligt arkiv"
+msgstr "Klonar arkiv från %s"
 
 #: cola/widgets/clone.py:106 cola/widgets/editremotes.py:494
 #: cola/widgets/submodules.py:121
@@ -2459,7 +2451,7 @@ msgstr ""
 #: cola/widgets/commitmsg.py:186 cola/widgets/merge.py:76
 #, fuzzy
 msgid "Create Signed Commit"
-msgstr "Skapade incheckningen %s: %s"
+msgstr "Skapade incheckningen"
 
 #: cola/widgets/commitmsg.py:192 cola/widgets/prefs.py:419
 msgid "Check Spelling"
@@ -2678,7 +2670,7 @@ msgstr ""
 #: cola/widgets/compare.py:181 cola/widgets/diff.py:820
 #, fuzzy
 msgid "Loading..."
-msgstr "Läser %s..."
+msgstr "Läser..."
 
 #: cola/widgets/createbranch.py:84 cola/widgets/createbranch.py:133
 #: cola/widgets/createbranch.py:298 cola/widgets/dag.py:500
@@ -2743,9 +2735,9 @@ msgid "Branch Exists"
 msgstr "Grenar"
 
 #: cola/widgets/createbranch.py:263
-#, fuzzy, python-format
+#, python-format
 msgid "Resetting \"%(branch)s\" to \"%(revision)s\" will lose commits."
-msgstr "Om du återställer \"%s\" till \"%s\" går följande incheckningar förlorade:"
+msgstr "Om du återställer \"%(branch)s\" till \"%(revision)s\" går följande incheckningar förlorade:"
 
 #: cola/widgets/createbranch.py:278
 #, python-format
@@ -3212,9 +3204,8 @@ msgid "Edit Diff Hunk to Unstage..."
 msgstr ""
 
 #: cola/widgets/diff.py:1908
-#, fuzzy
 msgid "Revert Selected Lines?"
-msgstr "Återställ ändringarna i filen %s?"
+msgstr "Återställ markerade rader?"
 
 #: cola/widgets/diff.py:1911
 msgid "Revert Diff Hunk?"
@@ -3321,9 +3312,8 @@ msgid "Edit remotes by selecting them from the list"
 msgstr ""
 
 #: cola/widgets/editremotes.py:79
-#, fuzzy
 msgid "Add new remote git repository"
-msgstr "Inte ett Gitarkiv: %s"
+msgstr "Lägg till ett nytt fjärr-Git-arkiv"
 
 #: cola/widgets/editremotes.py:86
 #, fuzzy
@@ -4350,9 +4340,8 @@ msgid " commits ago"
 msgstr "Incheckningsmeddelande för sammanslagning:"
 
 #: cola/widgets/recent.py:56
-#, fuzzy
 msgid "Showing changes since"
-msgstr "Sänder ändringar till %s"
+msgstr "Visar ändringar sedan"
 
 #: cola/widgets/recent.py:65
 msgid "Expand all"
@@ -4457,9 +4446,9 @@ msgid "Close dialog when completed"
 msgstr ""
 
 #: cola/widgets/remote.py:615
-#, fuzzy, python-format
+#, python-format
 msgid "URL: %s"
-msgstr "Webbadress:"
+msgstr "Webbadress: %s"
 
 #: cola/widgets/remote.py:790
 msgid "No repository selected."
@@ -4491,9 +4480,9 @@ msgid "Non-fast-forward fetch overwrites local history!"
 msgstr ""
 
 #: cola/widgets/remote.py:832
-#, fuzzy, python-format
+#, python-format
 msgid "Force fetching from %s?"
-msgstr "Hämtar %s från %s"
+msgstr "Hämtar från %s?"
 
 #: cola/widgets/remote.py:833
 msgid "Force Fetch"
@@ -4580,10 +4569,8 @@ msgstr "Incheckare:"
 msgid "Search Date Range"
 msgstr ""
 
-#: cola/widgets/search.py:316
-#, fuzzy
 msgid "Choose Paths"
-msgstr "Välj %s"
+msgstr "Välj"
 
 #: cola/widgets/selectcommits.py:61
 msgid "Revision Expression:"
