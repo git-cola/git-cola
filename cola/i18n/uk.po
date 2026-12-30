@@ -446,9 +446,9 @@ msgid "Rename remote \"%(current)s\" to \"%(new)s\"?"
 msgstr "Перейменувати віддалений репозиторій \"%(current)s\" в \"%(new)s\"?"
 
 #: cola/cmds.py:1403
-#, fuzzy, python-format
+#, python-format
 msgid "Error renaming \"%(name)s\" to \"%(new_name)s\""
-msgstr "Позначення \"%(revision)s\" як \"%(name)s\""
+msgstr "Помилка під час перейменування \"%(name)s\" на \"%(new_name)s\""
 
 #: cola/cmds.py:1423
 #, python-format
@@ -557,9 +557,9 @@ msgid "Untracking: %s"
 msgstr "Видалення зі списку файлів, що відслідковуються: %s"
 
 #: cola/cmds.py:1721
-#, fuzzy, python-format
+#, python-format
 msgid "Rename \"%s\""
-msgstr "Перейменувати"
+msgstr "Перейменувати \"%s\""
 
 #: cola/cmds.py:1772
 msgid "Remote Branch Deleted"
@@ -715,9 +715,8 @@ msgid "Rebase"
 msgstr "Перемістити (rebase)"
 
 #: cola/cmds.py:2991
-#, fuzzy
 msgid "Rebase stopped"
-msgstr "Перемістити (rebase) на %s"
+msgstr "Rebase зупинено"
 
 #: cola/cmds.py:3007
 msgid "Edit Rebase"
