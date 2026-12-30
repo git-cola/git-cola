@@ -47,9 +47,9 @@ msgid "Repository Not Found"
 msgstr ""
 
 #: cola/app.py:760 cola/widgets/bookmarks.py:484
-#, fuzzy, python-format
+#, python-format
 msgid "%s is not a Git repository."
-msgstr "Entrar no Repositório Git"
+msgstr "%s не є репозиторієм Git."
 
 #: cola/app.py:761
 msgid "Create a new repository at that location?"
@@ -3221,9 +3221,8 @@ msgid "Remove selected (Delete)"
 msgstr "Remover selecionado"
 
 #: cola/widgets/diff.py:2606
-#, fuzzy
 msgid "Select patch file(s)..."
-msgstr "Excluir %d arquiv(o)s?"
+msgstr "Selecione o(s) arquivo(s) de patch..."
 
 #: cola/widgets/editremotes.py:37
 msgid "Edit Remotes"
