@@ -13,7 +13,7 @@ msgstr ""
 "Language-Team: Indonesian\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=ASCII\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
 #: cola/actions.py:76
@@ -49,9 +49,9 @@ msgid "Repository Not Found"
 msgstr ""
 
 #: cola/app.py:760 cola/widgets/bookmarks.py:484
-#, fuzzy, python-format
+#, python-format
 msgid "%s is not a Git repository."
-msgstr "Masukkan Repositori Git"
+msgstr "%s är inte ett Git-arkiv."
 
 #: cola/app.py:761
 msgid "Create a new repository at that location?"
@@ -449,9 +449,9 @@ msgid "Rename remote \"%(current)s\" to \"%(new)s\"?"
 msgstr "Ganti nama hulu \"%(current)s\" ke \"%(new)s\"?"
 
 #: cola/cmds.py:1403
-#, fuzzy, python-format
+#, python-format
 msgid "Error renaming \"%(name)s\" to \"%(new_name)s\""
-msgstr "Menandai \"%(revision)s\" sebagai \"%(name)s\""
+msgstr "Terjadi kesalahan saat mengganti nama \"%(name)s\" menjadi \"%(new_name)s\""
 
 #: cola/cmds.py:1423
 #, python-format
@@ -562,9 +562,9 @@ msgid "Untracking: %s"
 msgstr "Untracking: %s"
 
 #: cola/cmds.py:1721
-#, fuzzy, python-format
+#, python-format
 msgid "Rename \"%s\""
-msgstr "Ganti nama"
+msgstr "Ubah nama \"%s\""
 
 #: cola/cmds.py:1772
 msgid "Remote Branch Deleted"
@@ -2403,9 +2403,8 @@ msgid "Bypass Commit Hooks"
 msgstr ""
 
 #: cola/widgets/commitmsg.py:186 cola/widgets/merge.py:76
-#, fuzzy
 msgid "Create Signed Commit"
-msgstr "Buat commit: %s"
+msgstr "Buat Commit"
 
 #: cola/widgets/commitmsg.py:192 cola/widgets/prefs.py:419
 msgid "Check Spelling"
