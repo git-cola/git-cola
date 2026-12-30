@@ -2072,35 +2072,40 @@ class Edge(QtWidgets.QGraphicsItem):
         if self.source.x() == self.dest.x():
             path.moveTo(self.source.x(), self.source.y())
             path.lineTo(self.dest.x(), self.dest.y())
+        elif self.source.x() > self.dest.x():
+            # Returning from a right-hand branch back toward the left spine:
+            # keep the vertical segment in source.x() and bend just below dest
+            # so long merge edges do not collapse onto the target column.
+            point1 = QPointF(self.dest.x(), self.dest.y())
+            point2 = QPointF(point1.x(), point1.y() + connector_length)
+            point3 = QPointF(point2.x() + arc_rect, point2.y() + arc_rect)
+
+            point4 = QPointF(self.source.x(), self.source.y())
+            point5 = QPointF(point4.x(), point3.y() + arc_rect)
+            point6 = QPointF(point5.x() - arc_rect, point3.y())
+
+            path.moveTo(point1)
+            path.lineTo(point2)
+            path.arcTo(QRectF(point2, point3), 180, 90)
+            path.lineTo(point6)
+            path.arcTo(QRectF(point6, point5), 90, -90)
+            path.lineTo(point4)
         else:
-            # Define points starting from the source.
+            # Forking outwards to the right: bend just above source and run
+            # vertically in dest.x().
             point1 = QPointF(self.source.x(), self.source.y())
             point2 = QPointF(point1.x(), point1.y() - connector_length)
             point3 = QPointF(point2.x() + arc_rect, point2.y() - arc_rect)
 
-            # Define points starting from the destination.
             point4 = QPointF(self.dest.x(), self.dest.y())
             point5 = QPointF(point4.x(), point3.y() - arc_rect)
             point6 = QPointF(point5.x() - arc_rect, point5.y() + arc_rect)
 
-            start_angle_arc1 = 180
-            span_angle_arc1 = 90
-            start_angle_arc2 = 90
-            span_angle_arc2 = -90
-
-            # If the destination is at the left of the source, then we need to
-            # reverse some values.
-            if self.source.x() > self.dest.x():
-                point3 = QPointF(point2.x() - arc_rect, point3.y())
-                point6 = QPointF(point5.x() + arc_rect, point6.y())
-
-                span_angle_arc1 = 90
-
             path.moveTo(point1)
             path.lineTo(point2)
-            path.arcTo(QRectF(point2, point3), start_angle_arc1, span_angle_arc1)
+            path.arcTo(QRectF(point2, point3), 180, 90)
             path.lineTo(point6)
-            path.arcTo(QRectF(point6, point5), start_angle_arc2, span_angle_arc2)
+            path.arcTo(QRectF(point6, point5), 90, -90)
             path.lineTo(point4)
 
         self.path = path
@@ -2978,27 +2983,15 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
 
     def alloc_column(self, column=0):
         columns = self.columns
-        # First, look for free column by moving from desired column to graph
-        # center (column 0).
-        for col in range(column, 0, -1 if column > 0 else 1):
+        # Keep column 0 as the left spine and allocate branches outwards to
+        # the right (in the direction that increases scene X).
+        step = 1 if self.x_off > 0 else -1
+        start = column if (column * step >= 0) else 0
+        for col in itertools.count(start, step):
             if col not in columns:
-                if col > self.max_column:
-                    self.max_column = col
-                elif col < self.min_column:
-                    self.min_column = col
+                self.max_column = max(self.max_column, col)
+                self.min_column = min(self.min_column, col)
                 break
-        else:
-            # If no free column was found between graph center and desired
-            # column then look for free one by moving from center along both
-            # directions simultaneously.
-            for col in itertools.count(0):
-                if col not in columns:
-                    self.max_column = max(self.max_column, col)
-                    break
-                col = -col
-                if col not in columns:
-                    self.min_column = min(self.min_column, col)
-                    break
         self.declare_column(col)
         columns[col] = 1
         return col
@@ -3014,8 +3007,8 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
             else:
                 can_overlap = list(range(column - 1, self.min_column - 1, -1))
             for value in can_overlap:
-                frontier = self.frontier[value]
-                cell_row = max(cell_row, frontier)
+                if value in self.frontier:
+                    cell_row = max(cell_row, self.frontier[value])
 
         # Avoid overlapping with tags of commits at cell_row.
         if self.x_off > 0:
@@ -3029,6 +3022,7 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
                     break
             else:
                 # No overlapping was found.
+                cell_row = cell_row_entry
                 break
             # Note that all checks should be made for new cell_row value.
 
@@ -3055,54 +3049,111 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
         self.reset_columns()
         self.reset_rows()
 
-        for node in sort_by_generation(list(self.commits)):
+        commits = sort_by_generation(list(self.commits))
+        commits_set = set(commits)
+
+        # Measure each node's longest first-parent chain and total branch span
+        # so the primary first-parent spine stays on column 0 while shorter
+        # side branches take inner lanes and long-lived branches fan out to the
+        # right perimeter.
+        fp_height = {}
+        branch_span = {}
+        for node in reversed(commits):
+            height = 0
+            span = node.generation
+            for child in node.children:
+                if child not in commits_set:
+                    continue
+                if child.parents and child.parents[0] == node:
+                    height = max(height, fp_height.get(child, 0))
+                    span = max(span, branch_span.get(child, child.generation))
+                else:
+                    span = max(span, child.generation)
+            fp_height[node] = 1 + height
+            branch_span[node] = span
+
+        pending_releases = {}
+
+        for node in commits:
             if node.column is None:
                 # Node is either root or its parent is not in items. This
                 # happens when tree loading is in progress. Allocate new
                 # columns for such nodes.
                 node.column = self.alloc_column()
 
+            # A commit whose column was deferred to its first parent still
+            # needs to be placed strictly above all of its parents.
+            for parent in node.parents:
+                if parent.row is not None:
+                    self.propagate_frontier(node.column, parent.row + 1)
+
             node.row = self.alloc_cell(node.column, node.tags)
 
-            # Allocate columns for children which are still without one. Also
-            # propagate frontier for children.
-            if node.is_fork():
-                sorted_children = sorted(
-                    node.children, key=lambda c: c.generation, reverse=True
-                )
-                citer = iter(sorted_children)
-                for child in citer:
-                    if child.column is None:
-                        # Top most child occupies column of parent.
-                        child.column = node.column
-                        # Note that frontier is propagated in course of
-                        # alloc_cell.
-                        break
-                    self.propagate_frontier(child.column, node.row + 1)
-                else:
-                    # No child occupies same column.
-                    self.leave_column(node.column)
-                    # Note that the loop below will pass no iteration.
+            # Release columns that were kept reserved for branches merging
+            # into this commit now that the merge node has been placed.
+            for col in pending_releases.pop(node, ()):
+                self.propagate_frontier(col, node.row + 1)
+                self.leave_column(col)
 
-                # Rest children are allocated new column.
-                for child in citer:
-                    if child.column is None:
-                        child.column = self.alloc_column(node.column)
-                    self.propagate_frontier(child.column, node.row + 1)
-            elif node.children:
-                child = node.children[0]
-                if child.column is None:
-                    child.column = node.column
-                    # Note that frontier is propagated in course of alloc_cell.
-                elif child.column != node.column:
-                    # Child node have other parents and occupies column of one
-                    # of them.
-                    self.leave_column(node.column)
-                    # But frontier must be propagated with respect to this
-                    # parent.
-                    self.propagate_frontier(child.column, node.row + 1)
+            loaded_children = [c for c in node.children if c in commits_set]
+            fp_children = [
+                c for c in loaded_children if c.parents and c.parents[0] == node
+            ]
+            non_fp_children = [
+                c for c in loaded_children if not (c.parents and c.parents[0] == node)
+            ]
+
+            kept_column = False
+            if fp_children:
+                spine_child = max(
+                    fp_children, key=lambda c: (fp_height[c], branch_span[c])
+                )
+                side_children = [c for c in fp_children if c is not spine_child]
+                side_children.sort(key=lambda c: (branch_span[c], c.generation))
+                ordered_fp = [spine_child] + side_children
             else:
-                # This is a leaf node.
+                ordered_fp = []
+
+            for child in ordered_fp:
+                if child.column is None:
+                    if not kept_column:
+                        child.column = node.column
+                        kept_column = True
+                    else:
+                        child.column = self.alloc_column(node.column)
+                elif child.column == node.column:
+                    kept_column = True
+
+                if child.column != node.column:
+                    self.propagate_frontier(child.column, node.row + 1)
+
+            for child in non_fp_children:
+                defer_to_first_parent = (
+                    bool(child.parents) and child.parents[0] in commits_set
+                )
+                if defer_to_first_parent:
+                    if child.column is not None:
+                        self.propagate_frontier(child.column, node.row + 1)
+                    else:
+                        # Reserve this column until the merge commit is placed
+                        # so another branch cannot collapse into the merge edge.
+                        self.columns[node.column] += 1
+                        pending_releases.setdefault(child, []).append(node.column)
+                    continue
+
+                if child.column is None:
+                    if not kept_column:
+                        child.column = node.column
+                        kept_column = True
+                    else:
+                        child.column = self.alloc_column(node.column)
+                elif child.column == node.column:
+                    kept_column = True
+
+                if child.column != node.column:
+                    self.propagate_frontier(child.column, node.row + 1)
+
+            if not kept_column:
                 self.leave_column(node.column)
 
     def position_nodes(self):
