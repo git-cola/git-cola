@@ -2385,7 +2385,7 @@ msgstr "跳过提交钩子"
 
 #: cola/widgets/commitmsg.py:186 cola/widgets/merge.py:76
 msgid "Create Signed Commit"
-msgstr "创建带签名提交: %s"
+msgstr "创建带签名提交"
 
 #: cola/widgets/commitmsg.py:192 cola/widgets/prefs.py:419
 msgid "Check Spelling"
