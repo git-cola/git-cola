@@ -1,3 +1,14 @@
+v4.22.0
+=======
+
+Usability, bells and whistles
+-----------------------------
+* The Git DAG graph layout has been improved to avoid overlapping
+  nodes and edges.
+  (`#1674 <https://github.com/git-cola/git-cola/pull/1674>`_)
+  (`#1695 <https://github.com/git-cola/git-cola/pull/1695>`_)
+
+
 v4.21.1
 =======
 
