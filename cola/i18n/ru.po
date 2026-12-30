@@ -450,9 +450,9 @@ msgid "Rename remote \"%(current)s\" to \"%(new)s\"?"
 msgstr "Переименовать внешнюю ветвь \"%(current)s\" на \"%(new)s\"?"
 
 #: cola/cmds.py:1403
-#, fuzzy, python-format
+#, python-format
 msgid "Error renaming \"%(name)s\" to \"%(new_name)s\""
-msgstr "Добавить тег \"%(revision)s\" к \"%(name)s\""
+msgstr "Ошибка при переименовании \"%(name)s\" в \"%(new_name)s\""
 
 #: cola/cmds.py:1423
 #, python-format
@@ -561,7 +561,7 @@ msgid "Untracking: %s"
 msgstr "Не добавлено в контроль версий: %s"
 
 #: cola/cmds.py:1721
-#, fuzzy, python-format
+#, python-format
 msgid "Rename \"%s\""
 msgstr "Переименовать \"%s\""
 
