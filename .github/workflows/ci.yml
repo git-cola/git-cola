@@ -63,6 +63,8 @@ jobs:
           path: git-cola.exe
       - name: Code formatting
         run: garden check/fmt -vv
+      - name: Check translations
+        run: garden check/i18n -vv
       - name: Pyupgrade checks
         run: garden check/pyupgrade -vv
       - name: Type checks

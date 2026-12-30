@@ -61,9 +61,11 @@ trees:
       check>:
         - test
         - check/fmt
+        - check/i18n
         - check/pyupgrade
         - check/mypy
       check/fmt: garden fmt -- --check
+      check/i18n: ${GARDEN_CONFIG_DIR}/test/po_audit.py --verbose
       check/pyupgrade: |
         ${activate}
         if type pyupgrade >/dev/null 2>&1
