@@ -6,6 +6,9 @@ Translations
 * Updated Japanese translation.
   (`#1694 <https://github.com/git-cola/git-cola/pull/1694>`_)
 
+* Updated Tamil translation.
+  (`#1696 <https://github.com/git-cola/git-cola/pull/1696>`_)
+
 
 v4.21.0
 =======
