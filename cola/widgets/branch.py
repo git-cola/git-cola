@@ -174,8 +174,8 @@ class BranchesTreeWidget(standard.TreeWidget):
                 if status == 0:
                     QtWidgets.QToolTip.showText(event.globalPos(), details, self)
             elif item and item.item_type == ItemType.REF_NAME:
-                status, details, _ = self.context.git.show(
-                    qualified_refname(item), '--', decorate=True, no_patch=True
+                status, details, _ = gitcmds.show_commit(
+                    self.context, item.refname, item.ref_type
                 )
                 if status == 0:
                     QtWidgets.QToolTip.showText(event.globalPos(), details, self)
@@ -213,6 +213,7 @@ class BranchesTreeWidget(standard.TreeWidget):
             local_tree,
             ItemType.PLACEHOLDER,
             leaf_type=ItemType.REF_NAME,
+            ref_type=gitcmds.RefType.LOCAL_BRANCH,
             icon=icons.branch(),
             ellipsis=ellipsis,
         )
@@ -224,6 +225,7 @@ class BranchesTreeWidget(standard.TreeWidget):
             ItemType.REMOTE,
             child_type=ItemType.PLACEHOLDER,
             leaf_type=ItemType.REF_NAME,
+            ref_type=gitcmds.RefType.REMOTE_BRANCH,
             icon=icons.branch(),
             ellipsis=ellipsis,
         )
@@ -234,6 +236,7 @@ class BranchesTreeWidget(standard.TreeWidget):
             tags_tree,
             ItemType.PLACEHOLDER,
             leaf_type=ItemType.REF_NAME,
+            ref_type=gitcmds.RefType.TAG,
             icon=icons.tag(),
             ellipsis=ellipsis,
         )
@@ -604,11 +607,12 @@ class ItemType(Enum):
 
 
 class BranchTreeWidgetItem(QtWidgets.QTreeWidgetItem):
-    def __init__(self, name, item_type, refname=None, icon=None):
+    def __init__(self, name, item_type, refname=None, ref_type=None, icon=None):
         QtWidgets.QTreeWidgetItem.__init__(self)
         self.name = name
         self.refname = refname
         self.item_type = item_type
+        self.ref_type = ref_type
         self.setText(0, name)
         if icon is not None:
             self.setIcon(0, icon)
@@ -712,15 +716,24 @@ def create_name_dict(names):
 
 
 def create_toplevel_item(
-    tree, item_type, child_type=None, leaf_type=None, icon=None, ellipsis=None
+    tree,
+    item_type,
+    child_type=None,
+    leaf_type=None,
+    ref_type=None,
+    icon=None,
+    ellipsis=None,
 ):
     """Create a top-level BranchTreeWidgetItem and its children"""
-    item = BranchTreeWidgetItem(tree.basename, ItemType.PLACEHOLDER, icon=ellipsis)
+    item = BranchTreeWidgetItem(
+        tree.basename, ItemType.PLACEHOLDER, icon=ellipsis, ref_type=ref_type
+    )
     children = create_tree_items(
         tree.children,
         item_type,
         child_type=child_type,
         leaf_type=leaf_type,
+        ref_type=ref_type,
         icon=icon,
         ellipsis=ellipsis,
     )
@@ -734,6 +747,7 @@ def create_tree_items(
     item_type,
     child_type=None,
     leaf_type=None,
+    ref_type=None,
     icon=None,
     ellipsis=None,
 ):
@@ -750,6 +764,7 @@ def create_tree_items(
             tree.children,
             child_type,
             leaf_type=leaf_type,
+            ref_type=ref_type,
             icon=icon,
             ellipsis=ellipsis,
         )
@@ -758,7 +773,11 @@ def create_tree_items(
         else:
             current_type = leaf_type
         item = BranchTreeWidgetItem(
-            tree.basename, current_type, refname=tree.refname, icon=icon
+            tree.basename,
+            current_type,
+            refname=tree.refname,
+            ref_type=ref_type,
+            icon=icon,
         )
         if children:
             item.addChildren(children)
@@ -804,18 +823,6 @@ def get_toplevel_item(item):
         parent = parent.parent()
 
     return parents[-1]
-
-
-def qualified_refname(item):
-    """Return the full ref name, which Git cannot mistake for an option"""
-    root = get_toplevel_item(item)
-    if root.name == N_('Local'):
-        prefix = 'refs/heads/'
-    elif root.name == N_('Remote'):
-        prefix = 'refs/remotes/'
-    else:
-        prefix = 'refs/tags/'
-    return prefix + item.refname
 
 
 class BranchesTreeHelper:
