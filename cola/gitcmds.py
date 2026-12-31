@@ -4,6 +4,7 @@ import json
 import os
 import re
 from collections.abc import Iterator
+from enum import Enum
 from io import StringIO
 from typing import TYPE_CHECKING
 from typing import Any
@@ -26,6 +27,12 @@ if TYPE_CHECKING:
     from .app import ApplicationContext
     from .git import Git
     from .types import TextType
+
+
+class RefType(Enum):
+    LOCAL_BRANCH = 0
+    REMOTE_BRANCH = 1
+    TAG = 2
 
 
 def add(
@@ -1258,6 +1265,29 @@ def abort_merge(context: ApplicationContext) -> tuple[int, str, str]:
         context.notifier.git_cmd('git merge --abort')
     status, out, err = context.git.merge(abort=True)
     return status, out, err
+
+
+def show_commit(context, ref_name, ref_type):
+    """Show the commit metadata for the specified ref name and type"""
+    if version.check_git(context, 'end-of-options'):
+        return context.git.show(
+            ref_name, '--', decorate=True, no_patch=True, end_of_options=True
+        )
+    # Older git versions do not support `git $cmd [options] --end-of-options [args]`.
+    return context.git.show(
+        qualified_refname(ref_name, ref_type), '--', decorate=True, no_patch=True
+    )
+
+
+def qualified_refname(ref_name, ref_type):
+    """Fully qualify a ref name based on its type"""
+    if ref_type == RefType.LOCAL_BRANCH:
+        prefix = 'refs/heads/'
+    elif ref_type == RefType.REMOTE_BRANCH:
+        prefix = 'refs/remotes/'
+    else:
+        prefix = 'refs/tags/'
+    return prefix + ref_name
 
 
 def strip_remote(remotes, remote_branch) -> str:

@@ -47,6 +47,8 @@ _versions = {
     'qt-hidpi-scale': '5.6.0',
     # git rebase --rebase-merges was added in 2.18.0
     'rebase-merges': '2.18.0',
+    # git $cmd --end-of-options was added in 2.24.0
+    'end-of-options': '2.24.0',
     # git rebase --update-refs was added in 2.38.0
     'rebase-update-refs': '2.38.0',
     # git rev-parse --show-superproject-working-tree was added in 2.13.0
