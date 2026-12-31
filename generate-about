@@ -7,11 +7,13 @@ import sys
 
 sys.path.append(os.getcwd())
 from cola import core
+from cola import operations_local
 from cola.git import Git
 
 def main():
     args = parse_args()
-    git = Git()
+    ops = operations_local.LocalOperations()
+    git = Git(ops)
     # We use git-subtree for QtPy, and thus include its history.
     # We only want to see the git-cola committers, so filter
     # the git log output using `sans_qtpy`
