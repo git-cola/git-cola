@@ -22,6 +22,7 @@ def test_setup_environment():
     assert hasattr(app, 'setup_environment')
     app.setup_environment('Git Cola')
 
+
 def test_setup_environment_sets_no_default_current_directory_on_windows(
     monkeypatch,
 ):
