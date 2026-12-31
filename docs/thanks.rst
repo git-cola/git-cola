@@ -192,6 +192,7 @@ Thanks
 * Łukasz Wojniłowicz
 * Luke Bakken
 * Luke Horwell
+* 桃玖 @luoyeye001
 * Maarten Nieber
 * Maaaks
 * Maciej Filipiak
@@ -222,6 +223,7 @@ Thanks
 * MikHulk
 * Mikołaj Milej
 * Minarto Margoliono
+* MitchX @MitchX-Dev
 * Mithil Poojary
 * Mosaab Alzoubi
 * Muhammad Bashir Al-Noimi
