@@ -22,6 +22,8 @@ Fixes
   to prevent a potentially-malicious ``git.exe`` from being launched when it exists
   at the root of a repository.
   (`GHSA-5qgc-557h-r79p <https://github.com/git-cola/git-cola/security/advisories/GHSA-5qgc-557h-r79p>`_)
+  (`#1698 <https://github.com/git-cola/git-cola/issues/1698>`_)
+  (`#1699 <https://github.com/git-cola/git-cola/pull/1699>`_)
 
 Translations
 ------------
