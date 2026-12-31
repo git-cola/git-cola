@@ -114,6 +114,10 @@ def setup_environment(app_name) -> operations.IOperations:
     path = os.pathsep.join(path_entries)
     core.setenv(ops, 'PATH', path)
 
+    # Prevent Windows from executing `git.exe` from the repository cwd.
+    if core.IS_WIN32:
+        core.setenv('NoDefaultCurrentDirectoryInExePath', '1')
+
     # We don't ever want a pager
     core.setenv(ops, 'GIT_PAGER', '')
 

@@ -10,13 +10,18 @@ Usability, bells and whistles
 
 Fixes
 -----
+* Some of the translations contained missing format strings that could prevent the app
+  from launching.
+
 * We now guard against branches and tags that look like command-line options
   to prevent specially-crafted refs from passing potentially-malicious options
   to underlying ``git`` commands.
   (`GHSA-jqp4-fc6r-vpg5 <https://github.com/git-cola/git-cola/security/advisories/GHSA-jqp4-fc6r-vpg5>`_)
 
-* Some of the translations contained missing format strings that could prevent the app
-  from launching.
+* We now set ``NoDefaultCurrentDirectoryInExePath=1`` in the environment on Windows
+  to prevent a potentially-malicious ``git.exe`` from being launched when it exists
+  at the root of a repository.
+  (`GHSA-5qgc-557h-r79p <https://github.com/git-cola/git-cola/security/advisories/GHSA-5qgc-557h-r79p>`_)
 
 Translations
 ------------
