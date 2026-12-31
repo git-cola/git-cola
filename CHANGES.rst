@@ -8,9 +8,15 @@ Usability, bells and whistles
   (`#1674 <https://github.com/git-cola/git-cola/pull/1674>`_)
   (`#1695 <https://github.com/git-cola/git-cola/pull/1695>`_)
 
+Fixes
+-----
+* We now guard against branches and tags that look like command-line options
+  to prevent specially-crafted refs from passing potentially-malicious options
+  to underlying ``git`` commands.
+  (`GHSA-jqp4-fc6r-vpg5 <https://github.com/git-cola/git-cola/security/advisories/GHSA-jqp4-fc6r-vpg5>`_)
 
-v4.21.1
-=======
+* Some of the translations contained missing format strings that could prevent the app
+  from launching.
 
 Translations
 ------------
