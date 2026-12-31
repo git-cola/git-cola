@@ -49,7 +49,7 @@ msgstr ""
 #: cola/app.py:760 cola/widgets/bookmarks.py:484
 #, python-format
 msgid "%s is not a Git repository."
-msgstr "%s не є репозиторієм Git."
+msgstr "%s não é um repositório Git."
 
 #: cola/app.py:761
 msgid "Create a new repository at that location?"
