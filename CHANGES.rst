@@ -31,6 +31,9 @@ Translations
 * Updated Tamil translation.
   (`#1696 <https://github.com/git-cola/git-cola/pull/1696>`_)
 
+* Updated Spanish translation.
+  (`#1697 <https://github.com/git-cola/git-cola/pull/1697>`_)
+
 
 v4.21.0
 =======
