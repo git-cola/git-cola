@@ -3152,7 +3152,7 @@ msgstr "Editar y revertir"
 
 #: cola/widgets/diff.py:1695
 msgid "Unstage Selected Lines"
-msgstr "Líneas de Stage seleccionado"
+msgstr "Unstage de las líneas seleccionadas"
 
 #: cola/widgets/diff.py:1697
 msgid "Unstage Diff Hunk"
@@ -3165,7 +3165,7 @@ msgstr "Ejecutar git-cola"
 
 #: cola/widgets/diff.py:1732
 msgid "Stage Selected Lines"
-msgstr "Líneas de Stage seleccionado"
+msgstr "Stage de las líneas seleccionadas"
 
 #: cola/widgets/diff.py:1733
 msgid "Edit Selected Lines to Stage..."
