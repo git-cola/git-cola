@@ -412,7 +412,7 @@ def test_file_history_does_not_pass_branch_names_as_options(app_context, name):
     """The "Show History" action uses the current branch in the same way"""
     _checkout_branch(app_context, name)
 
-    view = Mock(model=app_context.model)
+    view = Mock(model=app_context.model, context=app_context)
     GitDAG.histories_selected(view, ['A', 'a file'])
     params = dag.DAG(view.revtext.setText.call_args[0][0], 1000)
     commits = list(dag.RepoReader(app_context, params).get())
@@ -431,13 +431,16 @@ def test_file_history_does_not_pass_branch_names_as_options(app_context, name):
         ("'--output=written'", "'--output=written'"),
     ],
 )
-def test_file_history_arguments(name, ref):
-    view = Mock()
+def test_file_history_arguments(app_context, name, ref):
+    view = Mock(context=app_context)
     view.model.currentbranch = name
     paths = ['A', 'a file', "rock'n'roll"]
     GitDAG.histories_selected(view, paths)
     text = view.revtext.setText.call_args[0][0]
-    assert utils.shell_split(text) == [ref, '--', *paths]
+    if name.startswith('-'):
+        assert utils.shell_split(text) == ['--end-of-options', name, '--', *paths]
+    else:
+        assert utils.shell_split(text) == [name, '--', *paths]
 
 
 def test_file_history_without_a_branch():

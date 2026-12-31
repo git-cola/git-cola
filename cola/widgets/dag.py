@@ -22,6 +22,7 @@ from .. import icons
 from .. import qtcompat
 from .. import qtutils
 from .. import utils
+from .. import version
 from ..i18n import N_
 from ..models import dag
 from ..models import main
@@ -46,8 +47,7 @@ def git_dag(context, args=None, existing_view=None, show=True):
     """Return a pre-populated git DAG widget."""
     model = context.model
     branch = model.currentbranch
-    # disambiguate between branch names and filenames by using '--'
-    branch_doubledash = (_branch_ref(branch) + ' --') if branch else ''
+    branch_doubledash = _refspec_cmdline(context, branch, suffix=' --')
     params = dag.DAG(branch_doubledash, 1000)
     params.set_arguments(args)
 
@@ -71,6 +71,34 @@ def _branch_ref(branch):
     if "'" in branch or '"' in branch:
         branch = shlex.quote(branch)
     return branch
+
+
+def _refspec_cmdline(context, refspec, suffix=''):
+    """Prepare a refspec for use with shlex or in command lines.
+
+    This function disambiguates between refspec and pathspec using the '--' marker
+    when ' --' is specified as the suffix. It also guards against refspec that look like
+    git command-line options by using the '--end-of-options' marker to tell git that
+    only refspec arguments follow.
+    """
+    if not refspec:
+        return ''
+    # If the refspec doesn't look like an option then we can use it as-is safely.
+    quoted_refspec = shlex.quote(refspec)
+    if not refspec.startswith('-'):
+        return quoted_refspec + suffix
+
+    # If we have a new enough Git then we can handle refspec that look like options
+    # using the `--end-of-options` flag to signal that what follows is not an option.
+    # This prevents specially-crafted refs such as `--output=x` from injecting
+    # command-line arguments that write to arbitrary files or trigger other unexpected
+    # behavior from the underlying git command.
+    if version.check_git(context, 'end-of-options'):
+        return '--end-of-options ' + quoted_refspec + suffix
+
+    # Older Git versions don't support `--end-of-options` so we assume that the refspec
+    # refers to a local branch.
+    return 'refs/heads/' + quoted_refspec + suffix
 
 
 class FocusRedirectProxy:
@@ -1911,8 +1939,10 @@ class GitDAG(standard.MainWindow):
 
     def histories_selected(self, histories):
         """Respond to file-based history selection from the files widget"""
+        rev_text = _refspec_cmdline(self.context, self.model.currentbranch)
         paths = shlex.join(['--', *histories])
-        rev_text = _branch_ref(self.model.currentbranch) + ' ' + paths
+        if paths:
+            rev_text += ' ' + paths
         self.revtext.setText(rev_text)
         self.display()
 
