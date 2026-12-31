@@ -413,7 +413,7 @@ def test_file_history_does_not_pass_branch_names_as_options(app_context, name):
     _checkout_branch(app_context, name)
 
     view = Mock(model=app_context.model, context=app_context)
-    GitDAG.histories_selected(view, ['A', 'a file'])
+    GitDAG.pathspec_selected(view, ['A', 'a file'])
     params = dag.DAG(view.revtext.setText.call_args[0][0], 1000)
     commits = list(dag.RepoReader(app_context, params).get())
 
@@ -435,7 +435,7 @@ def test_file_history_arguments(app_context, name, ref):
     view = Mock(context=app_context)
     view.model.currentbranch = name
     paths = ['A', 'a file', "rock'n'roll"]
-    GitDAG.histories_selected(view, paths)
+    GitDAG.pathspec_selected(view, paths)
     text = view.revtext.setText.call_args[0][0]
     if name.startswith('-'):
         assert utils.shell_split(text) == ['--end-of-options', name, '--', *paths]
@@ -446,7 +446,7 @@ def test_file_history_arguments(app_context, name, ref):
 def test_file_history_without_a_branch():
     view = Mock()
     view.model.currentbranch = ''
-    GitDAG.histories_selected(view, ['a file'])
+    GitDAG.pathspec_selected(view, ['a file'])
     text = view.revtext.setText.call_args[0][0]
     assert utils.shell_split(text) == ['--', 'a file']
 

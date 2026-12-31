@@ -14,7 +14,7 @@ from .standard import TreeWidget
 class FileWidget(TreeWidget):
     files_selected = Signal(object)
     difftool_selected = Signal(object)
-    histories_selected = Signal(object)
+    pathspec_selected = Signal(object)
     grab_file = Signal(object)
     grab_file_from_parent = Signal(object)
     select_line_range_for_file = Signal(object)
@@ -199,7 +199,7 @@ class FileWidget(TreeWidget):
     def show_history(self):
         items = self.selected_items()
         paths = [i.path for i in items]
-        self.histories_selected.emit(paths)
+        self.pathspec_selected.emit(paths)
 
     def toggle_remark(self, remark):
         items = self.selected_items()

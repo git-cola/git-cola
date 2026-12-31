@@ -1508,8 +1508,8 @@ class GitDAG(standard.MainWindow):
         self.filewidget.difftool_selected.connect(
             self.difftool_selected, type=Qt.QueuedConnection
         )
-        self.filewidget.histories_selected.connect(
-            self.histories_selected, type=Qt.QueuedConnection
+        self.filewidget.pathspec_selected.connect(
+            self.pathspec_selected, type=Qt.QueuedConnection
         )
 
         self.proxy = FocusRedirectProxy(
@@ -1937,12 +1937,11 @@ class GitDAG(standard.MainWindow):
         self.revtext.insert(range_expression)
         self.display()
 
-    def histories_selected(self, histories):
+    def pathspec_selected(self, pathspecs):
         """Respond to file-based history selection from the files widget"""
-        rev_text = _refspec_cmdline(self.context, self.model.currentbranch)
-        paths = shlex.join(['--', *histories])
-        if paths:
-            rev_text += ' ' + paths
+        refspec = _refspec_cmdline(self.context, self.model.currentbranch)
+        pathspec = shlex.join(['--', *pathspecs])
+        rev_text = refspec + ' ' + pathspec
         self.revtext.setText(rev_text)
         self.display()
 
