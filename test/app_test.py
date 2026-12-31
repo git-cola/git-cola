@@ -22,6 +22,16 @@ def test_setup_environment():
     assert hasattr(app, 'setup_environment')
     app.setup_environment('Git Cola')
 
+def test_setup_environment_sets_no_default_current_directory_on_windows(
+    monkeypatch,
+):
+    monkeypatch.setattr(core, 'IS_WIN32', True)
+    monkeypatch.delenv('NoDefaultCurrentDirectoryInExePath', raising=False)
+
+    app.setup_environment('Git Cola')
+
+    assert os.environ['NoDefaultCurrentDirectoryInExePath'] == '1'
+
 
 def test_add_common_arguments():
     # If the function doesn't throw an exception we are happy.
