@@ -3,6 +3,7 @@ import collections
 import enum
 import itertools
 import math
+import shlex
 import sys
 from functools import partial
 
@@ -13,7 +14,6 @@ from qtpy.QtCore import Qt
 from qtpy.QtCore import Signal
 
 from .. import cmds
-from .. import core
 from .. import difftool
 from .. import gitcmds
 from .. import guicmds
@@ -47,7 +47,7 @@ def git_dag(context, args=None, existing_view=None, show=True):
     model = context.model
     branch = model.currentbranch
     # disambiguate between branch names and filenames by using '--'
-    branch_doubledash = (branch + ' --') if branch else ''
+    branch_doubledash = (_branch_ref(branch) + ' --') if branch else ''
     params = dag.DAG(branch_doubledash, 1000)
     params.set_arguments(args)
 
@@ -61,6 +61,16 @@ def git_dag(context, args=None, existing_view=None, show=True):
     if params.ref:
         view.display()
     return view
+
+
+def _branch_ref(branch):
+    """Return revision text for a branch that Git cannot mistake for an option"""
+    if branch.startswith('-'):
+        branch = 'refs/heads/' + branch
+    # The revision text is split like a shell command, which removes quotes.
+    if "'" in branch or '"' in branch:
+        branch = shlex.quote(branch)
+    return branch
 
 
 class FocusRedirectProxy:
@@ -1901,9 +1911,8 @@ class GitDAG(standard.MainWindow):
 
     def histories_selected(self, histories):
         """Respond to file-based history selection from the files widget"""
-        argv = [self.model.currentbranch, '--']
-        argv.extend(histories)
-        rev_text = core.list2cmdline(argv)
+        paths = shlex.join(['--', *histories])
+        rev_text = _branch_ref(self.model.currentbranch) + ' ' + paths
         self.revtext.setText(rev_text)
         self.display()
 

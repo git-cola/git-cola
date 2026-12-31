@@ -1,14 +1,21 @@
 """Tests DAG functionality"""
+import os
+from unittest.mock import Mock
 from unittest.mock import patch
 
 import pytest
 
+from cola import utils
 from cola.models import dag
+from cola.widgets.dag import GitDAG
 from cola.widgets.dag import GraphView
+from cola.widgets.dag import _branch_ref
 from cola.widgets.dag import _prepare_labels
+from cola.widgets.dag import git_dag
 
 from .helper import app_context
 from .helper import commit_files
+from .helper import run_git
 
 # Prevent unused imports lint errors.
 assert app_context is not None
@@ -373,3 +380,74 @@ def test_edge_recompute_path_keeps_merge_line_on_branch_column():
     mid = edge.path.pointAtPercent(0.5)
     assert mid.x() == 60.0
     assert edge.path_valid is True
+
+
+BRANCH_NAMES = ['main', 'caf\u00e9', "it's", '--output=written', "'--output=written'"]
+
+
+def _checkout_branch(context, name):
+    commit_files()
+    run_git('update-ref', 'refs/heads/' + name, 'HEAD')
+    run_git('symbolic-ref', 'HEAD', 'refs/heads/' + name)
+    context.model.update_status()
+    assert context.model.currentbranch == name
+
+
+@pytest.mark.parametrize('name', BRANCH_NAMES)
+def test_git_dag_does_not_pass_branch_names_as_options(app_context, name):
+    """Branches that look like Git options must not be parsed as options"""
+    _checkout_branch(app_context, name)
+
+    view = Mock()
+    git_dag(app_context, existing_view=view, show=False)
+    params = view.set_params.call_args[0][0]
+    commits = list(dag.RepoReader(app_context, params).get())
+
+    assert not os.path.exists('written')
+    assert [commit.summary for commit in commits] == ['initial commit']
+
+
+@pytest.mark.parametrize('name', BRANCH_NAMES)
+def test_file_history_does_not_pass_branch_names_as_options(app_context, name):
+    """The "Show History" action uses the current branch in the same way"""
+    _checkout_branch(app_context, name)
+
+    view = Mock(model=app_context.model)
+    GitDAG.histories_selected(view, ['A', 'a file'])
+    params = dag.DAG(view.revtext.setText.call_args[0][0], 1000)
+    commits = list(dag.RepoReader(app_context, params).get())
+
+    assert not os.path.exists('written')
+    assert [commit.summary for commit in commits] == ['initial commit']
+
+
+@pytest.mark.parametrize(
+    'name,ref',
+    [
+        ('main', 'main'),
+        ("it's", "it's"),
+        ('5"', '5"'),
+        ('--output=written', 'refs/heads/--output=written'),
+        ("'--output=written'", "'--output=written'"),
+    ],
+)
+def test_file_history_arguments(name, ref):
+    view = Mock()
+    view.model.currentbranch = name
+    paths = ['A', 'a file', "rock'n'roll"]
+    GitDAG.histories_selected(view, paths)
+    text = view.revtext.setText.call_args[0][0]
+    assert utils.shell_split(text) == [ref, '--', *paths]
+
+
+def test_file_history_without_a_branch():
+    view = Mock()
+    view.model.currentbranch = ''
+    GitDAG.histories_selected(view, ['a file'])
+    text = view.revtext.setText.call_args[0][0]
+    assert utils.shell_split(text) == ['--', 'a file']
+
+
+def test_normal_branch_names_are_not_changed():
+    for name in ('main', 'topic/one', 'caf\u00e9'):
+        assert _branch_ref(name) == name

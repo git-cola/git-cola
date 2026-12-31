@@ -174,9 +174,8 @@ class BranchesTreeWidget(standard.TreeWidget):
                 if status == 0:
                     QtWidgets.QToolTip.showText(event.globalPos(), details, self)
             elif item and item.item_type == ItemType.REF_NAME:
-                ref_name = item.refname
                 status, details, _ = self.context.git.show(
-                    ref_name, decorate=True, no_patch=True
+                    qualified_refname(item), '--', decorate=True, no_patch=True
                 )
                 if status == 0:
                     QtWidgets.QToolTip.showText(event.globalPos(), details, self)
@@ -805,6 +804,18 @@ def get_toplevel_item(item):
         parent = parent.parent()
 
     return parents[-1]
+
+
+def qualified_refname(item):
+    """Return the full ref name, which Git cannot mistake for an option"""
+    root = get_toplevel_item(item)
+    if root.name == N_('Local'):
+        prefix = 'refs/heads/'
+    elif root.name == N_('Remote'):
+        prefix = 'refs/remotes/'
+    else:
+        prefix = 'refs/tags/'
+    return prefix + item.refname
 
 
 class BranchesTreeHelper:

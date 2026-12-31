@@ -1,7 +1,19 @@
 """Tests related to the branches widget"""
+import os
 from unittest.mock import Mock
+from unittest.mock import patch
 
+import pytest
+
+from cola.i18n import N_
 from cola.widgets import branch
+from qtpy import QtCore
+
+from . import helper
+from .helper import app_context
+
+# Prevent unused imports lint errors.
+assert app_context is not None
 
 
 def test_create_tree_entries():
@@ -313,3 +325,51 @@ def _create_item(name, refname, expanded):
     item = branch.BranchTreeWidgetItem(name, branch.ItemType.REF_NAME, refname=refname)
     item.isExpanded = Mock(return_value=expanded)
     return item
+
+
+@pytest.mark.parametrize(
+    'title,prefix,name',
+    [
+        ('Local', 'refs/heads/', '--output=written'),
+        ('Remote', 'refs/remotes/', '--output=written'),
+        ('Remote', 'refs/remotes/', 'origin/topic'),
+        ('Tags', 'refs/tags/', '--output=written'),
+    ],
+)
+def test_tooltip_shows_the_ref_and_not_an_option(app_context, title, prefix, name):
+    """Refs that look like Git options must not be parsed as options"""
+    helper.commit_files()
+    helper.run_git('commit', '--allow-empty', '-m', 'second commit')
+    helper.run_git('update-ref', prefix + name, 'HEAD~1')
+
+    details = _tooltip_text(app_context, title, name)
+
+    assert not os.path.exists('written')
+    assert 'initial commit' in details
+    assert 'second commit' not in details
+
+
+def test_tooltip_annotated_tag(app_context):
+    helper.commit_files()
+    helper.run_git('tag', '-a', '-m', 'tag message', 'v1.0')
+    assert 'tag message' in _tooltip_text(app_context, 'Tags', 'v1.0')
+
+
+def _tooltip_text(context, title, name):
+    """Return the tooltip for the only ref in a branches widget tree"""
+    tree = branch.create_tree_entries([name], '')
+    tree.basename = N_(title)
+    item = branch.create_toplevel_item(
+        tree, branch.ItemType.PLACEHOLDER, leaf_type=branch.ItemType.REF_NAME
+    )
+    root = item
+    while item.childCount():
+        item = item.child(0)
+    assert item is not root
+    widget = Mock(context=context)
+    widget.itemAt.return_value = item
+    event = Mock()
+    event.type.return_value = QtCore.QEvent.ToolTip
+    with patch('cola.widgets.branch.QtWidgets.QToolTip') as tooltip:
+        assert branch.BranchesTreeWidget.event(widget, event)
+    return tooltip.showText.call_args[0][1]
