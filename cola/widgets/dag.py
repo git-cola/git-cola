@@ -2413,27 +2413,28 @@ class Label(QtWidgets.QGraphicsItem):
         QPainterPath = QtGui.QPainterPath
         QRectF = QtCore.QRectF
 
-        width = 72
-        height = 18
-        text_offset = 0
+        metrics = QtGui.QFontMetrics(font)
+        cap_height = metrics.capHeight()
+
+        border = self.border
         spacing = self.item_spacing
-        border_x = self.border + self.text_x_offset
-        border_y = self.border + self.text_y_offset
+        x_offset = self.text_x_offset
+        text_offset = x_offset
 
         item_shape = QPainterPath()
-
-        base_rect = QRectF(0, 0, width, height)
-        base_rect = base_rect.adjusted(-border_x, -border_y, border_x, border_y)
+        base_rect = QRectF(8.0, cap_height, 1.0, 4.25)
         item_shape.addRect(base_rect)
 
         for tag in self.commit.tags:
             display_tag = gitcmds.shorten_ref(tag)
             text_shape = QPainterPath()
-            text_shape.addText(text_offset, 0, font, display_tag)
+            text_shape.addText(text_offset, cap_height, font, display_tag)
             text_rect = text_shape.boundingRect()
-            box_rect = text_rect.adjusted(-border_x, -border_y, border_x, border_y)
+            box_rect = text_rect.adjusted(
+                -x_offset - border - 0.25, -border, x_offset + border + 0.25, border
+            )
             item_shape.addRect(box_rect)
-            text_offset += item_shape.boundingRect().width() + spacing
+            text_offset += text_rect.width() + spacing + border
 
         self._bounding_rect = item_shape.boundingRect()
         self._bounding_rect_font = font
