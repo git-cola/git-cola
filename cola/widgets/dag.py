@@ -2439,7 +2439,7 @@ class Label(QtWidgets.QGraphicsItem):
             text_rect = text_shape.boundingRect()
             box_rect = text_rect.adjusted(-border_x, -border_y, border_x, border_y)
             item_shape.addRect(box_rect)
-            text_offset = item_shape.boundingRect().width() + spacing
+            text_offset += item_shape.boundingRect().width() + spacing
 
         self._bounding_rect = item_shape.boundingRect()
         self._bounding_rect_font = font
