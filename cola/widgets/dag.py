@@ -63,16 +63,6 @@ def git_dag(context, args=None, existing_view=None, show=True):
     return view
 
 
-def _branch_ref(branch):
-    """Return revision text for a branch that Git cannot mistake for an option"""
-    if branch.startswith('-'):
-        branch = 'refs/heads/' + branch
-    # The revision text is split like a shell command, which removes quotes.
-    if "'" in branch or '"' in branch:
-        branch = shlex.quote(branch)
-    return branch
-
-
 def _refspec_cmdline(context, refspec, suffix=''):
     """Prepare a refspec for use with shlex or in command lines.
 

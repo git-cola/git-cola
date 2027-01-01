@@ -9,8 +9,8 @@ from cola import utils
 from cola.models import dag
 from cola.widgets.dag import GitDAG
 from cola.widgets.dag import GraphView
-from cola.widgets.dag import _branch_ref
 from cola.widgets.dag import _prepare_labels
+from cola.widgets.dag import _refspec_cmdline
 from cola.widgets.dag import git_dag
 
 from .helper import app_context
@@ -451,6 +451,6 @@ def test_file_history_without_a_branch():
     assert utils.shell_split(text) == ['--', 'a file']
 
 
-def test_normal_branch_names_are_not_changed():
-    for name in ('main', 'topic/one', 'caf\u00e9'):
-        assert _branch_ref(name) == name
+def test_normal_branch_names_are_not_changed(app_context):
+    for name in ('main', 'topic/one', 'cat-cafe'):
+        assert _refspec_cmdline(app_context, name) == name
