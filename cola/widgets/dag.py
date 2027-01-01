@@ -2871,8 +2871,7 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
     def layout_commits(self):
         positions = self.position_nodes()
 
-        # Each edge is accounted in two commits. Hence, accumulate invalid
-        # edges to prevent double edge invalidation.
+        # A set is used because each edge is seen twice in the traversal.
         invalid_edges = set()
 
         for oid, (x_val, y_val) in positions.items():
