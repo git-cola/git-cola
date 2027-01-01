@@ -3319,5 +3319,3 @@ def sort_by_generation(commits):
 # ========
 # oid -- Git objects IDs (i.e. SHA-1 / SHA-256 IDs)
 # ref -- Git references that resolve to a commit-ish (HEAD, branches, tags)
-# oid -- Git objects IDs (i.e. SHA-1 / SHA-256 IDs)
-# ref -- Git references that resolve to a commit-ish (HEAD, branches, tags)
