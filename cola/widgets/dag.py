@@ -2644,6 +2644,42 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
         )
 
         qtutils.add_action(
+            self,
+            N_('Scroll to Top'),
+            self._with_scrollbar(lambda scroll: scroll.setValue(scroll.minimum())),
+            hotkeys.HOME,
+        )
+
+        qtutils.add_action(
+            self,
+            N_('Scroll to Bottom'),
+            self._with_scrollbar(lambda scroll: scroll.setValue(scroll.maximum())),
+            hotkeys.END,
+        )
+
+        qtutils.add_action(
+            self,
+            N_('Scroll Down'),
+            self._with_scrollbar(
+                lambda scroll: scroll.setValue(
+                    min(scroll.value() + scroll.pageStep() // 2, scroll.maximum())
+                )
+            ),
+            hotkeys.PRIMARY_ACTION,
+        )
+
+        qtutils.add_action(
+            self,
+            N_('Scroll Up'),
+            self._with_scrollbar(
+                lambda scroll: scroll.setValue(
+                    max(scroll.value() - scroll.pageStep() // 2, scroll.minimum())
+                )
+            ),
+            hotkeys.SECONDARY_ACTION,
+        )
+
+        qtutils.add_action(
             self, N_('Select Child'), self._select_child, hotkeys.MOVE_UP_TERTIARY
         )
 
@@ -3328,6 +3364,17 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
         self.x_min = x_min
 
         return positions
+
+    def _with_scrollbar(self, func):
+        """Return a continuation function that acts on the vertical scrollbar"""
+
+        def callback():
+            scrollbar = self.verticalScrollBar()
+            if not scrollbar:
+                return
+            func(scrollbar)
+
+        return callback
 
     # Qt overrides
     def contextMenuEvent(self, event):
