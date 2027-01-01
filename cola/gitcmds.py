@@ -4,7 +4,6 @@ import json
 import os
 import re
 from collections.abc import Iterator
-from enum import Enum
 from io import StringIO
 from typing import TYPE_CHECKING
 from typing import Any
@@ -21,6 +20,7 @@ from .git import MISSING_BLOB_SHA256
 from .git import REMOTES_PREFIX
 from .git import STDOUT
 from .git import TAGS_PREFIX
+from .git import RefType
 from .i18n import N_
 from .interaction import Interaction
 from .models import dag
@@ -30,12 +30,6 @@ if TYPE_CHECKING:
     from .app import ApplicationContext
     from .git import Git
     from .types import TextType
-
-
-class RefType(Enum):
-    LOCAL_BRANCH = 0
-    REMOTE_BRANCH = 1
-    TAG = 2
 
 
 def add(

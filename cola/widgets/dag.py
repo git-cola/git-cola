@@ -1,6 +1,5 @@
 from __future__ import annotations
 import collections
-import enum
 import itertools
 import math
 import shlex
@@ -23,10 +22,13 @@ from .. import qtcompat
 from .. import qtutils
 from .. import utils
 from .. import version
+from ..git import CHERRY_PICK_HEAD
 from ..git import HEAD
 from ..git import HEADS_PREFIX
+from ..git import MERGE_HEAD
 from ..git import REMOTES_PREFIX
 from ..git import TAGS_PREFIX
+from ..git import RefType
 from ..i18n import N_
 from ..models import dag
 from ..models import main
@@ -740,13 +742,6 @@ GRAPH_PREV_ROW_ROLE = Qt.UserRole + 2
 COMMIT_ROLE = Qt.UserRole + 3
 
 
-class RefType(enum.Enum):
-    LOCAL = 'local'
-    REMOTE = 'remote'
-    TAG = 'tag'
-    OTHER = 'other'
-
-
 def _parse_ref(ref: str) -> tuple[str, str | None, str | None, RefType]:
     """Return display properties for a decorated ref:
 
@@ -760,14 +755,18 @@ def _parse_ref(ref: str) -> tuple[str, str | None, str | None, RefType]:
         slash = display_text.find('/')
         remote_name = display_text[:slash]
         branch_name = display_text[slash + 1 :] if slash >= 0 else None
-        return display_text, f'{remote_name}/\u2026', branch_name, RefType.REMOTE
+        return display_text, f'{remote_name}/\u2026', branch_name, RefType.REMOTE_BRANCH
     if ref.startswith(TAGS_PREFIX):
         name = ref[len(TAGS_PREFIX) :]
         return name, name, name, RefType.TAG
     if ref.startswith(HEADS_PREFIX):
         name = ref[len(HEADS_PREFIX) :]
-        return name, name, name, RefType.LOCAL
-    return ref, ref, None, RefType.OTHER
+        return name, name, name, RefType.LOCAL_BRANCH
+    if ref in (CHERRY_PICK_HEAD, HEAD, MERGE_HEAD):
+        ref_type = RefType.SYMBOLIC
+    else:
+        ref_type = RefType.OTHER
+    return ref, ref, None, ref_type
 
 
 def _prepare_labels(refs: list[str]) -> list[tuple[str, str, str | None]]:
@@ -787,12 +786,16 @@ def _prepare_labels(refs: list[str]) -> list[tuple[str, str, str | None]]:
     for ref in refs:
         if ref == HEAD:
             continue
-
         display, condensed, branch_name, ref_type = _parse_ref(ref)
-        if ref_type in (RefType.OTHER, RefType.TAG) or branch_name is None:
+        if (
+            ref_type in (RefType.OTHER, RefType.SYMBOLIC, RefType.TAG)
+            or branch_name is None
+        ):
             non_group.append((ref, display))
             continue
-        groups[branch_name].append((ref, ref_type == RefType.LOCAL, display, condensed))
+        groups[branch_name].append(
+            (ref, ref_type == RefType.LOCAL_BRANCH, display, condensed)
+        )
 
     # non grouped special refs go first
     result: list[tuple[str, str, str | None]] = []

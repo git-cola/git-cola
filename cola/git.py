@@ -4,6 +4,7 @@ import os
 import subprocess
 import threading
 import time
+from enum import Enum
 from functools import partial
 from os.path import join
 from typing import TYPE_CHECKING
@@ -46,6 +47,17 @@ OID_LENGTH_SHA1 = 40
 OID_LENGTH_SHA256 = 64
 
 _index_lock = threading.Lock()
+
+
+class RefType(Enum):
+    """A ref can be any of these flavors of refs"""
+
+    LOCAL_BRANCH = 0
+    REMOTE_BRANCH = 1
+    TAG = 2
+    SYMBOLIC = 3
+    OBJECT_ID = 4
+    OTHER = 5
 
 
 def dashify(value: str) -> str:
