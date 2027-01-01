@@ -2741,7 +2741,7 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
             items.append(self.items[commit.oid])
 
         bounds = self.scene().itemsBoundingRect()
-        bounds.adjust(-64, 0, 0, 0)
+        bounds.adjust(-512, -64, 256, 256)
         self.setSceneRect(bounds)
         self.fit_view_to_items(items)
 
