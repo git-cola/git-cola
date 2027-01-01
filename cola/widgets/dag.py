@@ -2424,8 +2424,9 @@ class Label(QtWidgets.QGraphicsItem):
         item_shape.addRect(base_rect)
 
         for tag in self.commit.tags:
+            display_tag = gitcmds.shorten_ref(tag)
             text_shape = QPainterPath()
-            text_shape.addText(text_offset, 0, font, tag)
+            text_shape.addText(text_offset, 0, font, display_tag)
             text_rect = text_shape.boundingRect()
             box_rect = text_rect.adjusted(-border_x, -border_y, border_x, border_y)
             item_shape.addRect(box_rect)
@@ -2447,24 +2448,18 @@ class Label(QtWidgets.QGraphicsItem):
         spacing = self.item_spacing
         QRectF = QtCore.QRectF
 
-        remotes_len = len(REMOTES_PREFIX)
-        tags_len = len(TAGS_PREFIX)
-        heads_len = len(HEADS_PREFIX)
-
         for tag in self.commit.tags:
+            display_tag = gitcmds.shorten_ref(tag)
             if tag == HEAD:
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.remote_color)
             elif tag.startswith(REMOTES_PREFIX):
-                tag = tag[remotes_len:]
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.other_color)
             elif tag.startswith(TAGS_PREFIX):
-                tag = tag[tags_len:]
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.remote_color)
             elif tag.startswith(HEADS_PREFIX):
-                tag = tag[heads_len:]
                 painter.setPen(self.head_pen)
                 painter.setBrush(self.head_color)
             else:
@@ -2472,12 +2467,12 @@ class Label(QtWidgets.QGraphicsItem):
                 painter.setBrush(self.other_color)
 
             text_rect = painter.boundingRect(
-                QRectF(text_offset, 0, 0, 0), Qt.TextSingleLine, tag
+                QRectF(text_offset, 0, 0, 0), Qt.TextSingleLine, display_tag
             )
             box_rect = text_rect.adjusted(-x_offset, -y_offset, x_offset, y_offset)
 
             painter.drawRoundedRect(box_rect, border, border)
-            painter.drawText(text_rect, Qt.TextSingleLine, tag)
+            painter.drawText(text_rect, Qt.TextSingleLine, display_tag)
             text_offset += text_rect.width() + spacing
 
 

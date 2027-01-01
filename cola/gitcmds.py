@@ -15,9 +15,12 @@ from . import utils
 from . import version
 from .git import EMPTY_TREE_SHA1
 from .git import EMPTY_TREE_SHA256
+from .git import HEADS_PREFIX
 from .git import MISSING_BLOB_SHA1
 from .git import MISSING_BLOB_SHA256
+from .git import REMOTES_PREFIX
 from .git import STDOUT
+from .git import TAGS_PREFIX
 from .i18n import N_
 from .interaction import Interaction
 from .models import dag
@@ -1449,3 +1452,18 @@ def is_valid_ref(context: ApplicationContext, ref: str) -> bool:
     """Is the provided Git ref a valid refname?"""
     status, _, _ = context.git.rev_parse(ref, quiet=True, verify=True, _readonly=True)
     return status == 0
+
+
+def shorten_ref(refname):
+    """Shorten a refname for display"""
+    heads_len = len(HEADS_PREFIX)
+    remotes_len = len(REMOTES_PREFIX)
+    tags_len = len(TAGS_PREFIX)
+
+    if refname.startswith(REMOTES_PREFIX):
+        refname = refname[remotes_len:]
+    elif refname.startswith(TAGS_PREFIX):
+        refname = refname[tags_len:]
+    elif refname.startswith(HEADS_PREFIX):
+        refname = refname[heads_len:]
+    return refname
