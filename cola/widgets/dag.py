@@ -1403,6 +1403,11 @@ class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
             self.clicked = None
         else:
             self.clicked = item.commit
+
+        if event.button() == Qt.LeftButton and event.modifiers() & Qt.AltModifier:
+            qtutils.set_clipboard(item.commit.oid)
+            event.accept()
+            return
         if event.button() == Qt.RightButton:
             event.accept()
             return
@@ -2172,28 +2177,37 @@ class Edge(QtWidgets.QGraphicsItem):
                 selected.append(source_commit)
             else:
                 selected = [source_commit]
+            graphview.clicked = source_commit
             graphview.commits_selected.emit(selected)
+
         elif source_selected and not dest_selected:
             # If just the source is selected then select the destination.
             if ctrl_held:
                 selected.remove(source_commit)
+                if graphview.clicked is source_commit:
+                    graphview.clicked = None
             elif shift_held:
                 selected.append(dest_commit)
+                graphview.clicked = dest_commit
             else:
                 selected = [dest_commit]
+                graphview.clicked = dest_commit
             graphview.commits_selected.emit(selected)
+
         elif dest_selected and not source_selected:
             # If just the destination is selected then select the source.
             if ctrl_held or shift_held:
                 selected.append(source_commit)
             else:
                 selected = [source_commit]
+            graphview.clicked = source_commit
             graphview.commits_selected.emit(selected)
-        elif source_selected and dest_selected:
+        elif source_selected and dest_selected and ctrl_held:
             # If both are selected then deselect the source when Ctrl is held.
-            if ctrl_held:
-                selected.remove(source_commit)
-                graphview.commits_selected.emit(selected)
+            selected.remove(source_commit)
+            if graphview.clicked is source_commit:
+                graphview.clicked = None
+            graphview.commits_selected.emit(selected)
 
 
 class EdgeColor:
@@ -2393,6 +2407,18 @@ class Label(QtWidgets.QGraphicsItem):
         QtWidgets.QGraphicsItem.__init__(self)
         self.setFlag(QtWidgets.QGraphicsItem.ItemNegativeZStacksBehindParent)
         self.setZValue(-1)
+        self.setCursor(Qt.PointingHandCursor)
+        self.setToolTip(
+            commit.oid[:12]
+            + ': '
+            + commit.summary
+            + '\n\n'
+            + N_(
+                'Alt + Click: copy the commit ID.\nbranch/tag/ref name.\n'
+                'Ctrl + Alt + Click: copy the branch/tag/ref name.\n'
+                'Shift + Alt Click: copy the fully qualified refs name.'
+            )
+        )
         self.commit = commit
         # Cached bounding rect and the font it was computed for. The rect only
         # depends on the (immutable) tags and the label font, so it is computed
@@ -2401,6 +2427,7 @@ class Label(QtWidgets.QGraphicsItem):
         # expensive to repeat.
         self._bounding_rect = None
         self._bounding_rect_font = None
+        self._text_offsets = []
 
     def type(self):
         return self.item_type
@@ -2445,12 +2472,14 @@ class Label(QtWidgets.QGraphicsItem):
         font = cache.label_font()
         painter.setFont(font)
 
-        text_offset = 3
+        initial_text_offset = 3.0
+        text_offset = initial_text_offset
         border = self.border
         x_offset = self.text_x_offset
         y_offset = self.text_y_offset
         spacing = self.item_spacing
         QRectF = QtCore.QRectF
+        self._text_offsets = []
 
         for tag in self.commit.tags:
             display_tag = gitcmds.shorten_ref(tag)
@@ -2477,28 +2506,61 @@ class Label(QtWidgets.QGraphicsItem):
 
             painter.drawRoundedRect(box_rect, border, border)
             painter.drawText(text_rect, Qt.TextSingleLine, display_tag)
+            self._text_offsets.append(text_offset - initial_text_offset)
             text_offset += text_rect.width() + spacing
 
     def mousePressEvent(self, event):
-        if not self.commit.tags:
-            super().mousePressEvent(event)
-            return
+        """Select commits and copy to the clipboard when clicking with modifiers"""
         event.accept()
 
-        # Select the commit if it's not selected.
         scene = self.scene()
         graphview = scene.parent()
         selected = graphview.selected_oids()
+        modifiers = event.modifiers()
+        ctrl_held = modifiers & Qt.ControlModifier
+        alt_held = modifiers & Qt.AltModifier
+        shift_held = modifiers & Qt.ShiftModifier
+
+        if alt_held:
+            clicked_x = event.pos().x()
+            ref = self.commit.tags[0] if self.commit.tags else self.commit.oid
+            # self._text_offsets is a parallel list to commit.tags and contains the
+            # offsets corresponding to each box's left edge. If the click position
+            # is past this offset then that is the index corresponding to the
+            # ref name that was clicked.
+            for idx, offset in reversed(list(enumerate(self._text_offsets))):
+                if clicked_x >= offset:
+                    ref = self.commit.tags[idx]
+                    break
+            if ctrl_held:
+                # Ctrl + Alt + click: copy the ref name.
+                ref = gitcmds.shorten_ref(ref)
+                qtutils.set_clipboard(ref)
+            elif shift_held:
+                # Shift + Alt + click: copy the fully qualified ref name.
+                qtutils.set_clipboard(ref)
+            else:
+                # Alt + click: copy the commit ID.
+                qtutils.set_clipboard(self.commit.oid)
+            return
+
         if self.commit in selected:
-            if event.modifiers() & Qt.ControlModifier:
+            # If we are not copying then possibly modify the selection.
+            if ctrl_held:
                 selected.remove(self.commit)
                 graphview.commits_selected.emit(selected)
+                if graphview.clicked is self.commit:
+                    graphview.clicked = None
+            return
         else:
-            if event.modifiers() & Qt.ShiftModifier:
+            # Select the commit if it's not selected.
+            if shift_held:
                 selected.append(self.commit)
             else:
                 selected = [self.commit]
+            graphview.clicked = self.commit
             graphview.commits_selected.emit(selected)
+            return
 
 
 class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
@@ -3284,6 +3346,12 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
             return
         if event.button() == Qt.LeftButton:
             self.pressed = True
+            if event.modifiers() & Qt.AltModifier:
+                item = self.itemAt(event.pos())
+                if isinstance(item, Commit):
+                    qtutils.set_clipboard(item.commit.oid)
+                    event.accept()
+
         self.handle_event(QtWidgets.QGraphicsView.mousePressEvent, event)
 
     def mouseMoveEvent(self, event):

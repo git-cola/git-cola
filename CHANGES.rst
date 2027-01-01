@@ -13,7 +13,11 @@ Usability, bells and whistles
 * The Git DAG graph view now selects the parent commit associated with an edge when
   edges are clicked. This makes it easier to navigate the history.
 
-* The Git DAG graph view now selects a commit when one of its ref name label is clicked.
+* The Git DAG graph view now selects a commit when one of its ref name labels is clicked.
+
+* The Git DAG graph view now copies commit IDs to the clipboard on ``Alt + click``.
+  Ref names are copied using ``Ctrl + Alt + click`` on the ref name label.
+  Fully qualified ref names are copied on ``Shift + Alt + click``.
 
 Fixes
 -----
