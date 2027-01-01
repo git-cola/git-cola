@@ -94,20 +94,24 @@ def main():
         suffix = ''
 
     snippet = (
-        "%(indent)sdict(name=%(name_q)s, title=N_('%(title)s')),%(suffix)s")
+        "%(indent)s{'name': %(name_q)s, 'title': N_('%(title)s')},%(suffix)s"
+    )
 
     title_snippet = (
-        "%(indent)sdict(name=%(name_q)s,\n"
-        "%(indent)s     title=N_('%(title)s')),%(suffix)s")
+        "%(indent)s{'name': %(name_q)s,\n"
+        "%(indent)s 'title': N_('%(title)s')},%(suffix)s"
+    )
 
     email_snippet = (
-        "%(indent)sdict(name=%(name_q)s, title=N_('%(title)s'),\n"
-        "%(indent)s     email=mailto(%(email_q)s, contact, palette)),%(suffix)s")
+        "%(indent)s{'name': %(name_q)s, 'title': N_('%(title)s'),\n" +
+        "%(indent)s 'email': mailto(%(email_q)s, contact, palette)},%(suffix)s"
+    )
 
     title_email_snippet = (
-        "%(indent)sdict(name=%(name_q)s,\n"
-        "%(indent)s     title=N_('%(title)s'),\n"
-        "%(indent)s     email=mailto(%(email_q)s, contact, palette)),%(suffix)s")
+        "%(indent)s{'name': %(name_q)s,\n"
+        "%(indent)s 'title': N_('%(title)s'),\n"
+        "%(indent)s 'email': mailto(%(email_q)s, contact, palette)},%(suffix)s"
+    )
 
     committers = get_committers(git, 'HEAD', sans_qtpy, '--', *pathspecs)
     for idx, (count, name) in enumerate(committers):
