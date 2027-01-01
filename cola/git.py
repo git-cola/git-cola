@@ -440,6 +440,8 @@ def transform_kwargs(**kwargs) -> list[str | Any]:
     types_to_stringify = (str, float, int)
 
     for k, value in kwargs.items():
+        if k.startswith('_'):
+            continue
         if len(k) == 1:
             dashes = '-'
             equals = ''

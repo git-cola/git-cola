@@ -30,6 +30,9 @@ Fixes
   (`#1698 <https://github.com/git-cola/git-cola/issues/1698>`_)
   (`#1699 <https://github.com/git-cola/git-cola/pull/1699>`_)
 
+* The ``git`` command logging was sometimes including non-existent flags.
+  (`#1700 <https://github.com/git-cola/git-cola/issues/1700>`_)
+
 Translations
 ------------
 * Updated Japanese translation.
