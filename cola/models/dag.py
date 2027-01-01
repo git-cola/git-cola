@@ -109,6 +109,7 @@ class Commit:
         'oid',
         'parents',
         'parsed',
+        'refs',
         'row',
         'summary',
         'tags',
@@ -122,6 +123,7 @@ class Commit:
         self.summary: str | None = None
         self.parents: list[Commit] = []
         self.children = []
+        self.refs: list[str] = []
         self.tags: list[str] = []
         self.branches = []
         self.email: str | None = None
@@ -139,7 +141,7 @@ class Commit:
         self.oid = log_entry[:oid_len]
         after_oid = log_entry[oid_len + 1 :]
         details = after_oid.split(sep, 5)
-        (parents, tags, author, authdate, email, summary) = details
+        (parents, refs, author, authdate, email, summary) = details
 
         self.summary = summary if summary else ''
         self.author = author if author else ''
@@ -157,21 +159,24 @@ class Commit:
                 generation = max(parent.generation + 1, generation)
             self.generation = generation
 
-        if tags:
-            for tag in tags[2:-1].split(', '):
-                self.add_label(tag)
+        if refs:
+            for ref in refs[2:-1].split(', '):
+                self.add_label(ref)
 
         self.parsed = True
         return self
 
-    def add_label(self, tag: str) -> None:
+    def add_label(self, ref: str) -> None:
         """Add tag/branch labels from `git log --decorate ....`"""
-        tag = tag.removeprefix('tag: ')  # strip off "tag: " leaving refs/tags/
-        if tag.startswith(git.HEADS_PREFIX):
-            branch = tag[len(git.HEADS_PREFIX) :]
-            self.branches.append(branch)
-        if tag.endswith('/HEAD'):
+        ref = ref.removeprefix('tag: ')  # strip off "tag: " leaving refs/tags/
+        if ref.endswith('/HEAD'):
             return
+        if ref.startswith(git.HEADS_PREFIX):
+            branch = ref[len(git.HEADS_PREFIX) :]
+            self.branches.append(branch)
+        elif ref.startswith(git.TAGS_PREFIX):
+            tag = ref[len(git.TAGS_PREFIX) :]
+            self.tags.append(tag)
 
         # Git 2.4 Release Notes (draft)
         # =============================
@@ -202,11 +207,11 @@ class Commit:
         #
         # C.f. http://thread.gmane.org/gmane.linux.kernel/1931234
         head_arrow = 'HEAD -> '
-        if tag.startswith(head_arrow):
-            self.tags.append('HEAD')
-            self.add_label(tag[len(head_arrow) :])
+        if ref.startswith(head_arrow):
+            self.refs.append('HEAD')
+            self.add_label(ref[len(head_arrow) :])
         else:
-            self.tags.append(tag)
+            self.refs.append(ref)
 
     def __str__(self) -> str | None:
         return self.oid
@@ -218,6 +223,7 @@ class Commit:
             'author': self.author,
             'authdate': self.authdate,
             'parents': [p.oid for p in self.parents],
+            'refs': self.refs,
             'tags': self.tags,
         }
 

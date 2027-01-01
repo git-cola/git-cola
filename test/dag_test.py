@@ -349,7 +349,7 @@ def test_recompute_grid_reserves_column_until_merge_lands():
 def test_alloc_cell_avoids_overlapping_branch_labels():
     m0 = _make_commit('m0')
     m1 = _make_commit('m1', parents=[m0])
-    m1.tags = ['refs/heads/main']
+    m1.refs = ['refs/heads/main']
     b0 = _make_commit('b0', parents=[m0])
 
     view = _run_layout([m0, m1, b0])

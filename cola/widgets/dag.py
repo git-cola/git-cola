@@ -952,12 +952,12 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
         label_x = rect.left() + self._graph_width(row, prev_row) + 8
         labels_width = 0
 
-        if commit and commit.tags:
+        if commit and commit.refs:
             painter.setFont(option.font)
             tree = self.parent()
             item = tree.itemFromIndex(index) if tree else None
             labels_width = self._draw_labels(
-                painter, mid_y, commit.tags, label_x, option.fontMetrics, item
+                painter, mid_y, commit.refs, label_x, option.fontMetrics, item
             )
 
         text = index.data(Qt.DisplayRole)
@@ -982,7 +982,7 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
         self,
         painter: QtGui.QPainter | None,
         y: int,
-        tags: list[str],
+        refs: list[str],
         start_x: int,
         font_metrics: QtGui.QFontMetrics,
         item: object | None,
@@ -992,17 +992,17 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
         x_offset = self.LABEL_TEXT_OFFSET
         y_offset = 0
 
-        for i, (tag, display_text, condensed_text) in enumerate(_prepare_labels(tags)):
+        for i, (ref, display_text, condensed_text) in enumerate(_prepare_labels(refs)):
             pen = self.text_pen
             brush = self.other_color
 
-            if tag == HEAD:
+            if ref == HEAD:
                 brush = self.remote_color
-            elif tag.startswith(REMOTES_PREFIX):
+            elif ref.startswith(REMOTES_PREFIX):
                 pass
-            elif tag.startswith(TAGS_PREFIX):
+            elif ref.startswith(TAGS_PREFIX):
                 brush = self.remote_color
-            elif tag.startswith(HEADS_PREFIX):
+            elif ref.startswith(HEADS_PREFIX):
                 pen = self.head_pen
                 brush = self.head_color
 
@@ -1033,9 +1033,9 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
 
         return current_x - start_x
 
-    def _labels_width(self, font_metrics: QtGui.QFontMetrics, tags: list[str]):
+    def _labels_width(self, font_metrics: QtGui.QFontMetrics, refs: list[str]):
         """Calculate total width needed for all labels."""
-        return self._draw_labels(None, 0, tags, 0, font_metrics, None)
+        return self._draw_labels(None, 0, refs, 0, font_metrics, None)
 
     def _label_shown_text(
         self,
@@ -1082,8 +1082,8 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
         commit = index.data(COMMIT_ROLE)
 
         labels_width = 0
-        if commit and commit.tags:
-            labels_width = self._labels_width(option.fontMetrics, commit.tags)
+        if commit and commit.refs:
+            labels_width = self._labels_width(option.fontMetrics, commit.refs)
 
         # Add space for text if present.
         text = index.data(Qt.DisplayRole)
@@ -1107,7 +1107,7 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
     ) -> tuple[int, bool]:
         """Return (index, is_condensed) if pos is over a label, else (-1, False)."""
         commit = index.data(COMMIT_ROLE)
-        if not commit or not commit.tags:
+        if not commit or not commit.refs:
             return -1, False
         row = index.data(GRAPH_ROW_ROLE)
         prev_row = index.data(GRAPH_PREV_ROW_ROLE)
@@ -1116,7 +1116,7 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
         mid_y = rect.center().y()
         text_height = font_metrics.height()
         for i, (_, display_text, condensed_text) in enumerate(
-            _prepare_labels(commit.tags)
+            _prepare_labels(commit.refs)
         ):
             _, text_width = self._label_shown_text(
                 condensed_text, display_text, font_metrics, item, i
@@ -1334,15 +1334,14 @@ class CommitTreeWidget(standard.TreeWidget, ViewerMixin):
         """Add commits to the tree"""
         self.commits.extend(commits)
         items = []
-        head = 'HEAD'
         head_oid = None
         for commit in reversed(commits):
             item = CommitTreeWidgetItem(commit)
             items.append(item)
             self.oidmap[commit.oid] = item
-            for tag in commit.tags:
-                self.oidmap[tag] = item
-                if tag == head:
+            for ref in commit.refs:
+                self.oidmap[ref] = item
+                if ref == HEAD:
                     head_oid = commit.oid
 
         self.insertTopLevelItems(0, items)
@@ -1857,8 +1856,8 @@ class GitDAG(standard.MainWindow):
         # Keep track of commits
         for commit_obj in commits:
             self.commits[commit_obj.oid] = commit_obj
-            for tag in commit_obj.tags:
-                self.commits[tag] = commit_obj
+            for ref in commit_obj.refs:
+                self.commits[ref] = commit_obj
         # The treewidget is quick to update.  The graphview is slower when updating
         # incrementally so it is updated just once at thread_end() once all commits have
         # been gathered.
@@ -2312,7 +2311,7 @@ class Commit(QtWidgets.QGraphicsItem):
         self.setCursor(cursor)
         self.setToolTip(commit.oid[:12] + ': ' + commit.summary)
 
-        if commit.tags:
+        if commit.refs:
             self.label = label = Label(commit)
             label.setParentItem(self)
             label.setPos(xpos + 1, -self.commit_radius / 2.0)
@@ -2452,10 +2451,10 @@ class Label(QtWidgets.QGraphicsItem):
         base_rect = QRectF(8.0, cap_height, 1.0, 4.25)
         item_shape.addRect(base_rect)
 
-        for tag in self.commit.tags:
-            display_tag = gitcmds.shorten_ref(tag)
+        for ref in self.commit.refs:
+            display_ref = gitcmds.shorten_ref(ref)
             text_shape = QPainterPath()
-            text_shape.addText(text_offset, cap_height, font, display_tag)
+            text_shape.addText(text_offset, cap_height, font, display_ref)
             text_rect = text_shape.boundingRect()
             box_rect = text_rect.adjusted(
                 -x_offset - border - 0.25, -border, x_offset + border + 0.25, border
@@ -2481,18 +2480,18 @@ class Label(QtWidgets.QGraphicsItem):
         QRectF = QtCore.QRectF
         self._text_offsets = []
 
-        for tag in self.commit.tags:
-            display_tag = gitcmds.shorten_ref(tag)
-            if tag == HEAD:
+        for ref in self.commit.refs:
+            display_ref = gitcmds.shorten_ref(ref)
+            if ref == HEAD:
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.remote_color)
-            elif tag.startswith(REMOTES_PREFIX):
+            elif ref.startswith(REMOTES_PREFIX):
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.other_color)
-            elif tag.startswith(TAGS_PREFIX):
+            elif ref.startswith(TAGS_PREFIX):
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.remote_color)
-            elif tag.startswith(HEADS_PREFIX):
+            elif ref.startswith(HEADS_PREFIX):
                 painter.setPen(self.head_pen)
                 painter.setBrush(self.head_color)
             else:
@@ -2500,12 +2499,12 @@ class Label(QtWidgets.QGraphicsItem):
                 painter.setBrush(self.other_color)
 
             text_rect = painter.boundingRect(
-                QRectF(text_offset, 0, 0, 0), Qt.TextSingleLine, display_tag
+                QRectF(text_offset, 0, 0, 0), Qt.TextSingleLine, display_ref
             )
             box_rect = text_rect.adjusted(-x_offset, -y_offset, x_offset, y_offset)
 
             painter.drawRoundedRect(box_rect, border, border)
-            painter.drawText(text_rect, Qt.TextSingleLine, display_tag)
+            painter.drawText(text_rect, Qt.TextSingleLine, display_ref)
             self._text_offsets.append(text_offset - initial_text_offset)
             text_offset += text_rect.width() + spacing
 
@@ -2523,14 +2522,14 @@ class Label(QtWidgets.QGraphicsItem):
 
         if alt_held:
             clicked_x = event.pos().x()
-            ref = self.commit.tags[0] if self.commit.tags else self.commit.oid
-            # self._text_offsets is a parallel list to commit.tags and contains the
+            ref = self.commit.refs[0] if self.commit.refs else self.commit.oid
+            # self._text_offsets is a parallel list to commit.refs and contains the
             # offsets corresponding to each box's left edge. If the click position
             # is past this offset then that is the index corresponding to the
             # ref name that was clicked.
             for idx, offset in reversed(list(enumerate(self._text_offsets))):
                 if clicked_x >= offset:
-                    ref = self.commit.tags[idx]
+                    ref = self.commit.refs[idx]
                     break
             if ctrl_held:
                 # Ctrl + Alt + click: copy the ref name.
@@ -2954,7 +2953,7 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
         for commit in commits:
             item = Commit(commit)
             self.items[commit.oid] = item
-            for ref in commit.tags:
+            for ref in commit.refs:
                 self.items[ref] = item
             scene.addItem(item)
 
@@ -3149,11 +3148,11 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
         columns[col] = 1
         return col
 
-    def alloc_cell(self, column, tags):
+    def alloc_cell(self, column, refs):
         # Get empty cell from frontier.
         cell_row = self.frontier[column]
 
-        if tags:
+        if refs:
             # Prevent overlapping of tag with cells already allocated a row.
             if self.x_off > 0:
                 can_overlap = list(range(column + 1, self.max_column + 1))
@@ -3163,7 +3162,7 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
                 if value in self.frontier:
                     cell_row = max(cell_row, self.frontier[value])
 
-        # Avoid overlapping with tags of commits at cell_row.
+        # Avoid overlapping with refs of commits at cell_row.
         if self.x_off > 0:
             can_overlap = range(self.min_column, column)
         else:
@@ -3179,7 +3178,7 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
                 break
             # Note that all checks should be made for new cell_row value.
 
-        if tags:
+        if refs:
             self.tagged_cells.add((column, cell_row))
 
         # Propagate frontier.
@@ -3240,7 +3239,7 @@ class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
                 if parent.row is not None:
                     self.propagate_frontier(node.column, parent.row + 1)
 
-            node.row = self.alloc_cell(node.column, node.tags)
+            node.row = self.alloc_cell(node.column, node.refs)
 
             # Release columns that were kept reserved for branches merging
             # into this commit now that the merge node has been placed.
