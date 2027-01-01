@@ -10,6 +10,9 @@ Usability, bells and whistles
   (`#1674 <https://github.com/git-cola/git-cola/pull/1674>`_)
   (`#1695 <https://github.com/git-cola/git-cola/pull/1695>`_)
 
+* Clicking on the edges in Git DAG's graph view will select the parent commit
+  associated with that edge. This makes it easier to navigate the history.
+
 Fixes
 -----
 * Some of the translations contained missing format strings that could prevent the app

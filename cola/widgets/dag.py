@@ -2042,19 +2042,19 @@ class Cache:
 
 class Edge(QtWidgets.QGraphicsItem):
     item_type = qtutils.standard_item_type_value(1)
+    pen_width = 2.0
 
     def __init__(self, source, dest):
         QtWidgets.QGraphicsItem.__init__(self)
 
-        self.setAcceptedMouseButtons(Qt.NoButton)
         self.source = source
         self.dest = dest
         self.commit = source.commit
+        self.setFlag(QtWidgets.QGraphicsItem.ItemNegativeZStacksBehindParent)
         self.setZValue(-2)
-
-        self.recompute_bound()
         self.path = None
         self.path_valid = False
+        self.bound = None
 
         # Choose a new color for new branch edges
         if self.source.x() < self.dest.x():
@@ -2067,19 +2067,7 @@ class Edge(QtWidgets.QGraphicsItem):
             color = EdgeColor.current()
             line = Qt.SolidLine
 
-        self.pen = QtGui.QPen(color, 2.0, line, Qt.SquareCap, Qt.RoundJoin)
-
-    def recompute_bound(self):
-        dest_pt = Commit.item_bbox.center()
-
-        self.source_pt = self.mapFromItem(self.source, dest_pt)
-        self.dest_pt = self.mapFromItem(self.dest, dest_pt)
-        self.line = QtCore.QLineF(self.source_pt, self.dest_pt)
-
-        width = self.dest_pt.x() - self.source_pt.x()
-        height = self.dest_pt.y() - self.source_pt.y()
-        rect = QtCore.QRectF(self.source_pt, QtCore.QSizeF(width, height))
-        self.bound = rect.normalized()
+        self.pen = QtGui.QPen(color, self.pen_width, line, Qt.SquareCap, Qt.RoundJoin)
 
     def commits_were_invalidated(self):
         self.recompute_bound()
@@ -2091,11 +2079,16 @@ class Edge(QtWidgets.QGraphicsItem):
         # Hence, just queue redrawing.
         self.update()
 
+    def recompute_bound(self):
+        self.bound = None
+
     # Qt overrides
     def type(self):
         return self.item_type
 
     def boundingRect(self):
+        if self.bound is None:
+            self.bound = self.hitShape().boundingRect()
         return self.bound
 
     def recompute_path(self):
@@ -2149,11 +2142,65 @@ class Edge(QtWidgets.QGraphicsItem):
         self.path = path
         self.path_valid = True
 
+    def hitShape(self):
+        """Use the stroked shape to provide accurate hit tracking"""
+        if not self.path_valid:
+            self.recompute_path()
+        stroker = QtGui.QPainterPathStroker()
+        stroker.setWidth(self.pen_width)
+        return stroker.createStroke(self.path)
+
+    def shape(self):
+        """An Edge's shape is the same as its hit shape"""
+        return self.hitShape()
+
     def paint(self, painter, _option, _widget):
+        """Draw an Edge"""
         if not self.path_valid:
             self.recompute_path()
         painter.setPen(self.pen)
         painter.drawPath(self.path)
+
+    def mousePressEvent(self, event):
+        event.accept()
+        graphview = self.scene().parent()
+        selected = graphview.selected_oids()
+        source_commit = self.source.commit
+        dest_commit = self.dest.commit
+        shift_held = event.modifiers() & Qt.ShiftModifier
+        ctrl_held = event.modifiers() & Qt.ControlModifier
+
+        source_selected = source_commit in selected
+        dest_selected = dest_commit in selected
+
+        if not source_selected and not dest_selected:
+            # If nothing is selected then select the source.
+            if ctrl_held or shift_held:
+                selected.append(source_commit)
+            else:
+                selected = [source_commit]
+            graphview.commits_selected.emit(selected)
+        elif source_selected and not dest_selected:
+            # If just the source is selected then select the destination.
+            if ctrl_held:
+                selected.remove(source_commit)
+            elif shift_held:
+                selected.append(dest_commit)
+            else:
+                selected = [dest_commit]
+            graphview.commits_selected.emit(selected)
+        elif dest_selected and not source_selected:
+            # If just the destination is selected then select the source.
+            if ctrl_held or shift_held:
+                selected.append(source_commit)
+            else:
+                selected = [source_commit]
+            graphview.commits_selected.emit(selected)
+        elif source_selected and dest_selected:
+            # If both are selected then deselect the source when Ctrl is held.
+            if ctrl_held:
+                selected.remove(source_commit)
+                graphview.commits_selected.emit(selected)
 
 
 class EdgeColor:
@@ -2351,6 +2398,7 @@ class Label(QtWidgets.QGraphicsItem):
 
     def __init__(self, commit):
         QtWidgets.QGraphicsItem.__init__(self)
+        self.setFlag(QtWidgets.QGraphicsItem.ItemNegativeZStacksBehindParent)
         self.setZValue(-1)
         self.commit = commit
         # Cached bounding rect and the font it was computed for. The rect only
