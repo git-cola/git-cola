@@ -2479,6 +2479,27 @@ class Label(QtWidgets.QGraphicsItem):
             painter.drawText(text_rect, Qt.TextSingleLine, display_tag)
             text_offset += text_rect.width() + spacing
 
+    def mousePressEvent(self, event):
+        if not self.commit.tags:
+            super().mousePressEvent(event)
+            return
+        event.accept()
+
+        # Select the commit if it's not selected.
+        scene = self.scene()
+        graphview = scene.parent()
+        selected = graphview.selected_oids()
+        if self.commit in selected:
+            if event.modifiers() & Qt.ControlModifier:
+                selected.remove(self.commit)
+                graphview.commits_selected.emit(selected)
+        else:
+            if event.modifiers() & Qt.ShiftModifier:
+                selected.append(self.commit)
+            else:
+                selected = [self.commit]
+            graphview.commits_selected.emit(selected)
+
 
 class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
     commits_selected = Signal(object)

@@ -10,8 +10,10 @@ Usability, bells and whistles
   (`#1674 <https://github.com/git-cola/git-cola/pull/1674>`_)
   (`#1695 <https://github.com/git-cola/git-cola/pull/1695>`_)
 
-* Clicking on the edges in Git DAG's graph view will select the parent commit
-  associated with that edge. This makes it easier to navigate the history.
+* The Git DAG graph view now selects the parent commit associated with an edge when
+  edges are clicked. This makes it easier to navigate the history.
+
+* The Git DAG graph view now selects a commit when one of its ref name label is clicked.
 
 Fixes
 -----
