@@ -2422,7 +2422,7 @@ class Label(QtWidgets.QGraphicsItem):
 
         width = 72
         height = 18
-        current_width = 0
+        text_offset = 0
         spacing = self.item_spacing
         border_x = self.border + self.text_x_offset
         border_y = self.border + self.text_y_offset
@@ -2435,11 +2435,11 @@ class Label(QtWidgets.QGraphicsItem):
 
         for tag in self.commit.tags:
             text_shape = QPainterPath()
-            text_shape.addText(current_width, 0, font, tag)
+            text_shape.addText(text_offset, 0, font, tag)
             text_rect = text_shape.boundingRect()
             box_rect = text_rect.adjusted(-border_x, -border_y, border_x, border_y)
             item_shape.addRect(box_rect)
-            current_width = item_shape.boundingRect().width() + spacing
+            text_offset = item_shape.boundingRect().width() + spacing
 
         self._bounding_rect = item_shape.boundingRect()
         self._bounding_rect_font = font
@@ -2450,7 +2450,7 @@ class Label(QtWidgets.QGraphicsItem):
         font = cache.label_font()
         painter.setFont(font)
 
-        current_width = 3
+        text_offset = 3
         border = self.border
         x_offset = self.text_x_offset
         y_offset = self.text_y_offset
@@ -2486,13 +2486,13 @@ class Label(QtWidgets.QGraphicsItem):
                 painter.setBrush(self.other_color)
 
             text_rect = painter.boundingRect(
-                QRectF(current_width, 0, 0, 0), Qt.TextSingleLine, tag
+                QRectF(text_offset, 0, 0, 0), Qt.TextSingleLine, tag
             )
             box_rect = text_rect.adjusted(-x_offset, -y_offset, x_offset, y_offset)
 
             painter.drawRoundedRect(box_rect, border, border)
             painter.drawText(text_rect, Qt.TextSingleLine, tag)
-            current_width += text_rect.width() + spacing
+            text_offset += text_rect.width() + spacing
 
 
 class GraphView(QtWidgets.QGraphicsView, ViewerMixin):
