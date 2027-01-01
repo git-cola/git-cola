@@ -652,7 +652,7 @@ def refspec_arg(
             # a refspec that will fetch into the remote tracking branch only.
             ref = refspec(
                 remote_branch,
-                f'refs/remotes/{remote}/{remote_branch}',
+                git.REMOTES_PREFIX + f'{remote}/{remote_branch}',
                 action,
             )
     if not ref and local_branch != FETCH_HEAD:

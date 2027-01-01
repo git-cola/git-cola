@@ -18,6 +18,7 @@ except ImportError:
 
 from . import core
 from . import display
+from . import git
 from . import gitcmds
 from . import icons
 from . import resources
@@ -1989,7 +1990,7 @@ class DiffImage(EditModel):
         filename = self.new_filename
         annex = self.annex
 
-        candidate_merge_heads = ('HEAD', 'CHERRY_HEAD', 'MERGE_HEAD')
+        candidate_merge_heads = (git.HEAD, git.CHERRY_PICK_HEAD, git.MERGE_HEAD)
         merge_heads = [
             merge_head
             for merge_head in candidate_merge_heads
@@ -2036,7 +2037,7 @@ class DiffImage(EditModel):
                     try:
                         merge_head = merge_heads[i]
                     except IndexError:
-                        merge_head = 'HEAD'
+                        merge_head = git.HEAD
                     if oid != missing_blob_oid:
                         image = gitcmds.write_blob_path(
                             context, merge_head, oid, filename
@@ -3430,7 +3431,7 @@ class SetUpstreamBranch(Command):
         branch = self.branch
         remote_branch = self.remote_branch
         cfg.set_repo(f'branch.{branch}.remote', remote)
-        cfg.set_repo(f'branch.{branch}.merge', 'refs/heads/' + remote_branch)
+        cfg.set_repo(f'branch.{branch}.merge', git.HEADS_PREFIX + remote_branch)
         self.context.model.update_upstream_details()
         return True
 

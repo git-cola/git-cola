@@ -7,6 +7,8 @@ from .. import difftool
 from .. import gitcmds
 from .. import icons
 from .. import qtutils
+from ..git import HEADS_PREFIX
+from ..git import REMOTES_PREFIX
 from ..i18n import N_
 from ..models import prefs
 from ..qtutils import connect_button
@@ -225,8 +227,8 @@ class CompareBranchesDialog(standard.Dialog):
         if branch == self.SANDBOX:
             return branch
         if combo.currentIndex() == 0:
-            return f'refs/heads/{branch}'
-        return f'refs/remotes/{branch}'
+            return HEADS_PREFIX + branch
+        return REMOTES_PREFIX + branch
 
     def branch_point(self):
         """Find where the current branch and its upstream diverged."""

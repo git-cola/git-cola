@@ -420,7 +420,7 @@ def current_branch(context: ApplicationContext) -> core.UStr:
             head = context.git.git_path('HEAD')
             data = _read_git_head(context, head)
 
-    for refs_prefix in ('refs/heads/', 'refs/remotes/', 'refs/tags/'):
+    for refs_prefix in (HEADS_PREFIX, REMOTES_PREFIX, TAGS_PREFIX):
         if data.startswith(refs_prefix):
             value = data[len(refs_prefix) :]
             CurrentBranchCache.key = key
@@ -460,8 +460,8 @@ def branch_list(context: ApplicationContext, remote: bool = False) -> list[Any]:
 
     """
     if remote:
-        return for_each_ref_basename(context, 'refs/remotes')
-    return for_each_ref_basename(context, 'refs/heads')
+        return for_each_ref_basename(context, REMOTES_PREFIX)
+    return for_each_ref_basename(context, HEADS_PREFIX)
 
 
 def _version_sort(
@@ -482,13 +482,13 @@ def for_each_ref_basename(context: ApplicationContext, refs) -> list[Any]:
     )
     output = out.splitlines()
     non_heads = [x for x in output if not x.endswith('/HEAD')]
-    offset = len(refs) + 1
+    offset = len(refs)
     return [x[offset:] for x in non_heads]
 
 
 def _prefix_and_size(prefix: str, values: list[Any]) -> tuple[str, int, list[Any]]:
-    """Return a tuple of (prefix, len(prefix) + 1, y) for <prefix>/ stripping"""
-    return (prefix, len(prefix) + 1, values)
+    """Return a tuple of (prefix, len(prefix), y) for <prefix> stripping"""
+    return (prefix, len(prefix), values)
 
 
 def all_refs(
@@ -503,9 +503,9 @@ def all_refs(
     remote_branches = []
     tags = []
     query = (
-        _prefix_and_size('refs/tags', tags),
-        _prefix_and_size('refs/heads', local_branches),
-        _prefix_and_size('refs/remotes', remote_branches),
+        _prefix_and_size(TAGS_PREFIX, tags),
+        _prefix_and_size(HEADS_PREFIX, local_branches),
+        _prefix_and_size(REMOTES_PREFIX, remote_branches),
     )
     sort = _version_sort(context, key=sort_key)
     _, out, _ = context.git.for_each_ref(format='%(refname)', sort=sort, _readonly=True)
@@ -535,9 +535,8 @@ def tracked_branch(
     merge_ref = config.get(f'branch.{branch}.merge')
     if not merge_ref:
         return None
-    refs_heads = 'refs/heads/'
-    if merge_ref.startswith(refs_heads):
-        return remote + '/' + merge_ref[len(refs_heads) :]
+    if merge_ref.startswith(HEADS_PREFIX):
+        return remote + '/' + merge_ref[len(HEADS_PREFIX) :]
     return None
 
 
@@ -570,7 +569,7 @@ def untracked_files(
 
 def tag_list(context: ApplicationContext) -> list[Any]:
     """Return a list of tags."""
-    result = for_each_ref_basename(context, 'refs/tags')
+    result = for_each_ref_basename(context, TAGS_PREFIX)
     result.reverse()
     return result
 
@@ -1282,11 +1281,13 @@ def show_commit(context, ref_name, ref_type):
 def qualified_refname(ref_name, ref_type):
     """Fully qualify a ref name based on its type"""
     if ref_type == RefType.LOCAL_BRANCH:
-        prefix = 'refs/heads/'
+        prefix = HEADS_PREFIX
     elif ref_type == RefType.REMOTE_BRANCH:
-        prefix = 'refs/remotes/'
+        prefix = REMOTES_PREFIX
+    elif ref_type == RefType.TAG:
+        prefix = TAGS_PREFIX
     else:
-        prefix = 'refs/tags/'
+        prefix = ''
     return prefix + ref_name
 
 

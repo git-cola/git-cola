@@ -4,6 +4,7 @@ import json
 from collections.abc import Iterator
 
 from .. import core
+from .. import git
 from .. import utils
 from ..i18n import N_
 from ..models import prefs
@@ -166,10 +167,9 @@ class Commit:
     def add_label(self, tag: str) -> None:
         """Add tag/branch labels from `git log --decorate ....`"""
         tag = tag.removeprefix('tag: ')  # strip off "tag: " leaving refs/tags/
-        if tag.startswith('refs/heads/'):
-            branch = tag[11:]
+        if tag.startswith(git.HEADS_PREFIX):
+            branch = tag[len(git.HEADS_PREFIX) :]
             self.branches.append(branch)
-        tag = tag.removeprefix('refs/')
         if tag.endswith('/HEAD'):
             return
 

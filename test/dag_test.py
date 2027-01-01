@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import pytest
 
+from cola import git
 from cola import utils
 from cola.models import dag
 from cola.widgets.dag import GitDAG
@@ -113,73 +114,77 @@ def test_repo_reader_contract(core, dag_context):
 
 
 def test_prepare_labels_single_remote_no_condensing():
-    refs = ['remotes/origin/main']
+    refs = [git.REMOTES_PREFIX + 'origin/main']
     assert _prepare_labels(refs) == [
-        ('remotes/origin/main', 'origin/main', None),
+        (git.REMOTES_PREFIX + 'origin/main', 'origin/main', None),
     ]
 
 
 def test_prepare_labels_two_remotes_same_branch():
-    refs = ['remotes/origin/main', 'remotes/myremote/main']
+    refs = [git.REMOTES_PREFIX + 'origin/main', git.REMOTES_PREFIX + 'myremote/main']
     assert _prepare_labels(refs) == [
-        ('remotes/myremote/main', 'myremote/main', 'myremote/\u2026'),
-        ('remotes/origin/main', 'origin/main', None),
+        (git.REMOTES_PREFIX + 'myremote/main', 'myremote/main', 'myremote/\u2026'),
+        (git.REMOTES_PREFIX + 'origin/main', 'origin/main', None),
     ]
 
 
 def test_prepare_labels_three_remotes_same_branch():
-    refs = ['remotes/origin/main', 'remotes/open/main', 'remotes/myremote/main']
+    refs = [
+        git.REMOTES_PREFIX + 'origin/main',
+        git.REMOTES_PREFIX + 'open/main',
+        git.REMOTES_PREFIX + 'myremote/main',
+    ]
     assert _prepare_labels(refs) == [
-        ('remotes/myremote/main', 'myremote/main', 'myremote/\u2026'),
-        ('remotes/open/main', 'open/main', 'open/\u2026'),
-        ('remotes/origin/main', 'origin/main', None),
+        (git.REMOTES_PREFIX + 'myremote/main', 'myremote/main', 'myremote/\u2026'),
+        (git.REMOTES_PREFIX + 'open/main', 'open/main', 'open/\u2026'),
+        (git.REMOTES_PREFIX + 'origin/main', 'origin/main', None),
     ]
 
 
 def test_prepare_labels_mixed_refs():
     refs = [
         'HEAD',
-        'remotes/origin/main',
-        'remotes/myremote/main',
-        'heads/main',
-        'tags/v1.0',
+        git.REMOTES_PREFIX + 'origin/main',
+        git.REMOTES_PREFIX + 'myremote/main',
+        git.HEADS_PREFIX + 'main',
+        git.TAGS_PREFIX + 'v1.0',
     ]
     assert _prepare_labels(refs) == [
-        ('tags/v1.0', 'v1.0', None),
-        ('remotes/myremote/main', 'myremote/main', 'myremote/\u2026'),
-        ('remotes/origin/main', 'origin/main', 'origin/\u2026'),
-        ('heads/main', 'main', None),
+        (git.TAGS_PREFIX + 'v1.0', 'v1.0', None),
+        (git.REMOTES_PREFIX + 'myremote/main', 'myremote/main', 'myremote/\u2026'),
+        (git.REMOTES_PREFIX + 'origin/main', 'origin/main', 'origin/\u2026'),
+        (git.HEADS_PREFIX + 'main', 'main', None),
     ]
 
 
 def test_prepare_labels_single_remote_with_local():
-    refs = ['remotes/origin/main', 'heads/main']
+    refs = [git.REMOTES_PREFIX + 'origin/main', git.HEADS_PREFIX + 'main']
     assert _prepare_labels(refs) == [
-        ('remotes/origin/main', 'origin/main', 'origin/\u2026'),
-        ('heads/main', 'main', None),
+        (git.REMOTES_PREFIX + 'origin/main', 'origin/main', 'origin/\u2026'),
+        (git.HEADS_PREFIX + 'main', 'main', None),
     ]
 
 
 def test_prepare_labels_different_branch_names_no_condensing():
-    refs = ['remotes/origin/main', 'remotes/origin/develop']
+    refs = [git.REMOTES_PREFIX + 'origin/main', git.REMOTES_PREFIX + 'origin/develop']
     assert _prepare_labels(refs) == [
-        ('remotes/origin/develop', 'origin/develop', None),
-        ('remotes/origin/main', 'origin/main', None),
+        (git.REMOTES_PREFIX + 'origin/develop', 'origin/develop', None),
+        (git.REMOTES_PREFIX + 'origin/main', 'origin/main', None),
     ]
 
 
 def test_prepare_labels_multiple_groups():
     refs = [
-        'remotes/origin/main',
-        'remotes/myremote/main',
-        'remotes/origin/feat',
-        'remotes/myremote/feat',
+        git.REMOTES_PREFIX + 'origin/main',
+        git.REMOTES_PREFIX + 'myremote/main',
+        git.REMOTES_PREFIX + 'origin/feat',
+        git.REMOTES_PREFIX + 'myremote/feat',
     ]
     assert _prepare_labels(refs) == [
-        ('remotes/myremote/feat', 'myremote/feat', 'myremote/\u2026'),
-        ('remotes/origin/feat', 'origin/feat', None),
-        ('remotes/myremote/main', 'myremote/main', 'myremote/\u2026'),
-        ('remotes/origin/main', 'origin/main', None),
+        (git.REMOTES_PREFIX + 'myremote/feat', 'myremote/feat', 'myremote/\u2026'),
+        (git.REMOTES_PREFIX + 'origin/feat', 'origin/feat', None),
+        (git.REMOTES_PREFIX + 'myremote/main', 'myremote/main', 'myremote/\u2026'),
+        (git.REMOTES_PREFIX + 'origin/main', 'origin/main', None),
     ]
 
 
@@ -188,27 +193,27 @@ def test_prepare_labels_empty():
 
 
 def test_prepare_labels_no_remotes():
-    refs = ['HEAD', 'heads/main', 'tags/v1.0']
+    refs = ['HEAD', git.HEADS_PREFIX + 'main', git.TAGS_PREFIX + 'v1.0']
     assert _prepare_labels(refs) == [
-        ('tags/v1.0', 'v1.0', None),
-        ('heads/main', 'main', None),
+        (git.TAGS_PREFIX + 'v1.0', 'v1.0', None),
+        (git.HEADS_PREFIX + 'main', 'main', None),
     ]
 
 
 def test_prepare_labels_two_groups_with_locals():
     refs = [
-        'remotes/origin/main',
-        'remotes/myremote/main',
-        'heads/main',
-        'remotes/origin/feat',
-        'heads/feat',
+        git.REMOTES_PREFIX + 'origin/main',
+        git.REMOTES_PREFIX + 'myremote/main',
+        git.HEADS_PREFIX + 'main',
+        git.REMOTES_PREFIX + 'origin/feat',
+        git.HEADS_PREFIX + 'feat',
     ]
     assert _prepare_labels(refs) == [
-        ('remotes/origin/feat', 'origin/feat', 'origin/\u2026'),
-        ('heads/feat', 'feat', None),
-        ('remotes/myremote/main', 'myremote/main', 'myremote/\u2026'),
-        ('remotes/origin/main', 'origin/main', 'origin/\u2026'),
-        ('heads/main', 'main', None),
+        (git.REMOTES_PREFIX + 'origin/feat', 'origin/feat', 'origin/\u2026'),
+        (git.HEADS_PREFIX + 'feat', 'feat', None),
+        (git.REMOTES_PREFIX + 'myremote/main', 'myremote/main', 'myremote/\u2026'),
+        (git.REMOTES_PREFIX + 'origin/main', 'origin/main', 'origin/\u2026'),
+        (git.HEADS_PREFIX + 'main', 'main', None),
     ]
 
 

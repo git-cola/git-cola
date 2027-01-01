@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 import pytest
 
+from cola import git
 from cola.i18n import N_
 from cola.widgets import branch
 from qtpy import QtCore
@@ -330,10 +331,10 @@ def _create_item(name, refname, expanded):
 @pytest.mark.parametrize(
     'title,prefix,name',
     [
-        ('Local', 'refs/heads/', '--output=written'),
-        ('Remote', 'refs/remotes/', '--output=written'),
-        ('Remote', 'refs/remotes/', 'origin/topic'),
-        ('Tags', 'refs/tags/', '--output=written'),
+        ('Local', git.HEADS_PREFIX, '--output=written'),
+        ('Remote', git.REMOTES_PREFIX, '--output=written'),
+        ('Remote', git.REMOTES_PREFIX, 'origin/topic'),
+        ('Tags', git.TAGS_PREFIX, '--output=written'),
     ],
 )
 def test_tooltip_shows_the_ref_and_not_an_option(app_context, title, prefix, name):

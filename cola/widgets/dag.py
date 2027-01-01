@@ -23,6 +23,10 @@ from .. import qtcompat
 from .. import qtutils
 from .. import utils
 from .. import version
+from ..git import HEAD
+from ..git import HEADS_PREFIX
+from ..git import REMOTES_PREFIX
+from ..git import TAGS_PREFIX
 from ..i18n import N_
 from ..models import dag
 from ..models import main
@@ -88,7 +92,7 @@ def _refspec_cmdline(context, refspec, suffix=''):
 
     # Older Git versions don't support `--end-of-options` so we assume that the refspec
     # refers to a local branch.
-    return 'refs/heads/' + quoted_refspec + suffix
+    return HEADS_PREFIX + quoted_refspec + suffix
 
 
 class FocusRedirectProxy:
@@ -496,7 +500,7 @@ class ColumnInitState:
 def _save_blob_from_parent(context, oid):
     """Save a browse dialog to grab a file from the parent commit"""
     if oid in (dag.STAGE, dag.WORKTREE):
-        ref = 'HEAD'
+        ref = HEAD
     else:
         ref = f'{oid}^'
     return browse.BrowseBranch.browse(context, ref)
@@ -735,10 +739,6 @@ GRAPH_ROW_ROLE = Qt.UserRole + 1
 GRAPH_PREV_ROW_ROLE = Qt.UserRole + 2
 COMMIT_ROLE = Qt.UserRole + 3
 
-_REMOTES_PREFIX = 'remotes/'
-_TAGS_PREFIX = 'tags/'
-_HEADS_PREFIX = 'heads/'
-
 
 class RefType(enum.Enum):
     LOCAL = 'local'
@@ -755,17 +755,17 @@ def _parse_ref(ref: str) -> tuple[str, str | None, str | None, RefType]:
     - branch_name - the branch or tag name ref refers to (optional)
     - ref_type - RefType enum
     """
-    if ref.startswith(_REMOTES_PREFIX):
-        display_text = ref[len(_REMOTES_PREFIX) :]
+    if ref.startswith(REMOTES_PREFIX):
+        display_text = ref[len(REMOTES_PREFIX) :]
         slash = display_text.find('/')
         remote_name = display_text[:slash]
         branch_name = display_text[slash + 1 :] if slash >= 0 else None
         return display_text, f'{remote_name}/\u2026', branch_name, RefType.REMOTE
-    if ref.startswith(_TAGS_PREFIX):
-        name = ref[len(_TAGS_PREFIX) :]
+    if ref.startswith(TAGS_PREFIX):
+        name = ref[len(TAGS_PREFIX) :]
         return name, name, name, RefType.TAG
-    if ref.startswith(_HEADS_PREFIX):
-        name = ref[len(_HEADS_PREFIX) :]
+    if ref.startswith(HEADS_PREFIX):
+        name = ref[len(HEADS_PREFIX) :]
         return name, name, name, RefType.LOCAL
     return ref, ref, None, RefType.OTHER
 
@@ -785,7 +785,7 @@ def _prepare_labels(refs: list[str]) -> list[tuple[str, str, str | None]]:
 
     non_group: list[tuple[str, str]] = []
     for ref in refs:
-        if ref == 'HEAD':
+        if ref == HEAD:
             continue
 
         display, condensed, branch_name, ref_type = _parse_ref(ref)
@@ -993,13 +993,13 @@ class GraphDelegate(QtWidgets.QStyledItemDelegate):
             pen = self.text_pen
             brush = self.other_color
 
-            if tag == 'HEAD':
+            if tag == HEAD:
                 brush = self.remote_color
-            elif tag.startswith(_REMOTES_PREFIX):
+            elif tag.startswith(REMOTES_PREFIX):
                 pass
-            elif tag.startswith(_TAGS_PREFIX):
+            elif tag.startswith(TAGS_PREFIX):
                 brush = self.remote_color
-            elif tag.startswith(_HEADS_PREFIX):
+            elif tag.startswith(HEADS_PREFIX):
                 pen = self.head_pen
                 brush = self.head_color
 
@@ -2447,27 +2447,23 @@ class Label(QtWidgets.QGraphicsItem):
         spacing = self.item_spacing
         QRectF = QtCore.QRectF
 
-        HEAD = 'HEAD'
-        remotes_prefix = 'remotes/'
-        tags_prefix = 'tags/'
-        heads_prefix = 'heads/'
-        remotes_len = len(remotes_prefix)
-        tags_len = len(tags_prefix)
-        heads_len = len(heads_prefix)
+        remotes_len = len(REMOTES_PREFIX)
+        tags_len = len(TAGS_PREFIX)
+        heads_len = len(HEADS_PREFIX)
 
         for tag in self.commit.tags:
             if tag == HEAD:
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.remote_color)
-            elif tag.startswith(remotes_prefix):
+            elif tag.startswith(REMOTES_PREFIX):
                 tag = tag[remotes_len:]
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.other_color)
-            elif tag.startswith(tags_prefix):
+            elif tag.startswith(TAGS_PREFIX):
                 tag = tag[tags_len:]
                 painter.setPen(self.text_pen)
                 painter.setBrush(self.remote_color)
-            elif tag.startswith(heads_prefix):
+            elif tag.startswith(HEADS_PREFIX):
                 tag = tag[heads_len:]
                 painter.setPen(self.head_pen)
                 painter.setBrush(self.head_color)

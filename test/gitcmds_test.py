@@ -2,6 +2,7 @@
 import os
 
 from cola import core
+from cola import git
 from cola import gitcmds
 
 from . import helper
@@ -76,7 +77,7 @@ def test_tracked_branch(app_context):
     """Test tracked_branch()."""
     assert gitcmds.tracked_branch(app_context) is None
     helper.run_git('config', 'branch.main.remote', 'test')
-    helper.run_git('config', 'branch.main.merge', 'refs/heads/main')
+    helper.run_git('config', 'branch.main.merge', git.HEADS_PREFIX + 'main')
     app_context.cfg.reset()
     assert gitcmds.tracked_branch(app_context) == 'test/main'
 
@@ -85,7 +86,7 @@ def test_tracked_branch_other(app_context):
     """Test tracked_branch('other')"""
     assert gitcmds.tracked_branch(app_context, 'other') is None
     helper.run_git('config', 'branch.other.remote', 'test')
-    helper.run_git('config', 'branch.other.merge', 'refs/heads/other/branch')
+    helper.run_git('config', 'branch.other.merge', git.HEADS_PREFIX + 'other/branch')
     app_context.cfg.reset()
     assert gitcmds.tracked_branch(app_context, 'other') == 'test/other/branch'
 
@@ -199,13 +200,13 @@ def test_binary_files(app_context):
 def test_is_valid_ref(app_context):
     """Verify the behavior of is_valid_ref()"""
     # We are initially in a "git init" state. HEAD must be invalid.
-    assert not gitcmds.is_valid_ref(app_context, 'HEAD')
+    assert not gitcmds.is_valid_ref(app_context, git.HEAD)
     # Create the first commit onto the "test" branch.
-    app_context.git.symbolic_ref('HEAD', 'refs/heads/test')
+    app_context.git.symbolic_ref(git.HEAD, git.HEADS_PREFIX + 'test')
     app_context.git.commit(m='initial commit')
-    assert gitcmds.is_valid_ref(app_context, 'HEAD')
+    assert gitcmds.is_valid_ref(app_context, git.HEAD)
     assert gitcmds.is_valid_ref(app_context, 'test')
-    assert gitcmds.is_valid_ref(app_context, 'refs/heads/test')
+    assert gitcmds.is_valid_ref(app_context, git.HEADS_PREFIX + 'test')
 
 
 def test_diff_helper(app_context):
@@ -216,7 +217,7 @@ def test_diff_helper(app_context):
 
     expect_n = '+A change\n'
     expect_rn = '+A change\r\n'
-    actual = gitcmds.diff_helper(app_context, ref='HEAD', cached=True)
+    actual = gitcmds.diff_helper(app_context, ref=git.HEAD, cached=True)
     assert expect_n in actual or expect_rn in actual
 
 

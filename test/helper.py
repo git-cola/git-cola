@@ -73,7 +73,7 @@ def commit_files():
 def initialize_repo():
     """Initialize a git repository in the current directory"""
     run_git('init')
-    run_git('symbolic-ref', 'HEAD', 'refs/heads/main')
+    run_git('symbolic-ref', git.HEAD, git.HEADS_PREFIX + 'main')
     run_git('config', '--local', 'user.name', 'Your Name')
     run_git('config', '--local', 'user.email', 'you@example.com')
     run_git('config', '--local', 'commit.gpgsign', 'false')
