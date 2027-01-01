@@ -1,3 +1,5 @@
+.. _v4.22.0:
+
 v4.22.0
 =======
 
@@ -128,6 +130,8 @@ Translations
   (`#1688 <https://github.com/git-cola/git-cola/pull/1688>`_)
 
 
+.. _v4.21.0:
+
 v4.20.1
 =======
 
@@ -136,6 +140,8 @@ Fixes
 * Fixed an exception when stashing staged items.
   (`#1658 <https://github.com/git-cola/git-cola/issues/1658>`_)
 
+
+.. _v4.20.0:
 
 v4.20.0
 =======
