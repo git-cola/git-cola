@@ -2415,7 +2415,7 @@ class Label(QtWidgets.QGraphicsItem):
             + N_(
                 'Alt + Click: copy the commit ID.\nbranch/tag/ref name.\n'
                 'Ctrl + Alt + Click: copy the branch/tag/ref name.\n'
-                'Shift + Alt Click: copy the fully qualified refs name.'
+                'Shift + Alt Click: copy the fully qualified ref name.'
             )
         )
         self.commit = commit
