@@ -78,6 +78,33 @@ You can create branches and tags, cherry-pick commits, save patches,
 export tarballs, and grab files from older commits using the context menu.
 
 
+MOUSE INTERACTIONS
+==================
+
+* The mouse wheel scrolls the graph view.
+
+* ``Alt + wheel`` pans the graph horizontally.
+
+* ``Ctrl + wheel`` zooms the graph view.
+
+* Click on the lines connecting two commits to select the parent commit.
+
+*  Click the same line a second time and the selection will switch to the child commit.
+
+* ``Shift + click`` will add to the selection, potentially selecting both the parent and
+  child commit, and ``Ctrl + click`` toggles selection of the parent commit.
+
+* ``Alt + click`` on a commit or label will copy its commit ID to the system clipboard.
+
+* ``Alt + Ctrl + click`` on a graph label copies the clicked branch/tag/ref label
+  to the system clipboard.
+
+* ``Shift + Alt + click`` on a graph label copies the fully qualified ref name instead
+  of the shortened ref.
+
+* ``Click + drag`` selects commits.
+
+
 DIFF COMMITS
 ============
 
