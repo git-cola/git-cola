@@ -22,6 +22,12 @@ GIT = core.getenv('GIT_COLA_GIT', 'git')
 STATUS = 0
 STDOUT = 1
 STDERR = 2
+HEAD = 'HEAD'
+CHERRY_PICK_HEAD = 'CHERRY_PICK_HEAD'
+MERGE_HEAD = 'MERGE_HEAD'
+HEADS_PREFIX = 'refs/heads/'
+REMOTES_PREFIX = 'refs/remotes/'
+TAGS_PREFIX = 'refs/tags/'
 
 # Git's empty tree is a built-in constant object name.
 # These two constants correspond to `git hash-object -t tree /dev/null`
