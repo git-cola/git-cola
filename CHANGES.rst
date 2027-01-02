@@ -19,6 +19,9 @@ Usability, bells and whistles
   Ref names are copied using ``Ctrl + Alt + click`` on the ref name label.
   Fully qualified ref names are copied on ``Shift + Alt + click``.
 
+* The line number colors and widget alignment in the main window was improved.
+  (`#1701 <https://github.com/git-cola/git-cola/pull/1701>`_)
+
 Fixes
 -----
 * Some of the translations contained missing format strings that could prevent the app
