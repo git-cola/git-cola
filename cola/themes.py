@@ -361,6 +361,9 @@ class Theme:
             }}
 
             /* tab bar (stacked & docked widgets) */
+            QTabBar {{
+                qproperty-drawBase: 0;
+            }}
             QTabBar::tab {{
                 background: transparent;
                 border-color: {darker};
