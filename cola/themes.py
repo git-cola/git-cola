@@ -174,7 +174,7 @@ class Theme:
                 background-color: transparent;
             }}
             DockTitleBarWidget {{
-                padding-bottom: 4px;
+                padding: 2px 4px;
             }}
 
             /* buttons */
