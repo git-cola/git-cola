@@ -1024,6 +1024,17 @@ class VimTextBrowser(VimTextEdit):
         self.numbers.refresh_size()
 
 
+def line_number_color(palette: QtGui.QPalette) -> QtGui.QColor:
+    """Return a muted text color that stays readable on the gutter background
+
+    The disabled text color cannot be used since themes can make it nearly
+    identical to the background.
+    """
+    color = QtGui.QColor(palette.color(QtGui.QPalette.Text))
+    color.setAlphaF(0.5)
+    return color
+
+
 class TextDecorator(QtWidgets.QWidget):
     """Common functionality for providing line numbers in text widgets"""
 
@@ -1093,7 +1104,7 @@ class LineNumbers(TextDecorator):
 
         highlight = palette.color(QPalette.Highlight)
         highlighted_text = palette.color(QPalette.HighlightedText)
-        disabled = palette.color(QPalette.Disabled, QPalette.Text)
+        muted = line_number_color(palette)
 
         while block.isValid():
             block_geom = editor.blockBoundingGeometry(block)
@@ -1107,7 +1118,7 @@ class LineNumbers(TextDecorator):
                 painter.fillRect(rect.x(), rect.y(), width, rect.height(), highlight)
                 painter.setPen(highlighted_text)
             else:
-                painter.setPen(disabled)
+                painter.setPen(muted)
 
             number = '%s' % (block_number + 1)
             painter.drawText(

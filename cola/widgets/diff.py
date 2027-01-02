@@ -40,6 +40,7 @@ from .text import TextDecorator
 from .text import TextSearchWidget
 from .text import VimHintedPlainTextEdit
 from .text import label_selection_timer
+from .text import line_number_color
 
 if TYPE_CHECKING:
     from ..app import ApplicationContext
@@ -618,7 +619,7 @@ class DiffLineNumbers(TextDecorator):
         self._highlight.setAlphaF(0.3)
         self._highlight_text = palette.color(QPalette.HighlightedText)
         self._window = palette.color(QPalette.Window)
-        self._disabled = palette.color(QPalette.Disabled, QPalette.Text)
+        self._muted = line_number_color(palette)
         self.update()
 
     def changeEvent(self, event):
@@ -691,7 +692,7 @@ class DiffLineNumbers(TextDecorator):
         highlight_line = self.highlight_line
         highlight = self._highlight
         highlight_text = self._highlight_text
-        disabled = self._disabled
+        muted = self._muted
 
         fmt = self.formatter
         lines = self.lines
@@ -710,7 +711,7 @@ class DiffLineNumbers(TextDecorator):
                 painter.fillRect(rect.x(), rect.y(), width, rect.height(), highlight)
                 painter.setPen(highlight_text)
             else:
-                painter.setPen(disabled)
+                painter.setPen(muted)
 
             line = lines[block_number]
             if len(line) == 2:
