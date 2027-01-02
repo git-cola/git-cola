@@ -117,9 +117,6 @@ class Interaction:
         details: str | None = None,
         details_display_fn: Callable | None = None,
     ) -> bool:
-        cancel_text = cancel_text or 'Cancel'
-        icon = icon or '?'
-
         cls.information(
             title,
             message=text,
@@ -200,6 +197,5 @@ class Interaction:
         default: str | None = None,
         icon=None,
     ) -> str:
-        icon = icon or '?'
         cls.information(title, button_text)
         return sys.stdin.readline().strip() or default
