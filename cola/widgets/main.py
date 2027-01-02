@@ -985,7 +985,10 @@ class MainView(standard.MainWindow):
         self.addDockWidget(bottom, self.logdock)
         self.tabifyDockWidget(self.actionsdock, self.logdock)
 
-        self.footer_aligner = dockfooter.DockFooterAligner(self)
+        # The status list is more useful with the extra height than aligned.
+        self.footer_aligner = dockfooter.DockFooterAligner(
+            self, exclude=(self.statusdock,)
+        )
 
         self._initialize_connections()
         self.init_state(context.settings, self.set_initial_size)

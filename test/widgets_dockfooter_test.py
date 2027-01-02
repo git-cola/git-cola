@@ -69,3 +69,14 @@ def test_docks_next_to_a_tab_bar_reserve_footer_space(qapp):
 
     assert footer(window.left) == 0
     assert footer(window.middle) == 0
+
+
+def test_excluded_docks_keep_their_full_height(qapp):
+    window = Window()
+    window.aligner.exclude = (window.left,)
+    window.resize(900, 400)
+    window.show()
+    process_events(qapp)
+
+    assert footer(window.left) == 0
+    assert footer(window.middle) > 0
