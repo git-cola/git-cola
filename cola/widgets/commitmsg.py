@@ -255,8 +255,14 @@ class CommitMessageEditor(QtWidgets.QFrame):
         self.topwidget = QtWidgets.QWidget()
         self.topwidget.setLayout(self.toplayout)
 
+        # The author and date overrides are displayed in the footer.
+        self._footer_height = 0
+        self.bottomwidget = QtWidgets.QWidget()
+        self.bottomwidget.setLayout(self.bottomlayout)
+        self.bottomwidget.hide()
+
         self.mainlayout = qtutils.vbox(
-            defs.no_margin, defs.spacing, self.description, self.bottomlayout
+            defs.no_margin, defs.spacing, self.description, self.bottomwidget
         )
         self.setLayout(self.mainlayout)
 
@@ -544,6 +550,24 @@ class CommitMessageEditor(QtWidgets.QFrame):
             self.actions_button.setIcon(icons.gear_solid())
         else:
             self.actions_button.setIcon(icons.configure())
+        self._update_footer()
+
+    def set_footer_height(self, height: int) -> None:
+        """Reserve space below the description to line up with other docks"""
+        if height != self._footer_height:
+            self._footer_height = height
+            self._update_footer()
+
+    def _update_footer(self) -> None:
+        """Size the footer to fit the reserved space and its contents"""
+        # Cover the same area as the neighboring tab bar, without any spacing
+        # above, so that the contents of both are centered alike.
+        self.mainlayout.setSpacing(0 if self._footer_height else defs.spacing)
+        self.bottomwidget.setMinimumHeight(self._footer_height)
+        has_contents = not (
+            self._author_label.isHidden() and self._date_label.isHidden()
+        )
+        self.bottomwidget.setVisible(bool(self._footer_height) or has_contents)
 
     def commit(self):
         """Attempt to create a commit from the index and commit message."""

@@ -39,6 +39,7 @@ from . import createbranch
 from . import createtag
 from . import dag
 from . import diff
+from . import dockfooter
 from . import editremotes
 from . import finder
 from . import grep
@@ -983,6 +984,8 @@ class MainView(standard.MainWindow):
         self.addDockWidget(bottom, self.actionsdock)
         self.addDockWidget(bottom, self.logdock)
         self.tabifyDockWidget(self.actionsdock, self.logdock)
+
+        self.footer_aligner = dockfooter.DockFooterAligner(self)
 
         self._initialize_connections()
         self.init_state(context.settings, self.set_initial_size)
