@@ -135,12 +135,16 @@ class BaseTextEditExtension(QtCore.QObject):
         self.widget.setPlainText(value)
 
         # Restore cursor
-        if selection_text and selection_text in value:
+        new_value = self.get() if selection_text else ''
+        if selection_text and selection_text in new_value:
             # If the old selection exists in the new text then re-select it.
-            idx = value.index(selection_text)
+            # Qt counts UTF-16 code units and uses a single character for CRLF.
+            idx = new_value.index(selection_text)
+            start = utils.utf16_len(new_value[:idx])
+            end = start + utils.utf16_len(selection_text)
             cursor = self.widget.textCursor()
-            cursor.setPosition(idx)
-            cursor.setPosition(idx + len(selection_text), QtGui.QTextCursor.KeepAnchor)
+            cursor.setPosition(start)
+            cursor.setPosition(end, QtGui.QTextCursor.KeepAnchor)
             self.widget.setTextCursor(cursor)
 
         elif value == old_value:
