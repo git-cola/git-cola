@@ -378,16 +378,18 @@ class ColaQApplication(QtWidgets.QApplication):
         if hasattr(Qt, 'AA_UseHighDpiPixmaps'):
             self.setAttribute(Qt.AA_UseHighDpiPixmaps, True)
 
-    def event(self, e: QtCore.QEvent) -> bool:
+    def event(self, event: QtCore.QEvent) -> bool:
         """Respond to focus events for the cola.refreshonfocus feature"""
+        event_type = event.type()
         if (
             hasattr(QtCore.QEvent, 'ApplicationPaletteChange')
-            and e.type() == QtCore.QEvent.ApplicationPaletteChange
+            and event_type == QtCore.QEvent.ApplicationPaletteChange
         ):
             cola_app = getattr(self.context, 'app', None)
             if cola_app:
                 QtCore.QTimer.singleShot(0, cola_app.refresh_system_appearance)
-        if e.type() == QtCore.QEvent.ApplicationActivate:
+
+        elif event_type == QtCore.QEvent.ApplicationActivate:
             context = self.context
             if context:
                 cfg = context.cfg
@@ -395,7 +397,7 @@ class ColaQApplication(QtWidgets.QApplication):
                     'cola.refreshonfocus', default=False
                 ):
                     cmds.do(cmds.Refresh, context)
-        return super().event(e)
+        return super().event(event)
 
     def commitData(self, session_mgr) -> None:
         """Save session data"""
