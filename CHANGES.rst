@@ -22,6 +22,10 @@ Usability, bells and whistles
 * The line number colors and widget alignment in the main window was improved.
   (`#1701 <https://github.com/git-cola/git-cola/pull/1701>`_)
 
+* Line-based staging now works correctly when the diff contains emoji or CRLF whose
+  UTF-16 lenghs differ from their corresponding Python unicode string lengths.
+  (`#1702 <https://github.com/git-cola/git-cola/pull/1702>`_)
+
 Fixes
 -----
 * Some of the translations contained missing format strings that could prevent the app
