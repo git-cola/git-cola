@@ -567,7 +567,7 @@ class CommitMessageEditor(QtWidgets.QFrame):
         has_contents = not (
             self._author_label.isHidden() and self._date_label.isHidden()
         )
-        self.bottomwidget.setVisible(bool(self._footer_height) or has_contents)
+        self.bottomwidget.setVisible(bool(self._footer_height) and has_contents)
 
     def commit(self):
         """Attempt to create a commit from the index and commit message."""
