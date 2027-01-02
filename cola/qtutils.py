@@ -1099,6 +1099,7 @@ class DockTitleBarWidget(QtWidgets.QFrame):
         self, parent, title: str, stretch: bool = True, hide_title: bool = False
     ) -> None:
         QtWidgets.QFrame.__init__(self, parent)
+        self._natural_height = 0
         self.setAutoFillBackground(True)
         self.label = QtWidgets.QLabel(title, self)
         self.label.setCursor(Qt.OpenHandCursor)
@@ -1138,6 +1139,39 @@ class DockTitleBarWidget(QtWidgets.QFrame):
 
         connect_button(self.toggle_button, self.toggle_floating)
         connect_button(self.close_button, self.toggle_visibility)
+
+    def sizeHint(self) -> QtCore.QSize:
+        """Use a common height so that neighboring title bars line up"""
+        hint = super().sizeHint()
+        heights = [
+            QtWidgets.QFrame.sizeHint(titlebar).height()
+            for titlebar in self._sibling_titlebars()
+        ]
+        hint.setHeight(max([hint.height()] + heights))
+        return hint
+
+    def event(self, event: QtCore.QEvent) -> bool:
+        """Let the other title bars know when our natural height changes"""
+        result = super().event(event)
+        if event.type() in (
+            QtCore.QEvent.FontChange,
+            QtCore.QEvent.LayoutRequest,
+            QtCore.QEvent.StyleChange,
+        ):
+            height = QtWidgets.QFrame.sizeHint(self).height()
+            if height != self._natural_height:
+                self._natural_height = height
+                for titlebar in self._sibling_titlebars():
+                    titlebar.updateGeometry()
+        return result
+
+    def _sibling_titlebars(self) -> list[QtWidgets.QWidget]:
+        """Return the title bars of all of the window's dock widgets"""
+        dock = self.parent()
+        window = dock.parent() if dock is not None else None
+        docks = getattr(window, 'dockwidgets', [])
+        titlebars = [dock.titleBarWidget() for dock in docks]
+        return [titlebar for titlebar in titlebars if titlebar is not None]
 
     def toggle_floating(self) -> None:
         """Toggle between floating and embedded modes"""
