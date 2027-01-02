@@ -8,7 +8,6 @@
 
 """Provides QtCore classes and functions."""
 import contextlib
-from typing import TYPE_CHECKING
 
 from . import PYQT5, PYQT6, PYSIDE2, PYSIDE6, _parse_version
 from . import QT_VERSION as _qt_version
@@ -44,13 +43,13 @@ elif PYQT6:
     from PyQt6.QtCore import pyqtSignal as Signal
     from PyQt6.QtCore import pyqtSlot as Slot
 
-    # For issue #311
-    # Seems like there is an error with sip. Without first
-    # trying to import `PyQt6.QtGui.Qt`, some functions like
-    # `PyQt6.QtCore.Qt.mightBeRichText` are missing.
-    if not TYPE_CHECKING:
-        with contextlib.suppress(ImportError):
-            from PyQt6.QtGui import Qt
+    # For issues #311 and #469
+    # Importing `PyQt6.QtGui` before `promote_enums(QtCore)` is needed so
+    # sip registers `QtGui` additions to `Qt` (such as `Qt.mightBeRichText`).
+    with contextlib.suppress(ImportError):
+        from PyQt6 import QtGui
+
+        del QtGui
 
     # Map missing methods
     QCoreApplication.exec_ = lambda *args, **kwargs: possibly_static_exec(

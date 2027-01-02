@@ -1,5 +1,62 @@
 # History of changes
 
+## Version 2.5.0 (2027-01-02)
+
+### Issues Closed
+
+* [Issue 552](https://github.com/spyder-ide/qtpy/issues/552) - Check compatibility issues with latest PyQt5 releases (5.15.12 and 5.15.13) ([PR 553](https://github.com/spyder-ide/qtpy/pull/553) by [@dalthviz](https://github.com/dalthviz))
+* [Issue 548](https://github.com/spyder-ide/qtpy/issues/548) - Release 2.5.0
+* [Issue 546](https://github.com/spyder-ide/qtpy/issues/546) - Drop support for Python 3.9 and 3.10 ([PR 545](https://github.com/spyder-ide/qtpy/pull/545) by [@dalthviz](https://github.com/dalthviz))
+* [Issue 536](https://github.com/spyder-ide/qtpy/issues/536) - Importing QtGui silently imports QtWidgets ([PR 542](https://github.com/spyder-ide/qtpy/pull/542) by [@dalthviz](https://github.com/dalthviz))
+* [Issue 528](https://github.com/spyder-ide/qtpy/issues/528) - QFontDialog.getFont() returns results in different order in PyQt6 and PySide6 ([PR 539](https://github.com/spyder-ide/qtpy/pull/539) by [@Shubham-Padkonde](https://github.com/Shubham-Padkonde))
+* [Issue 527](https://github.com/spyder-ide/qtpy/issues/527) - Move tests out of package ([PR 529](https://github.com/spyder-ide/qtpy/pull/529) by [@beatreichenbach](https://github.com/beatreichenbach))
+* [Issue 519](https://github.com/spyder-ide/qtpy/issues/519) - Change default API backend to PyQt6
+* [Issue 517](https://github.com/spyder-ide/qtpy/issues/517) - `QtTextToSpeech` is a part of `PySide6`, but is not loadable through `QtPy` ([PR 427](https://github.com/spyder-ide/qtpy/pull/427) by [@DaelonSuzuka](https://github.com/DaelonSuzuka))
+* [Issue 513](https://github.com/spyder-ide/qtpy/issues/513) - Using `qtpy.uic.loadUi` with PySide6 can lead to segmentation fault ([PR 549](https://github.com/spyder-ide/qtpy/pull/549) by [@dalthviz](https://github.com/dalthviz))
+* [Issue 512](https://github.com/spyder-ide/qtpy/issues/512) - setWeight argument type difference between pyqt6 and pyside6 ([PR 547](https://github.com/spyder-ide/qtpy/pull/547) by [@puzi12138](https://github.com/puzi12138))
+* [Issue 510](https://github.com/spyder-ide/qtpy/issues/510) - Test matrix - use PySide 6.8 ([PR 523](https://github.com/spyder-ide/qtpy/pull/523) by [@dalthviz](https://github.com/dalthviz))
+* [Issue 493](https://github.com/spyder-ide/qtpy/issues/493) - Error importing `QtWidgets.QWIDGETSIZE_MAX` with PySide2/6 ([PR 534](https://github.com/spyder-ide/qtpy/pull/534) by [@flowln](https://github.com/flowln))
+* [Issue 469](https://github.com/spyder-ide/qtpy/issues/469) - Odd code found for `PyQt6`: always raises an exception ([PR 550](https://github.com/spyder-ide/qtpy/pull/550) by [@M-Colley](https://github.com/M-Colley))
+* [Issue 464](https://github.com/spyder-ide/qtpy/issues/464) - `uic.py` inconsistencies and logic errors  ([PR 549](https://github.com/spyder-ide/qtpy/pull/549) by [@dalthviz](https://github.com/dalthviz))
+* [Issue 356](https://github.com/spyder-ide/qtpy/issues/356) - Is there a need for enumasint or intasenum? ([PR 481](https://github.com/spyder-ide/qtpy/pull/481) by [@zjp](https://github.com/zjp))
+* [Issue 85](https://github.com/spyder-ide/qtpy/issues/85) - Add basic project documentation and example usage ([PR 530](https://github.com/spyder-ide/qtpy/pull/530) by [@beatreichenbach](https://github.com/beatreichenbach))
+
+In this release 16 issues were closed.
+
+### Pull Requests Merged
+
+* [PR 553](https://github.com/spyder-ide/qtpy/pull/553) - PR: Remove PyQt5 CI installation constraint for 5.15.13 and fix segfault when running tests, by [@dalthviz](https://github.com/dalthviz) ([552](https://github.com/spyder-ide/qtpy/issues/552))
+* [PR 551](https://github.com/spyder-ide/qtpy/pull/551) - PR: Make `QApplication.exec_` a simple alias for `QApplication.exec` (Qt6), by [@dalthviz](https://github.com/dalthviz)
+* [PR 550](https://github.com/spyder-ide/qtpy/pull/550) - PR: Import `PyQt6.QtGui` directly instead of nonexistent `PyQt6.QtGui.Qt`, by [@M-Colley](https://github.com/M-Colley) ([469](https://github.com/spyder-ide/qtpy/issues/469))
+* [PR 549](https://github.com/spyder-ide/qtpy/pull/549) - PR: Fix `PySide2` definitions inside uic module, by [@dalthviz](https://github.com/dalthviz) ([513](https://github.com/spyder-ide/qtpy/issues/513), [464](https://github.com/spyder-ide/qtpy/issues/464))
+* [PR 547](https://github.com/spyder-ide/qtpy/pull/547) - PR: Accept integer QFont weights with PySide6, by [@puzi12138](https://github.com/puzi12138) ([512](https://github.com/spyder-ide/qtpy/issues/512))
+* [PR 545](https://github.com/spyder-ide/qtpy/pull/545) - PR: Drop support for Python 3.9 and 3.10 and update CI matrix, by [@dalthviz](https://github.com/dalthviz) ([546](https://github.com/spyder-ide/qtpy/issues/546))
+* [PR 542](https://github.com/spyder-ide/qtpy/pull/542) - PR: Prevent raising error when trying to import `QFileSystemModel` from `QtGui` with PySide6 when `QtWidgets` is not available, by [@dalthviz](https://github.com/dalthviz) ([536](https://github.com/spyder-ide/qtpy/issues/536))
+* [PR 539](https://github.com/spyder-ide/qtpy/pull/539) - PR: Add `QFontDialog.getFont` compatibility helper, by [@Shubham-Padkonde](https://github.com/Shubham-Padkonde) ([528](https://github.com/spyder-ide/qtpy/issues/528))
+* [PR 538](https://github.com/spyder-ide/qtpy/pull/538) - PR: Use PyQt6 by default, by [@davvid](https://github.com/davvid)
+* [PR 534](https://github.com/spyder-ide/qtpy/pull/534) - PR: Add `QWIDGETSIZE_MAX` definition for PySide2/6, by [@flowln](https://github.com/flowln) ([493](https://github.com/spyder-ide/qtpy/issues/493))
+* [PR 530](https://github.com/spyder-ide/qtpy/pull/530) - PR: Documentation updates, by [@beatreichenbach](https://github.com/beatreichenbach) ([85](https://github.com/spyder-ide/qtpy/issues/85))
+* [PR 529](https://github.com/spyder-ide/qtpy/pull/529) - PR: Update code structure and build files to modern standards, by [@beatreichenbach](https://github.com/beatreichenbach) ([527](https://github.com/spyder-ide/qtpy/issues/527))
+* [PR 526](https://github.com/spyder-ide/qtpy/pull/526) - PR: Handle `QUndoStack` compatibility between Qt5 and Qt6, by [@dalthviz](https://github.com/dalthviz) ([490](https://github.com/spyder-ide/qtpy/issues/490))
+* [PR 524](https://github.com/spyder-ide/qtpy/pull/524) - PR: Add explicit mention about QtPy not installing any binding, by [@dalthviz](https://github.com/dalthviz)
+* [PR 523](https://github.com/spyder-ide/qtpy/pull/523) - PR: Update Qt6 binding versions to check version 6.8, add Python 3.13, use macos-15-intel and drop Python 3.7 and 3.8 (CI), by [@dalthviz](https://github.com/dalthviz) ([510](https://github.com/spyder-ide/qtpy/issues/510))
+* [PR 522](https://github.com/spyder-ide/qtpy/pull/522) - PR: Promote unscoped enums in many other modules for PyQt6 compatibility, by [@ccordoba12](https://github.com/ccordoba12)
+* [PR 521](https://github.com/spyder-ide/qtpy/pull/521) - PR: Constraint pytest-qt to 4.4.0 (<4.5.0) when testing PySide2 (CI), by [@dalthviz](https://github.com/dalthviz)
+* [PR 518](https://github.com/spyder-ide/qtpy/pull/518) - PR: Add `QtStateMachine` import paths for all bindings/versions where it is available, by [@krokosik](https://github.com/krokosik)
+* [PR 514](https://github.com/spyder-ide/qtpy/pull/514) - Update security policy to modern standards, by [@CAM-Gerlach](https://github.com/CAM-Gerlach)
+* [PR 508](https://github.com/spyder-ide/qtpy/pull/508) - PR: Sever the dependency on `packaging.version` (dependencies), by [@davvid](https://github.com/davvid)
+* [PR 503](https://github.com/spyder-ide/qtpy/pull/503) - PR: Make `QIcon.ThemeIcon` enum for Qt < 6.7, by [@StSav012](https://github.com/StSav012)
+* [PR 481](https://github.com/spyder-ide/qtpy/pull/481) - PR: Add utility functions that convert between ints and Qt Enums (compat.py), by [@zjp](https://github.com/zjp) ([356](https://github.com/spyder-ide/qtpy/issues/356))
+* [PR 466](https://github.com/spyder-ide/qtpy/pull/466) - PR: Restore `QSqlDatabase.exec` deprecated in 6.6, by [@StSav012](https://github.com/StSav012)
+* [PR 427](https://github.com/spyder-ide/qtpy/pull/427) - Add support for modules that are now available in Qt 6.5, by [@DaelonSuzuka](https://github.com/DaelonSuzuka) ([517](https://github.com/spyder-ide/qtpy/issues/517))
+* [PR 355](https://github.com/spyder-ide/qtpy/pull/355) - PR: Add utility function to get raw bytes from QImages (compat.py), by [@zjp](https://github.com/zjp)
+
+In this release 25 pull requests were closed.
+
+
+----
+
+
 ## Version 2.4.3 (2025-02-11)
 
 ### Issues Closed

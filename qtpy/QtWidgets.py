@@ -85,11 +85,10 @@ elif PYQT6:
         *args,
         **kwargs,
     )
-    QApplication.exec_ = lambda *args, **kwargs: possibly_static_exec(
-        QApplication,
-        *args,
-        **kwargs,
-    )
+    # Handle of `exec_` for `QApplication`, `QDialog` and `QMenu` exec varies
+    # here due to it having the possibility of being in static or not.
+    # For more info see spyder-ide/qtpy#473
+    QApplication.exec_ = QApplication.exec
     QDialog.exec_ = lambda self, *args, **kwargs: self.exec(*args, **kwargs)
     QMenu.exec_ = lambda *args, **kwargs: possibly_static_exec(
         QMenu,
@@ -161,11 +160,7 @@ elif PYSIDE6:
     )
 
     # Map DeprecationWarning methods
-    QApplication.exec_ = lambda *args, **kwargs: possibly_static_exec(
-        QApplication,
-        *args,
-        **kwargs,
-    )
+    QApplication.exec_ = QApplication.exec
     QDialog.exec_ = lambda self, *args, **kwargs: self.exec(*args, **kwargs)
     QMenu.exec_ = lambda *args, **kwargs: possibly_static_exec(
         QMenu,
