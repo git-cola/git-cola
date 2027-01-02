@@ -54,6 +54,11 @@ def clamp_zero(value: int, maximum: int) -> int:
     return clamp(value, 0, maximum)
 
 
+def utf16_len(text: str) -> int:
+    """Return the number of UTF-16 code units in a string. Qt uses these for positions"""
+    return len(text.encode('utf-16-le', 'surrogatepass')) // 2
+
+
 def epoch_millis() -> int:
     return int(time.time() * 1000)
 

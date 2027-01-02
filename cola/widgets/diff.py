@@ -523,37 +523,23 @@ class DiffTextEdit(VimHintedPlainTextEdit):
         selection_start = cursor.selectionStart()
         selection_end = max(selection_start, cursor.selectionEnd() - 1)
 
-        first_line_idx = -1
-        last_line_idx = -1
-        line_idx = 0
-        line_start = 0
-
-        for line_idx, line in enumerate(get(self, default='').splitlines()):
-            line_end = line_start + len(line)
-            if line_start <= selection_start <= line_end:
-                first_line_idx = line_idx
-            if line_start <= selection_end <= line_end:
-                last_line_idx = line_idx
-                break
-            line_start = line_end + 1
-
-        if first_line_idx == -1:
-            first_line_idx = line_idx
-
-        if last_line_idx == -1:
-            last_line_idx = line_idx
+        # Let Qt map positions to lines. Qt counts UTF-16 code units, so its positions
+        # are not offsets into a Python string when the text contains e.g. emojis.
+        document = self.document()
+        first_line_idx = document.findBlock(selection_start).blockNumber()
+        last_line_idx = document.findBlock(selection_end).blockNumber()
 
         return first_line_idx, last_line_idx
 
     def selected_text_lines(self):
         """Return selected lines and the CRLF / LF separator"""
         first_line_idx, last_line_idx = self.selected_lines()
-        text = get(self, default='')
-        sep = _get_sep(text)
-        lines = []
-        for line_idx, line in enumerate(text.split(sep)):
-            if first_line_idx <= line_idx <= last_line_idx:
-                lines.append(line)
+        sep = _get_sep(get(self, default=''))
+        document = self.document()
+        lines = [
+            document.findBlockByNumber(line_idx).text()
+            for line_idx in range(first_line_idx, last_line_idx + 1)
+        ]
         return sep, lines
 
 
